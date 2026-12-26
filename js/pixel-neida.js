@@ -50,17 +50,6 @@
       currency: 'BRL'
     }));
 
-    document.querySelectorAll('[data-checkout]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var essencial = (btn.getAttribute('data-checkout') || '').toLowerCase().indexOf('essencial') !== -1;
-        fbq('track', 'InitiateCheckout', merge({
-          content_name: 'dindin-gourmet',
-          content_category: 'oferta-principal',
-          oferta: essencial ? 'essencial' : 'completo',
-          value: essencial ? 19.9 : 27,
-          currency: 'BRL'
-        }));
-      });
-    });
+    /* InitiateCheckout dispara uma única vez, na abertura do checkout Wiapy. */
   }
 })();
