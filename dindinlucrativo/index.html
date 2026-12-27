@@ -7,8 +7,8 @@
 <meta name="description" content="Dindin Gourmet que Vende — 10 sabores com medida exata, calculadora de lucro, kit de divulgação e plano de primeira venda em 7 dias. Receitas da Neida.">
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#3B2314">
-<link rel="preload" as="image" href="../img/dindin/hero-dindins-640.webp" media="(max-width:759px)" fetchpriority="high">
-<link rel="preload" as="image" href="../img/dindin/hero-dindins-1024.webp" media="(min-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="../img/dindin/mockup-oficial-dindin-hero-640.webp" media="(max-width:759px)" fetchpriority="high">
+<link rel="preload" as="image" href="../img/dindin/mockup-oficial-dindin-hero-800.webp" media="(min-width:760px)" fetchpriority="high">
 <title>Dindin Gourmet que Vende — Receitas da Neida</title>
 <link rel="canonical" href="https://www.receitasdaneida.com.br/dindinlucrativo/">
 <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
 <meta property="og:title" content="Dindin Gourmet que Vende — Receitas da Neida">
 <meta property="og:description" content="10 sabores com medida exata, calculadora de lucro, kit de divulgação e plano de primeira venda em 7 dias. Essencial R$ 19,90 · Completo R$ 27,00 · Garantia de 7 dias.">
 <meta property="og:url" content="https://www.receitasdaneida.com.br/dindinlucrativo/">
-<meta property="og:image" content="https://www.receitasdaneida.com.br/img/og.jpg">
+<meta property="og:image" content="https://www.receitasdaneida.com.br/img/dindin/og-dindin-gourmet.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,7 +50,7 @@ p{margin:0}.wrap{width:min(1120px,100% - 40px);margin-inline:auto}section{paddin
 .btn.ghost{background:#fff;color:var(--marrom);border:2px solid var(--line);box-shadow:none}
 .cta-note{margin-top:12px;font-size:.9rem;color:var(--muted);font-weight:600;text-align:center}
 .hero-photo{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);border:6px solid #fff}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 92%;aspect-ratio:4/4.4}
+.hero-photo img{display:block;width:100%;height:auto;object-fit:contain;aspect-ratio:auto}
 .hero-caption{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:.9rem;color:var(--muted);font-weight:600}
 .hero-caption .dot{flex:none;width:38px;height:38px;border-radius:50%;background:var(--dourado);color:var(--marrom);font-weight:900;display:grid;place-items:center}
 .strip{background:var(--marrom);color:var(--creme);padding:26px 0}
@@ -147,7 +147,7 @@ footer a{color:var(--dourado);font-weight:700;text-decoration:none;padding:6px 4
 .offers{grid-template-columns:1fr 1.08fr;max-width:900px;margin-inline:auto}
 .guarantee{grid-template-columns:auto 1fr;padding:42px}footer{padding-bottom:44px}.sticky{display:none}}
 @media(min-width:1024px){.flavors{grid-template-columns:repeat(5,1fr)}}
-@media(max-width:759px){.hero{padding:22px 0 48px}.logo{width:158px}.preheadline{margin-top:16px;font-size:.82rem}.hero h1{font-size:1.82rem;margin:14px 0 10px}.hero .sub{font-size:1rem}.hero-points{display:none}.hero-grid{gap:22px}.hero-photo img{aspect-ratio:4/3.6}}
+@media(max-width:759px){.hero{padding:22px 0 48px}.logo{width:158px}.preheadline{margin-top:16px;font-size:.82rem}.hero h1{font-size:1.82rem;margin:14px 0 10px}.hero .sub{font-size:1rem}.hero-points{display:none}.hero-grid{gap:22px}.hero-photo img{aspect-ratio:auto;height:auto;object-fit:contain}}
 @media print{.js .reveal{opacity:1!important;transform:none!important}.sticky,.ribbon{display:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
@@ -161,7 +161,7 @@ body{overflow-x:clip}
 .hero-grid>div:first-child{animation:rise .85s cubic-bezier(.22,1,.36,1) both}
 .hero-grid>div:last-child{animation:rise 1s .15s cubic-bezier(.22,1,.36,1) both}
 .hero-photo{position:relative}
-.hero-photo img{transform:translateY(var(--py,0px)) scale(1.09);will-change:transform}
+.hero-photo img{transform:none}
 .hero-caption .dot{animation:floaty 3.6s ease-in-out infinite}
 .btn{position:relative;overflow:hidden;isolation:isolate}
 .btn::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .65s ease;pointer-events:none}
@@ -273,7 +273,7 @@ html{overflow-x:clip}
   .hero .preheadline{order:2;align-self:flex-start;margin-top:10px;padding:6px 12px;font-size:.78rem}
   .hero h1{order:3;font-size:1.52rem;line-height:1.16;margin:10px 0 12px;max-width:none}
   .hero-photo{order:4;border-width:4px;border-radius:20px}
-  .hero-photo img{aspect-ratio:2.05/1;object-position:50% 88%;transform:none}
+  .hero-photo img{aspect-ratio:auto;height:auto;object-fit:contain;transform:none}
   .hero-caption{order:5;margin-top:10px;font-size:.84rem;gap:8px}
   .hero-caption .dot{width:30px;height:30px;animation:none}
   .hero .btn{order:6;margin-top:14px;min-height:56px;font-size:1.05rem}
@@ -340,7 +340,7 @@ html{overflow-x:clip}
   .hero h1{order:3;font-size:1.48rem;line-height:1.14;margin:10px 0 8px}
   .hero .sub{order:4;margin-top:0;font-size:.98rem;line-height:1.45}
   .hero-photo{order:5;margin-top:14px}
-  .hero-photo img{aspect-ratio:2.35/1;object-position:50% 88%}
+  .hero-photo img{aspect-ratio:auto;height:auto;object-fit:contain}
   .hero-caption{display:none}
   .hero .btn{order:6;margin-top:14px;min-height:56px}
   .hero .cta-note{order:7;margin-top:8px}
@@ -370,7 +370,7 @@ html{overflow-x:clip}
  .hero .preheadline,.hero .product-seal{display:none}
  .hero h1{order:2;font-size:1.62rem;line-height:1.13;margin:10px 0 12px}
  .hero-photo{order:3;margin-top:0}
- .hero-photo img{aspect-ratio:2.6/1;object-position:50% 88%}
+ .hero-photo img{aspect-ratio:auto;height:auto;object-fit:contain}
  .hero .btn{order:4;margin-top:14px;min-height:58px;font-size:1.06rem}
  .hero .cta-note{order:5;margin-top:8px}
  .hero .sub{order:6;margin-top:14px;font-size:.98rem;line-height:1.45}
@@ -429,8 +429,8 @@ html{overflow-x:clip}
       <p class="microauth"><img decoding="async" src="../img/neida/neida-avatar.webp" alt="Neida Alencar de avental na cozinha" width="240" height="240"><span>Neida Alencar · 29 anos de prática<small>Receitas com medida exata, para vender de casa</small></span></p>
     </div>
     <div>
-      <div class="hero-photo"><img data-parallax fetchpriority="high" loading="eager" src="../img/dindin/hero-dindins-640.webp" srcset="../img/dindin/hero-dindins-640.webp 640w, ../img/dindin/hero-dindins-1024.webp 1024w" sizes="(max-width:759px) 92vw, 510px" decoding="async" alt="Seis dindins gourmet cremosos em saquinhos — morango, maracujá, leite em pó com creme de avelã, paçoca, limão e chocolate — com frutas frescas ao redor" width="1024" height="1536" fetchpriority="high"></div>
-      <p class="hero-caption"><span class="dot" aria-hidden="true">✓</span> Cremoso de verdade: sem cristal de gelo, sem base aguada — do jeito que a cliente volta para comprar de novo.</p>
+      <div class="hero-photo"><img fetchpriority="high" loading="eager" src="../img/dindin/mockup-oficial-dindin-hero-640.webp" srcset="../img/dindin/mockup-oficial-dindin-hero-640.webp 640w, ../img/dindin/mockup-oficial-dindin-hero-800.webp 800w" sizes="(max-width:759px) 92vw, 510px" decoding="async" alt="Mockup oficial do Dindin Gourmet que Vende: o método da Receitas da Neida ao lado da ficha de receita no tablet, cercado pelos dindins gourmet de vários sabores" width="800" height="1000"></div>
+      <p class="hero-caption"><span class="dot" aria-hidden="true">✓</span> Tudo num só lugar: 10 sabores com medida exata, calculadora de lucro e divulgação pronta para começar.</p>
     </div>
   </div>
 </header>
