@@ -446,6 +446,20 @@ html{overflow-x:clip}
 .trust-item small{color:var(--muted);font-weight:700;font-size:.8rem;line-height:1.15}
 @keyframes trustScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(min-width:760px){.trust-band{padding:10px 0}.trust-item{padding:8px 16px 8px 9px}.trust-ico{width:34px;height:34px;flex-basis:34px}.trust-item b{font-size:.96rem}}
+
+/* Método Dindin Certo (27/12/2026) */
+.method-seal{display:inline-block;margin:0 0 16px;background:var(--marrom);color:var(--creme);border:1.5px solid var(--dourado);border-radius:999px;padding:9px 16px;font-weight:800;font-size:.92rem;line-height:1.35}
+.method-seal b{color:var(--dourado)}
+.final .method-close{font-family:Fraunces,serif;font-size:clamp(1.35rem,4vw,2rem);font-weight:900;color:#fff;margin:22px auto 6px;max-width:24ch;line-height:1.25}
+@media(max-width:759px){
+ .hero h1{margin-bottom:8px}
+ .hero .method-seal{order:3;align-self:flex-start;margin:0 0 12px;padding:7px 12px;font-size:.82rem}
+ .hero-photo{order:4}
+ .hero .btn{order:5}
+ .hero .cta-note{order:6}
+ .hero .sub{order:7}
+ .hero .microauth{order:8}
+}
 </style>
 <script>document.documentElement.className+=' js';</script>
 </head>
@@ -459,6 +473,7 @@ html{overflow-x:clip}
       <span class="preheadline">Para quem sabe cozinhar, mas trava na hora de vender</span>
       <span class="product-seal">Dindin Gourmet que Vende · 10 sabores com medida exata + calculadora de lucro · <b>Completo R$ 27</b></span>
       <h1>10 dindins gourmet <em>cremosos</em> para vender de casa — sem errar a receita, o preço nem a divulgação.</h1>
+      <span class="method-seal">Com o <b>Método Dindin Certo</b>: receita, preço e divulgação sem errar.</span>
       <p class="sub">Medida exata em gramas e ml, calculadora de lucro e o caminho da primeira venda — no seu ritmo, sem se expor mais do que você quer.</p>
       <ul class="hero-points"><li>10 sabores com medida exata</li><li>Lote pequeno de 10 × 120 g</li><li>Conta feita antes de comprar</li><li>Acesso imediato no celular</li></ul>
       <a class="btn" href="#ofertas">Quero o Completo por R$ 27</a>
@@ -674,8 +689,8 @@ html{overflow-x:clip}
     </article>
     <article class="offer featured">
       <span class="seal">Recomendado</span>
-      <span class="plan">Completo</span><h3>O caminho inteiro</h3>
-      <p class="desc">Fazer, precificar, divulgar e vender: as três respostas para os três medos, organizadas para o seu primeiro lote.</p>
+      <span class="plan">Completo</span><h3>Método Dindin Certo completo</h3>
+      <p class="desc">O caminho inteiro: fazer, precificar, divulgar e vender — receita, preço e divulgação sem errar, organizados para o seu primeiro lote.</p>
       <div class="price"><span class="cur">R$</span><span class="val">27</span><span class="cents">,00</span></div>
       <p class="price-note">à vista no Pix ou em até <b>6x de R$ 4,50</b> no cartão · acesso imediato</p>
       <p class="receive">Você recebe tudo do Essencial, mais</p>
@@ -749,6 +764,7 @@ html{overflow-x:clip}
   <span class="eyebrow" style="color:var(--dourado)">Sua cozinha, seu negócio</span>
   <h2>Vergonha não paga boleto.</h2>
   <p class="sec-lead">Mas conta certa, cardápio pronto e um primeiro lote pequeno podem começar a pagar — com o seu dinheiro, feito pelas suas mãos, sem sair de perto de quem você ama.</p>
+  <p class="method-close">Você não compra receitas. Você compra o Dindin Certo.</p>
   <p class="bico">Não é bico. É o seu negócio começando na sua cozinha.</p>
   <a class="btn gold" href="https://pay.wiapy.com/jA9ratF9oGK" data-checkout="completo" rel="noopener">Quero o Completo por R$ 27</a>
   <p class="cta-note">Garantia de 7 dias · Acesso imediato após a confirmação · Pagamento único</p>
