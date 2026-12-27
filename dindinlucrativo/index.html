@@ -421,19 +421,19 @@ html{overflow-x:clip}
 .offer.featured ul li{background:#fff}
 .pay-box{margin-top:18px;border-top:2px dashed var(--line);padding-top:16px;text-align:center}
 .pay-box .pay-title{font-weight:900;color:var(--marrom);font-size:.92rem;margin-bottom:10px}
-.pay-methods,.pay-brands{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
-.pay-methods span,.pay-brands span{display:inline-flex;align-items:center;min-height:34px;padding:6px 12px;border-radius:999px;font-weight:800;font-size:.82rem;border:1px solid var(--line);background:#fff;color:var(--marrom)}
-.pay-methods .pix{background:#E6F4F1;border-color:#9AD8CB;color:#087A6B}
-.pay-methods .gpay{background:#EEF3FE;border-color:#B9CDF5;color:#2456B8}
-.pay-brands{margin-top:8px}
-.pay-brands span{border-radius:9px;font-size:.76rem;letter-spacing:.02em;background:var(--creme2)}
+.pay-logos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.pay-logos span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.pay-logos img{display:block;height:26px;width:auto;max-width:92px;object-fit:contain}
+.pay-logos .logo-pix img{height:30px}
+.pay-logos .logo-amex img,.pay-logos .logo-hipercard img{height:30px}
 .pay-install{margin-top:12px;font-size:1rem;color:var(--marrom)}
 .pay-install b{color:var(--terra);font-size:1.12rem}
 .pay-safe{margin-top:6px;font-size:.82rem;color:var(--muted);font-weight:700}
 @media(max-width:759px){
   .offer.featured{border-width:3px}
   .offer ul li{padding:12px 14px}
-  .pay-methods span,.pay-brands span{min-height:38px;font-size:.86rem}
+  .pay-logos span{min-height:46px;padding:8px 11px}
+  .pay-logos img{height:27px}
   .pay-install{font-size:1.04rem}
 }
 </style>
@@ -649,8 +649,15 @@ html{overflow-x:clip}
       <a class="btn ghost" href="https://pay.wiapy.com/Miob3H_dfYi" data-checkout="essencial" rel="noopener">Quero o Essencial por R$ 19,90</a>
       <div class="pay-box" aria-label="Formas de pagamento aceitas">
         <p class="pay-title">Formas de pagamento aceitas</p>
-        <div class="pay-methods"><span class="pix">◆ Pix</span><span>Cartão de crédito</span><span class="gpay">Google Pay</span></div>
-        <div class="pay-brands" aria-label="Bandeiras de cartão aceitas"><span>VISA</span><span>Mastercard</span><span>Elo</span><span>Amex</span><span>Hipercard</span></div>
+        <div class="pay-logos" aria-label="Pix, Visa, Mastercard, Elo, American Express, Hipercard e Google Pay">
+          <span class="logo-pix"><img src="../img/pagamento/pix.svg" alt="Pix" loading="lazy" decoding="async"></span>
+          <span><img src="../img/pagamento/visa.svg" alt="Visa" loading="lazy" decoding="async"></span>
+          <span><img src="../img/pagamento/mastercard.svg" alt="Mastercard" loading="lazy" decoding="async"></span>
+          <span><img src="../img/pagamento/elo.svg" alt="Elo" loading="lazy" decoding="async"></span>
+          <span class="logo-amex"><img src="../img/pagamento/amex.svg" alt="American Express" loading="lazy" decoding="async"></span>
+          <span class="logo-hipercard"><img src="../img/pagamento/hipercard.svg" alt="Hipercard" loading="lazy" decoding="async"></span>
+          <span><img src="../img/pagamento/google-pay.svg" alt="Google Pay" loading="lazy" decoding="async"></span>
+        </div>
         <p class="pay-install">No crédito, em até <b>6x de R$ 3,32</b></p>
         <p class="pay-safe">🔒 Pagamento seguro via Wiapy · garantia de 7 dias</p>
       </div>
@@ -671,8 +678,15 @@ html{overflow-x:clip}
       <a class="btn" href="https://pay.wiapy.com/jA9ratF9oGK" data-checkout="completo" rel="noopener">Quero o Completo por R$ 27</a>
       <div class="pay-box" aria-label="Formas de pagamento aceitas">
         <p class="pay-title">Formas de pagamento aceitas</p>
-        <div class="pay-methods"><span class="pix">◆ Pix</span><span>Cartão de crédito</span><span class="gpay">Google Pay</span></div>
-        <div class="pay-brands" aria-label="Bandeiras de cartão aceitas"><span>VISA</span><span>Mastercard</span><span>Elo</span><span>Amex</span><span>Hipercard</span></div>
+        <div class="pay-logos" aria-label="Pix, Visa, Mastercard, Elo, American Express, Hipercard e Google Pay">
+          <span class="logo-pix"><img src="../img/pagamento/pix.svg" alt="Pix" loading="lazy" decoding="async"></span>
+          <span><img src="../img/pagamento/visa.svg" alt="Visa" loading="lazy" decoding="async"></span>
+          <span><img src="../img/pagamento/mastercard.svg" alt="Mastercard" loading="lazy" decoding="async"></span>
+          <span><img src="../img/pagamento/elo.svg" alt="Elo" loading="lazy" decoding="async"></span>
+          <span class="logo-amex"><img src="../img/pagamento/amex.svg" alt="American Express" loading="lazy" decoding="async"></span>
+          <span class="logo-hipercard"><img src="../img/pagamento/hipercard.svg" alt="Hipercard" loading="lazy" decoding="async"></span>
+          <span><img src="../img/pagamento/google-pay.svg" alt="Google Pay" loading="lazy" decoding="async"></span>
+        </div>
         <p class="pay-install">No crédito, em até <b>6x de R$ 4,50</b></p>
         <p class="pay-safe">🔒 Pagamento seguro via Wiapy · garantia de 7 dias</p>
       </div>
