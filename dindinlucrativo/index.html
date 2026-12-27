@@ -460,6 +460,18 @@ html{overflow-x:clip}
  .hero .sub{order:7}
  .hero .microauth{order:8}
 }
+
+/* UI/UX 27/12/2026: feedback no clique, faixa de confiança acessível */
+.btn.is-loading{pointer-events:none;opacity:.92;transform:scale(.985)}
+.btn.is-loading::before{content:"";width:18px;height:18px;flex:0 0 18px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:btnSpin .7s linear infinite}
+@keyframes btnSpin{to{transform:rotate(360deg)}}
+.trust-band:hover .trust-track,.trust-band:focus-within .trust-track,.trust-band:active .trust-track,.trust-band.paused .trust-track{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+  .trust-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}
+  .trust-group{flex-wrap:wrap;justify-content:center;padding-right:0}
+  .trust-group[aria-hidden="true"]{display:none}
+  .btn.is-loading::before{animation:none}
+}
 </style>
 <script>document.documentElement.className+=' js';</script>
 </head>
@@ -683,8 +695,6 @@ html{overflow-x:clip}
           <span class="logo-hipercard"><img src="../img/pagamento/hipercard.svg" alt="Hipercard" loading="lazy" decoding="async"></span>
           <span><img src="../img/pagamento/google-pay.svg" alt="Google Pay" loading="lazy" decoding="async"></span>
         </div>
-        <p class="pay-install">No crédito, em até <b>6x de R$ 3,32</b></p>
-        <p class="pay-safe">🔒 Pagamento seguro via Wiapy · garantia de 7 dias</p>
       </div>
     </article>
     <article class="offer featured">
@@ -712,13 +722,11 @@ html{overflow-x:clip}
           <span class="logo-hipercard"><img src="../img/pagamento/hipercard.svg" alt="Hipercard" loading="lazy" decoding="async"></span>
           <span><img src="../img/pagamento/google-pay.svg" alt="Google Pay" loading="lazy" decoding="async"></span>
         </div>
-        <p class="pay-install">No crédito, em até <b>6x de R$ 4,50</b></p>
-        <p class="pay-safe">🔒 Pagamento seguro via Wiapy · garantia de 7 dias</p>
       </div>
     </article>
   </div>
   <p class="anchor">Por <b>R$ 7,10 a mais</b> que o Essencial, você leva as três respostas para os três medos: <b>a conta, a divulgação e o primeiro passo</b>.</p>
-  <div class="trust-band" aria-label="Compra segura">
+  <div class="trust-band" aria-label="Compra segura" tabindex="0">
     <div class="trust-track">
       <div class="trust-group">
       <div class="trust-item"><span class="trust-ico" aria-hidden="true">🔒</span><span><b>Pagamento seguro</b> <small>via Wiapy</small></span></div>
@@ -798,11 +806,28 @@ html{overflow-x:clip}
     btn.addEventListener('click',function(ev){
       if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button!==0)return;
       ev.preventDefault();
+      if(btn.classList.contains('is-loading'))return;
       var destino=btn.href;
+      if(!btn.dataset.label)btn.dataset.label=btn.textContent;
+      btn.classList.add('is-loading');
+      btn.setAttribute('aria-disabled','true');
+      btn.setAttribute('aria-live','polite');
+      btn.textContent='Abrindo checkout seguro…';
       setTimeout(function(){window.location.href=destino;},300);
     });
   });
 
+  window.addEventListener('pageshow',function(){
+    document.querySelectorAll('[data-checkout].is-loading').forEach(function(b){
+      b.classList.remove('is-loading');b.removeAttribute('aria-disabled');
+      if(b.dataset.label)b.textContent=b.dataset.label;
+    });
+  });
+  var trustBand=document.querySelector('.trust-band');
+  if(trustBand){
+    ['pointerdown','touchstart'].forEach(function(e){trustBand.addEventListener(e,function(){trustBand.classList.add('paused')},{passive:true})});
+    ['pointerup','pointerleave','touchend','touchcancel'].forEach(function(e){trustBand.addEventListener(e,function(){trustBand.classList.remove('paused')},{passive:true})});
+  }
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* Entrada suave ao rolar, com cascata */
   var revealEls=document.querySelectorAll('.quote-card,.ident-close,.problem-list li,.step,.flavor,.pages figure,.who,.bonus,.offer,.anchor,.guarantee,.faq details');
