@@ -436,22 +436,16 @@ html{overflow-x:clip}
   .pay-install{font-size:1.04rem}
 }
 
-/* Carrossel de confiança abaixo dos pacotes (27/12/2026) */
-.trust-band{margin:22px auto 0;max-width:920px;background:linear-gradient(180deg,#FFF6DE,var(--creme2));border:2px solid var(--dourado);border-radius:22px;padding:20px 0 14px;box-shadow:0 14px 36px rgba(59,35,20,.10);overflow:hidden}
-.trust-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 18px 6px}
-.trust-track::-webkit-scrollbar{display:none}
-.trust-item{flex:0 0 78%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 10px;text-align:center;background:rgba(255,255,255,.65);border:1px solid var(--line);border-radius:16px}
-.trust-ico{width:52px;height:52px;border-radius:50%;background:var(--marrom);color:var(--dourado);display:grid;place-items:center;font-size:1.4rem;line-height:1;margin-bottom:5px;box-shadow:0 8px 18px rgba(59,35,20,.22)}
-.trust-item b{color:var(--marrom);font-size:1.05rem;line-height:1.25}
-.trust-item small{color:var(--muted);font-weight:700;font-size:.88rem;line-height:1.3}
-.trust-dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
-.trust-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(59,35,20,.25);cursor:pointer;transition:all .25s}
-.trust-dots button.on{width:26px;border-radius:99px;background:var(--terra)}
-@media(min-width:760px){
-  .trust-band{padding:24px 0 16px}
-  .trust-track{padding:2px 22px 6px}
-  .trust-item{flex-basis:calc((100% - 24px)/3)}
-}
+/* Carrossel de confiança compacto, movimento contínuo (27/12/2026) */
+.trust-band{margin:14px auto 0;max-width:920px;background:linear-gradient(180deg,#FFF6DE,var(--creme2));border:1.5px solid var(--dourado);border-radius:16px;padding:8px 0;box-shadow:0 8px 22px rgba(59,35,20,.08);overflow:hidden}
+.trust-track{display:flex;width:max-content;animation:trustScroll 16s linear infinite;will-change:transform}
+.trust-group{display:flex;gap:8px;padding-right:8px}
+.trust-item{display:flex;align-items:center;gap:8px;padding:7px 13px 7px 8px;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:99px;white-space:nowrap}
+.trust-ico{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--marrom);color:var(--dourado);display:grid;place-items:center;font-size:.95rem;line-height:1}
+.trust-item b{color:var(--marrom);font-size:.9rem;line-height:1.15}
+.trust-item small{color:var(--muted);font-weight:700;font-size:.8rem;line-height:1.15}
+@keyframes trustScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(min-width:760px){.trust-band{padding:10px 0}.trust-item{padding:8px 16px 8px 9px}.trust-ico{width:34px;height:34px;flex-basis:34px}.trust-item b{font-size:.96rem}}
 </style>
 <script>document.documentElement.className+=' js';</script>
 </head>
@@ -710,12 +704,18 @@ html{overflow-x:clip}
   </div>
   <p class="anchor">Por <b>R$ 7,10 a mais</b> que o Essencial, você leva as três respostas para os três medos: <b>a conta, a divulgação e o primeiro passo</b>.</p>
   <div class="trust-band" aria-label="Compra segura">
-    <div class="trust-track" id="trustTrack">
-      <div class="trust-item"><span class="trust-ico" aria-hidden="true">🔒</span><b>Pagamento seguro</b><small>via Wiapy</small></div>
-      <div class="trust-item"><span class="trust-ico" aria-hidden="true">⚡</span><b>Pix oficial</b><small>Banco Central</small></div>
-      <div class="trust-item"><span class="trust-ico" aria-hidden="true">✅</span><b>Acesso imediato</b><small>área da aluna</small></div>
+    <div class="trust-track">
+      <div class="trust-group">
+      <div class="trust-item"><span class="trust-ico" aria-hidden="true">🔒</span><span><b>Pagamento seguro</b> <small>via Wiapy</small></span></div>
+      <div class="trust-item"><span class="trust-ico" aria-hidden="true">⚡</span><span><b>Pix oficial</b> <small>Banco Central</small></span></div>
+      <div class="trust-item"><span class="trust-ico" aria-hidden="true">✅</span><span><b>Acesso imediato</b> <small>área da aluna</small></span></div>
+      </div>
+      <div class="trust-group" aria-hidden="true">
+      <div class="trust-item"><span class="trust-ico" aria-hidden="true">🔒</span><span><b>Pagamento seguro</b> <small>via Wiapy</small></span></div>
+      <div class="trust-item"><span class="trust-ico" aria-hidden="true">⚡</span><span><b>Pix oficial</b> <small>Banco Central</small></span></div>
+      <div class="trust-item"><span class="trust-ico" aria-hidden="true">✅</span><span><b>Acesso imediato</b> <small>área da aluna</small></span></div>
+      </div>
     </div>
-    <div class="trust-dots" id="trustDots" aria-label="Navegação do carrossel de confiança"></div>
   </div>
 </div></section>
 
@@ -883,20 +883,6 @@ html{overflow-x:clip}
       });
     }
     updateSticky();
-  }
-  /* Carrossel de confiança: desliza sozinho, pausa no toque */
-  var track=document.getElementById('trustTrack'),dotsBox=document.getElementById('trustDots');
-  if(track&&dotsBox){
-    var items=track.children,idx=0,timer=null;
-    for(var i=0;i<items.length;i++){(function(n){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Item '+(n+1));d.addEventListener('click',function(){go(n);restart()});dotsBox.appendChild(d)})(i)}
-    var dots=dotsBox.children;
-    var paint=function(){for(var j=0;j<dots.length;j++)dots[j].classList.toggle('on',j===idx)};
-    var go=function(n){idx=(n+items.length)%items.length;track.scrollTo({left:items[idx].offsetLeft-track.offsetLeft-18,behavior:reduced?'auto':'smooth'});paint()};
-    var restart=function(){if(reduced)return;clearInterval(timer);timer=setInterval(function(){go(idx+1)},3200)};
-    track.addEventListener('scroll',function(){var best=0,bd=1e9;for(var k=0;k<items.length;k++){var dd=Math.abs(items[k].offsetLeft-track.offsetLeft-18-track.scrollLeft);if(dd<bd){bd=dd;best=k}}idx=best;paint()},{passive:true});
-    track.addEventListener('pointerdown',function(){clearInterval(timer)},{passive:true});
-    track.addEventListener('pointerup',restart,{passive:true});
-    paint();restart();
   }
 })();
 </script>
