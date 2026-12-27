@@ -7,8 +7,8 @@
 <meta name="description" content="Dindin Gourmet que Vende — 10 sabores com medida exata, calculadora de lucro, kit de divulgação e plano de primeira venda em 7 dias. Receitas da Neida.">
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#3B2314">
-<link rel="preload" as="image" href="../img/dindin/mockup-oficial-dindin-hero-640.webp" media="(max-width:759px)" fetchpriority="high">
-<link rel="preload" as="image" href="../img/dindin/mockup-oficial-dindin-hero-800.webp" media="(min-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="../img/dindin/mockup-3d-dindin-hero-640.webp" media="(max-width:759px)" fetchpriority="high">
+<link rel="preload" as="image" href="../img/dindin/mockup-3d-dindin-hero-800.webp" media="(min-width:760px)" fetchpriority="high">
 <title>Dindin Gourmet que Vende — Receitas da Neida</title>
 <link rel="canonical" href="https://www.receitasdaneida.com.br/dindinlucrativo/">
 <meta property="og:type" content="website">
@@ -472,6 +472,12 @@ html{overflow-x:clip}
   .trust-group[aria-hidden="true"]{display:none}
   .btn.is-loading::before{animation:none}
 }
+
+/* Mockups 3D oficiais de vitrine (aprovados 27/12/2026): grandes, inteiros, sem corte */
+.mock-3d{position:relative;z-index:1;width:min(340px,100%)}
+.mock-3d img{width:100%;height:auto;object-fit:contain;display:block;border-radius:14px}
+.hero-photo img{width:100%;height:auto;object-fit:contain}
+@media(max-width:759px){.mock-3d{width:100%}}
 </style>
 <script>document.documentElement.className+=' js';</script>
 </head>
@@ -493,7 +499,7 @@ html{overflow-x:clip}
       <p class="microauth"><img decoding="async" src="../img/neida/neida-avatar.webp" alt="Neida Alencar de avental na cozinha" width="240" height="240"><span>Neida Alencar · 29 anos de prática<small>Receitas com medida exata, para vender de casa</small></span></p>
     </div>
     <div>
-      <div class="hero-photo"><img fetchpriority="high" loading="eager" src="../img/dindin/mockup-oficial-dindin-hero-640.webp" srcset="../img/dindin/mockup-oficial-dindin-hero-640.webp 640w, ../img/dindin/mockup-oficial-dindin-hero-800.webp 800w" sizes="(max-width:759px) 92vw, 510px" decoding="async" alt="Mockup oficial do Dindin Gourmet que Vende: o método da Receitas da Neida ao lado da ficha de receita no tablet, cercado pelos dindins gourmet de vários sabores" width="800" height="1000"></div>
+      <div class="hero-photo"><img fetchpriority="high" loading="eager" src="../img/dindin/mockup-3d-dindin-hero-640.webp" srcset="../img/dindin/mockup-3d-dindin-hero-640.webp 640w, ../img/dindin/mockup-3d-dindin-hero-800.webp 800w" sizes="(max-width:759px) 92vw, 510px" decoding="async" alt="Livro Dindin Gourmet que Vende em 3D, da Receitas da Neida, com dindins gourmet na capa" width="800" height="1124"></div>
       <p class="hero-caption"><span class="dot" aria-hidden="true">✓</span> Tudo num só lugar: 10 sabores com medida exata, calculadora de lucro e divulgação pronta para começar.</p>
     </div>
   </div>
@@ -650,11 +656,11 @@ html{overflow-x:clip}
       <div class="bonus-body"><span class="k">Resposta 1 · A conta certa</span><h3>Calculadora de Lucro do Dindin</h3>
       <p>Preenche o preço dos ingredientes da sua cidade e ela mostra custo, preço de venda e lucro por sabor e por lote — antes de você comprar.</p>
       <p class="solves">Resolve: “e se eu errar nas contas?”</p></div></article>
-    <article class="bonus"><div class="mock-stage"><div class="phone"><img src="../img/dindin/bonus-kit-divulgar.webp" alt="Capa do Kit Pronto para Divulgar na tela do celular, com cardápio, etiquetas e mensagens de WhatsApp" loading="lazy" decoding="async" width="480" height="679"></div></div>
+    <article class="bonus"><div class="mock-stage"><div class="mock-3d"><img src="../img/dindin/mockup-3d-kit-800.webp" alt="Livro Kit Pronto para Divulgar em 3D, bônus do Método Dindin Certo" loading="lazy" decoding="async" width="800" height="1124"></div></div>
       <div class="bonus-body"><span class="k">Resposta 2 · O cardápio pronto</span><h3>Kit Pronto para Divulgar</h3>
       <p>Cardápio editável, etiquetas e mensagens prontas de WhatsApp para divulgar com material profissional, sem aparecer falando na câmera.</p>
       <p class="solves">Resolve: “tenho vergonha de oferecer”</p></div></article>
-    <article class="bonus"><div class="mock-stage"><div class="book"><img src="../img/dindin/bonus-primeira-venda.webp" alt="Capa do plano Primeira Venda em 7 Dias apresentada como livro" loading="lazy" decoding="async" width="480" height="679"></div></div>
+    <article class="bonus"><div class="mock-stage"><div class="mock-3d"><img src="../img/dindin/mockup-3d-primeira-venda-800.webp" alt="Livro Primeira Venda em 7 Dias em 3D, bônus do Método Dindin Certo" loading="lazy" decoding="async" width="800" height="1124"></div></div>
       <div class="bonus-body"><span class="k">Resposta 3 · O primeiro passo</span><h3>Primeira Venda em 7 Dias</h3>
       <p>Plano dia a dia: escolher sabores, produzir pouco, fotografar, anunciar e vender — começando pequeno para não perder ingrediente.</p>
       <p class="solves">Resolve: “e se eu fizer e não vender?”</p></div></article>
@@ -776,7 +782,7 @@ html{overflow-x:clip}
   <p class="bico">Não é bico. É o seu negócio começando na sua cozinha.</p>
   <a class="btn gold" href="https://pay.wiapy.com/jA9ratF9oGK" data-checkout="completo" rel="noopener">Quero o Completo por R$ 27</a>
   <p class="cta-note">Garantia de 7 dias · Acesso imediato após a confirmação · Pagamento único</p>
-  <div class="final-book"><div class="book"><img class="capa" src="../img/dindin/mockup-oficial-dindin-final.webp" alt="Mockup oficial do método Dindin Gourmet que Vende, da Receitas da Neida, com os sabores ao redor" loading="lazy" decoding="async" width="800" height="1000"></div></div>
+  <div class="final-book"><div class="book"><img class="capa" src="../img/dindin/mockup-3d-dindin-final-800.webp" alt="Livro Dindin Gourmet que Vende em 3D, da Receitas da Neida" loading="lazy" decoding="async" width="800" height="1124"></div></div>
 </div></section>
 
 <footer><div class="wrap">
