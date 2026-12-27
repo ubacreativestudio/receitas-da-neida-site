@@ -227,8 +227,9 @@ summary{transition:color .2s ease}summary:hover{color:var(--terra)}
 .offer.featured .seal{animation:floaty 3.4s ease-in-out infinite}
 .seal7{animation:floaty 4.2s ease-in-out infinite}
 .final-book{display:grid;place-items:center;perspective:1100px;margin-top:42px;padding-bottom:16px}
-.final-book .book{width:min(238px,64vw)}
-.final img.capa{margin:0;transform:none;box-shadow:22px 30px 44px rgba(0,0,0,.45)}
+.final-book .book{width:min(420px,92vw);aspect-ratio:auto;transform:none}
+.final-book .book::before,.final-book .book::after{display:none}
+.final img.capa{width:100%;height:auto;object-fit:contain;margin:0;transform:none;border-radius:16px;box-shadow:22px 30px 44px rgba(0,0,0,.45)}
 /* CTA fixo inteligente (só com JS) */
 .js .sticky{transform:translateY(115%);transition:transform .45s cubic-bezier(.22,1,.36,1)}
 .js .sticky.show{transform:none}
@@ -670,7 +671,7 @@ html{overflow-x:clip}
   <p class="bico">Não é bico. É o seu negócio começando na sua cozinha.</p>
   <a class="btn gold" href="https://pay.wiapy.com/jA9ratF9oGK" data-checkout="completo" rel="noopener">Quero o Completo por R$ 27</a>
   <p class="cta-note">Garantia de 7 dias · Acesso imediato após a confirmação · Pagamento único</p>
-  <div class="final-book"><div class="book"><img class="capa" src="../img/dindin/capa-dindin-gourmet.webp" alt="Capa do método Dindin Gourmet que Vende, da Receitas da Neida, apresentada como livro" loading="lazy" decoding="async" width="560" height="792"></div></div>
+  <div class="final-book"><div class="book"><img class="capa" src="../img/dindin/mockup-oficial-dindin-final.webp" alt="Mockup oficial do método Dindin Gourmet que Vende, da Receitas da Neida, com os sabores ao redor" loading="lazy" decoding="async" width="800" height="1000"></div></div>
 </div></section>
 
 <footer><div class="wrap">
@@ -702,7 +703,6 @@ html{overflow-x:clip}
       var destino=btn.href;
       setTimeout(function(){window.location.href=destino;},300);
     });
-  });
   });
 
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
