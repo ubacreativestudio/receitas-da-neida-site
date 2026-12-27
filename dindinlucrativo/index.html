@@ -435,6 +435,18 @@ html{overflow-x:clip}
   .pay-logos img{height:27px}
   .pay-install{font-size:1.04rem}
 }
+
+/* Faixa de confiança abaixo dos pacotes (27/12/2026) */
+.trust-band{margin:22px auto 0;max-width:920px;background:linear-gradient(180deg,#FFF6DE,var(--creme2));border:2px solid var(--dourado);border-radius:22px;padding:20px 18px;box-shadow:0 14px 36px rgba(59,35,20,.10)}
+.trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 10px;text-align:center}
+.trust-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px}
+.trust-ico{width:46px;height:46px;border-radius:50%;background:var(--marrom);color:var(--dourado);display:grid;place-items:center;font-size:1.25rem;line-height:1;margin-bottom:5px;box-shadow:0 8px 18px rgba(59,35,20,.22)}
+.trust-item b{color:var(--marrom);font-size:.98rem;line-height:1.25}
+.trust-item small{color:var(--muted);font-weight:700;font-size:.82rem;line-height:1.3}
+@media(min-width:760px){
+  .trust-grid{grid-template-columns:repeat(4,1fr);gap:12px}
+  .trust-band{padding:24px 22px}
+}
 </style>
 <script>document.documentElement.className+=' js';</script>
 </head>
@@ -692,6 +704,14 @@ html{overflow-x:clip}
     </article>
   </div>
   <p class="anchor">Por <b>R$ 7,10 a mais</b> que o Essencial, você leva as três respostas para os três medos: <b>a conta, a divulgação e o primeiro passo</b>.</p>
+  <div class="trust-band" aria-label="Compra segura">
+    <div class="trust-grid">
+      <div class="trust-item"><span class="trust-ico" aria-hidden="true">🔒</span><b>Pagamento seguro</b><small>via Wiapy</small></div>
+      <div class="trust-item"><span class="trust-ico" aria-hidden="true">⚡</span><b>Pix oficial</b><small>Banco Central</small></div>
+      <div class="trust-item"><span class="trust-ico" aria-hidden="true">🛡️</span><b>Garantia de 7 dias</b><small>reembolso integral</small></div>
+      <div class="trust-item"><span class="trust-ico" aria-hidden="true">✅</span><b>Acesso imediato</b><small>área da aluna</small></div>
+    </div>
+  </div>
 </div></section>
 
 <section><div class="wrap">
