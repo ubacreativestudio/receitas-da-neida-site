@@ -119,9 +119,8 @@ p{margin:0}.wrap{width:min(1120px,100% - 40px);margin-inline:auto}section{paddin
 .anchor{margin:26px auto 0;max-width:680px;text-align:center;background:var(--marrom);color:var(--creme);border-radius:20px;padding:22px 26px;font-size:1.02rem}
 .anchor b{color:var(--dourado)}
 .guarantee{display:grid;gap:26px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:28px;padding:34px 28px}
-.seal7{width:132px;height:132px;margin-inline:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F6D27A,var(--dourado) 65%,#D9A62E);display:grid;place-items:center;text-align:center;color:var(--marrom);box-shadow:0 14px 32px rgba(217,166,46,.4);border:4px dashed rgba(59,35,20,.35)}
-.seal7 b{font-family:"Fraunces",serif;font-size:2.2rem;line-height:1;display:block}
-.seal7 span{font-weight:800;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.seal7{width:min(240px,100%);margin-inline:auto;line-height:0}
+.seal7 img{width:100%;height:auto;object-fit:contain;display:block}
 .faq{max-width:760px;margin:34px auto 0;display:grid;gap:12px}
 details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 22px}
 summary{cursor:pointer;font-weight:800;color:var(--marrom);padding:20px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px}
@@ -301,8 +300,8 @@ html{overflow-x:clip}
   .offer ul{gap:8px;font-size:.82rem;line-height:1.45;margin-bottom:18px}
   .offer .btn{padding:12px 8px;font-size:.9rem;min-height:54px;line-height:1.25}
   .anchor{padding:18px;font-size:.95rem}
-  .guarantee{padding:28px 20px}
-  .seal7{animation:none}
+  .guarantee{padding:28px 20px;gap:18px}
+  .seal7{animation:none;width:min(300px,86vw)}
   /* FAQ fácil de tocar */
   details{padding:0 18px}
   summary{min-height:58px;padding:16px 0;font-size:1rem}
@@ -697,7 +696,7 @@ html{overflow-x:clip}
 
 <section><div class="wrap">
   <div class="guarantee">
-    <div class="seal7" aria-hidden="true"><div><b>7</b><span>dias de<br>garantia</span></div></div>
+    <div class="seal7"><img src="/img/dindin/selo-garantia-7-dias.webp" alt="Selo de 7 dias de garantia" width="619" height="643" loading="lazy" decoding="async"></div>
     <div>
       <h2 class="sec-title" style="margin-top:0">Você decide sem risco.</h2>
       <p class="sec-lead">Você tem 7 dias para conhecer o material com calma. Se não for para você, é só pedir o reembolso dentro do prazo e devolvemos o valor integral. Sem letra miúda: o risco de testar é nosso, não seu.</p>
