@@ -92,8 +92,8 @@ p{margin:0}.wrap{width:min(1120px,100% - 40px);margin-inline:auto}section{paddin
 .who.yes{background:#EDF3EC;border:1px solid #CFE0CE}.who.no{background:#fff;border:1px solid var(--line)}
 .who h3{font-size:1.3rem;margin-bottom:14px}.who ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-weight:600;font-size:.98rem}
 .authority{background:var(--creme2)}.auth-grid{display:grid;gap:30px;align-items:center}
-.auth-photo{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);border:6px solid #fff;max-width:440px}
-.auth-photo img{width:100%;aspect-ratio:1/1.05;object-fit:cover;object-position:top}
+.auth-photo{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);border:6px solid #fff;max-width:640px;width:100%}
+.auth-photo img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block}
 .auth-badge{display:inline-block;background:var(--dourado);color:var(--marrom);font-weight:800;border-radius:999px;padding:8px 16px;font-size:.88rem;margin-bottom:16px}
 .quote{font-family:"Fraunces",serif;font-size:clamp(1.35rem,3.6vw,1.8rem);color:var(--marrom);line-height:1.3;margin:20px 0 0}
 .bonus-grid{display:grid;gap:18px;margin-top:36px}
@@ -220,7 +220,7 @@ summary{transition:color .2s ease}summary:hover{color:var(--terra)}
 .pages figure:nth-child(3){transform:rotate(2.4deg) translateY(8px)}
 .pages figure:hover{transform:rotate(0) translateY(-8px) scale(1.03);z-index:2;position:relative}
 .pages img{box-shadow:0 20px 40px rgba(59,35,20,.2)}
-.auth-photo img{transform:translateY(var(--py,0px)) scale(1.07);will-change:transform}
+.auth-photo img{transform:none}
 /* Oferta e garantia */
 .offer{transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease}
 .offer:hover{transform:translateY(-6px);box-shadow:0 26px 54px rgba(59,35,20,.16)}
@@ -531,9 +531,9 @@ html{overflow-x:clip}
     </ul>
   </div>
   <div class="pages">
-    <figure><img src="../img/dindin/pagina-base-cremosa.webp" alt="Página real do guia de receitas com medida exata explicando a Base Cremosa da Neida" loading="lazy" decoding="async" width="480" height="679"><figcaption>A Base Cremosa</figcaption></figure>
-    <figure><img src="../img/dindin/pagina-ficha-sabor.webp" alt="Página real do guia de receitas com medida exata com a ficha do sabor leite em pó com creme de avelã, ingredientes em gramas e modo de preparo" loading="lazy" decoding="async" width="480" height="679"><figcaption>Ficha com medida exata</figcaption></figure>
-    <figure><img src="../img/dindin/pagina-rendimento-preco.webp" alt="Página real do guia de receitas com medida exata sobre rendimento e precificação do dindin gourmet" loading="lazy" decoding="async" width="480" height="679"><figcaption>Rendimento e preço</figcaption></figure>
+    <figure><img src="../img/dindin/pagina-base-cremosa-hq.webp" alt="Página real do guia de receitas com medida exata explicando a Base Cremosa da Neida" loading="lazy" decoding="async" width="1080" height="1528"><figcaption>A Base Cremosa</figcaption></figure>
+    <figure><img src="../img/dindin/pagina-ficha-sabor-hq.webp" alt="Página real do guia de receitas com medida exata com a ficha do sabor leite em pó com creme de avelã, ingredientes em gramas e modo de preparo" loading="lazy" decoding="async" width="1080" height="1528"><figcaption>Ficha com medida exata</figcaption></figure>
+    <figure><img src="../img/dindin/pagina-rendimento-preco-hq.webp" alt="Página real do guia de receitas com medida exata sobre rendimento e precificação do dindin gourmet" loading="lazy" decoding="async" width="1080" height="1528"><figcaption>Rendimento e preço</figcaption></figure>
   </div>
 </div></section>
 
@@ -545,14 +545,14 @@ html{overflow-x:clip}
     <p class="sec-lead">A ficha real de uma receita, a calculadora preenchida e o cardápio pronto para divulgar — do jeito que chega para você.</p>
   </div>
   <div class="dentro-grid">
-    <figure class="dentro"><img src="../img/dentro/ficha-receita.webp" alt="Página real do guia de receitas com medida exata: ficha do dindin leite em pó com creme de avelã, ingredientes com medida exata em gramas e ml" width="760" height="1075" loading="lazy" decoding="async"><figcaption><b>Ficha real do material.</b> Ingredientes pesados, rendimento do lote e preparo passo a passo — sem “a gosto”, sem chute.</figcaption></figure>
-    <figure class="dentro"><img src="../img/dentro/cardapio-kit.webp" alt="Cardápio editável do Kit Pronto para Divulgar, com os 10 sabores de dindin gourmet e espaço para preços" width="760" height="1075" loading="lazy" decoding="async"><figcaption><b>Cardápio do Kit Pronto para Divulgar.</b> Você preenche nome, WhatsApp e preços — e já pode anunciar sem travar no que escrever.</figcaption></figure>
-    <figure class="dentro wide"><img src="../img/dentro/calculadora-exemplo.webp" alt="Exemplo de preenchimento da Calculadora de Lucro do Dindin, com custo por unidade, margem e lucro por lote de cada sabor" width="1100" height="599" loading="lazy" decoding="async"><figcaption><b>Calculadora de Lucro preenchida (exemplo).</b> Preços ilustrativos só para mostrar o preenchimento: você digita os preços da sua cidade e ela mostra custo por unidade, margem e lucro por lote antes de você comprar o ingrediente.</figcaption></figure>
+    <figure class="dentro"><img src="../img/dentro/ficha-receita-hq.webp" alt="Página real do guia de receitas com medida exata: ficha do dindin leite em pó com creme de avelã, ingredientes com medida exata em gramas e ml" width="1240" height="1754" loading="lazy" decoding="async"><figcaption><b>Ficha real do material.</b> Ingredientes pesados, rendimento do lote e preparo passo a passo — sem “a gosto”, sem chute.</figcaption></figure>
+    <figure class="dentro"><img src="../img/dentro/cardapio-kit-hq.webp" alt="Cardápio editável do Kit Pronto para Divulgar, com os 10 sabores de dindin gourmet e espaço para preços" width="910" height="1287" loading="lazy" decoding="async"><figcaption><b>Cardápio do Kit Pronto para Divulgar.</b> Você preenche nome, WhatsApp e preços — e já pode anunciar sem travar no que escrever.</figcaption></figure>
+    <figure class="dentro wide"><img src="../img/dentro/calculadora-exemplo-hq.webp" alt="Exemplo de preenchimento da Calculadora de Lucro do Dindin, com custo por unidade, margem e lucro por lote de cada sabor" width="1521" height="1167" loading="lazy" decoding="async"><figcaption><b>Calculadora de Lucro preenchida (exemplo).</b> Preços ilustrativos só para mostrar o preenchimento: você digita os preços da sua cidade e ela mostra custo por unidade, margem e lucro por lote antes de você comprar o ingrediente.</figcaption></figure>
   </div>
 </div></section>
 
 <section class="authority"><div class="wrap auth-grid">
-  <div class="auth-photo"><img data-parallax src="../img/dindin/neida-autoridade-dindin.webp" alt="Neida Alencar, de avental, sorrindo na cozinha" loading="lazy" decoding="async" width="640" height="640"></div>
+  <div class="auth-photo"><img src="../img/dindin/neida-chef-profissional.webp" alt="Neida Alencar, de jaleco de chef, sorrindo em sua cozinha profissional" loading="lazy" decoding="async" width="1344" height="756"></div>
   <div>
     <span class="auth-badge">29 anos de cozinha</span>
     <h2 class="sec-title">Quem ensina é a Neida.</h2>
