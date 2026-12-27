@@ -409,6 +409,33 @@ html{overflow-x:clip}
   .flavor-media img{object-fit:contain}
   .flavor:hover .flavor-media img{transform:none}
 }
+
+/* Pacotes em destaque + pagamento (27/12/2026) */
+.offers-sec .sec-lead{font-weight:700;color:var(--marrom)}
+.offer{box-shadow:0 14px 36px rgba(59,35,20,.10)}
+.offer.featured{border:3px solid var(--dourado);background:linear-gradient(180deg,#FFF6DE,#fff 42%);box-shadow:0 28px 60px rgba(192,86,33,.24)}
+.offer .plan{display:inline-block;align-self:flex-start;background:#F3E5CC;border-radius:999px;padding:6px 14px}
+.offer.featured .plan{background:var(--marrom);color:var(--dourado)}
+.offer .receive{margin:2px 0 12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:var(--terra)}
+.offer ul li{background:rgba(250,243,231,.75);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.offer.featured ul li{background:#fff}
+.pay-box{margin-top:18px;border-top:2px dashed var(--line);padding-top:16px;text-align:center}
+.pay-box .pay-title{font-weight:900;color:var(--marrom);font-size:.92rem;margin-bottom:10px}
+.pay-methods,.pay-brands{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.pay-methods span,.pay-brands span{display:inline-flex;align-items:center;min-height:34px;padding:6px 12px;border-radius:999px;font-weight:800;font-size:.82rem;border:1px solid var(--line);background:#fff;color:var(--marrom)}
+.pay-methods .pix{background:#E6F4F1;border-color:#9AD8CB;color:#087A6B}
+.pay-methods .gpay{background:#EEF3FE;border-color:#B9CDF5;color:#2456B8}
+.pay-brands{margin-top:8px}
+.pay-brands span{border-radius:9px;font-size:.76rem;letter-spacing:.02em;background:var(--creme2)}
+.pay-install{margin-top:12px;font-size:1rem;color:var(--marrom)}
+.pay-install b{color:var(--terra);font-size:1.12rem}
+.pay-safe{margin-top:6px;font-size:.82rem;color:var(--muted);font-weight:700}
+@media(max-width:759px){
+  .offer.featured{border-width:3px}
+  .offer ul li{padding:12px 14px}
+  .pay-methods span,.pay-brands span{min-height:38px;font-size:.86rem}
+  .pay-install{font-size:1.04rem}
+}
 </style>
 <script>document.documentElement.className+=' js';</script>
 </head>
@@ -603,29 +630,38 @@ html{overflow-x:clip}
   <div class="center">
     <span class="eyebrow">As duas opções</span>
     <h2 class="sec-title">Aprender a fazer — ou fazer e começar a vender</h2>
-    <p class="sec-lead">Pagamento único, acesso imediato após a confirmação e garantia de 7 dias nos dois pacotes.</p>
+    <p class="sec-lead">Pagamento único no Pix, cartão de crédito em até 6x ou Google Pay · acesso imediato após a confirmação · garantia de 7 dias nos dois pacotes.</p>
   </div>
   <div class="offers">
     <article class="offer">
       <span class="plan">Essencial</span><h3>Só o guia de receitas</h3>
       <p class="desc">Para quem só quer as receitas certas e já sabe precificar e divulgar.</p>
       <div class="price"><span class="cur">R$</span><span class="val">19</span><span class="cents">,90</span></div>
-      <p class="price-note">pagamento único · acesso imediato no celular</p>
+      <p class="price-note">à vista no Pix ou em até <b>6x de R$ 3,32</b> no cartão · acesso imediato</p>
+      <p class="receive">Você recebe</p>
       <ul>
-        <li><span class="tick">✓</span> Método Dindin Gourmet que Vende (10 sabores, medida exata)</li>
+        <li><span class="tick">✓</span> <span><strong>Método Dindin Gourmet que Vende</strong> — 10 sabores com medida exata</span></li>
         <li><span class="tick">✓</span> Base Cremosa + produção, conservação e etiqueta</li>
         <li><span class="no">—</span> <span class="dim">Calculadora de Lucro do Dindin</span></li>
         <li><span class="no">—</span> <span class="dim">Kit Pronto para Divulgar</span></li>
         <li><span class="no">—</span> <span class="dim">Primeira Venda em 7 Dias</span></li>
       </ul>
-      <a class="btn ghost" href="https://pay.wiapy.com/Miob3H_dfYi" data-checkout="essencial" rel="noopener">Quero o Essencial</a>
+      <a class="btn ghost" href="https://pay.wiapy.com/Miob3H_dfYi" data-checkout="essencial" rel="noopener">Quero o Essencial por R$ 19,90</a>
+      <div class="pay-box" aria-label="Formas de pagamento aceitas">
+        <p class="pay-title">Formas de pagamento aceitas</p>
+        <div class="pay-methods"><span class="pix">◆ Pix</span><span>Cartão de crédito</span><span class="gpay">Google Pay</span></div>
+        <div class="pay-brands" aria-label="Bandeiras de cartão aceitas"><span>VISA</span><span>Mastercard</span><span>Elo</span><span>Amex</span><span>Hipercard</span></div>
+        <p class="pay-install">No crédito, em até <b>6x de R$ 3,32</b></p>
+        <p class="pay-safe">🔒 Pagamento seguro via Wiapy · garantia de 7 dias</p>
+      </div>
     </article>
     <article class="offer featured">
       <span class="seal">Recomendado</span>
       <span class="plan">Completo</span><h3>O caminho inteiro</h3>
       <p class="desc">Fazer, precificar, divulgar e vender: as três respostas para os três medos, organizadas para o seu primeiro lote.</p>
       <div class="price"><span class="cur">R$</span><span class="val">27</span><span class="cents">,00</span></div>
-      <p class="price-note">pagamento único · acesso imediato no celular</p>
+      <p class="price-note">à vista no Pix ou em até <b>6x de R$ 4,50</b> no cartão · acesso imediato</p>
+      <p class="receive">Você recebe tudo do Essencial, mais</p>
       <ul>
         <li><span class="tick">✓</span> Método Dindin Gourmet que Vende (10 sabores, medida exata)</li>
         <li><span class="tick">✓</span> <span><strong>Calculadora de Lucro do Dindin</strong> — custo, preço e lucro por sabor, com os preços da sua cidade</span></li>
@@ -633,6 +669,13 @@ html{overflow-x:clip}
         <li><span class="tick">✓</span> <span><strong>Primeira Venda em 7 Dias</strong> — plano dia a dia para sair do papel começando pequeno</span></li>
       </ul>
       <a class="btn" href="https://pay.wiapy.com/jA9ratF9oGK" data-checkout="completo" rel="noopener">Quero o Completo por R$ 27</a>
+      <div class="pay-box" aria-label="Formas de pagamento aceitas">
+        <p class="pay-title">Formas de pagamento aceitas</p>
+        <div class="pay-methods"><span class="pix">◆ Pix</span><span>Cartão de crédito</span><span class="gpay">Google Pay</span></div>
+        <div class="pay-brands" aria-label="Bandeiras de cartão aceitas"><span>VISA</span><span>Mastercard</span><span>Elo</span><span>Amex</span><span>Hipercard</span></div>
+        <p class="pay-install">No crédito, em até <b>6x de R$ 4,50</b></p>
+        <p class="pay-safe">🔒 Pagamento seguro via Wiapy · garantia de 7 dias</p>
+      </div>
     </article>
   </div>
   <p class="anchor">Por <b>R$ 7,10 a mais</b> que o Essencial, você leva as três respostas para os três medos: <b>a conta, a divulgação e o primeiro passo</b>.</p>
