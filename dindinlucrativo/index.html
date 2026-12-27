@@ -377,6 +377,37 @@ html{overflow-x:clip}
  .sticky{transform:translateY(110%);transition:transform .25s ease}
  .sticky.show{transform:none}
 }
+
+/* Mockups grandes e inteiros no celular (27/12/2026): largura total, altura automática, sem corte */
+@media(max-width:759px){
+  /* Páginas reais: uma por vez, ocupando toda a largura útil */
+  .pages{grid-template-columns:1fr;gap:24px}
+  .pages figure,.pages figure:nth-child(1),.pages figure:nth-child(2),.pages figure:nth-child(3),.pages figure:hover{transform:none}
+  .pages img{width:100%;height:auto;object-fit:contain}
+  .pages figcaption{font-size:.92rem;margin-top:10px}
+  /* Por dentro do material: sem a margem padrão do figure estreitando a imagem */
+  .dentro{margin:0}
+  .dentro img{width:100%;height:auto;object-fit:contain}
+  /* Bônus: palco sem altura fixa e mockup ocupando a largura do card */
+  .mock-stage{min-height:0;padding:18px 10px 24px;overflow:visible}
+  .bonus img{width:100%;height:auto;object-fit:contain;padding:0}
+  .tablet{width:100%;padding:10px;transform:none}
+  .tablet img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+  .phone{width:100%;padding:10px;transform:none}
+  .phone::before{display:none}
+  .phone img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+  .book{width:100%;aspect-ratio:auto;transform:none}
+  .book::before,.book::after{display:none}
+  .book img{width:100%;height:auto;object-fit:contain;border-radius:14px}
+  .bonus:hover .book,.bonus:hover .tablet,.bonus:hover .phone,.final-book:hover .book{transform:none}
+  /* Capa final grande e inteira */
+  .final-book .book{width:min(350px,100%)}
+  .final img.capa{width:100%;height:auto;object-fit:contain}
+  /* Sabores: foto na proporção real, preenchendo a largura do card sem cortar */
+  .flavor-media{aspect-ratio:440/932}
+  .flavor-media img{object-fit:contain}
+  .flavor:hover .flavor-media img{transform:none}
+}
 </style>
 <script>document.documentElement.className+=' js';</script>
 </head>
