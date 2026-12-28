@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Receitas da Neida">
 <meta property="og:title" content="Dindin Gourmet que Vende — Receitas da Neida">
-<meta property="og:description" content="10 sabores com medida exata, calculadora de lucro, kit de divulgação e plano de primeira venda em 7 dias. Essencial R$ 19,90 · Completo R$ 27,00 · Garantia de 7 dias.">
+<meta property="og:description" content="10 sabores com medida exata, calculadora de lucro, kit de divulgação, plano de primeira venda e guias de Instagram e WhatsApp para vender mais. Essencial R$ 19,90 · Completo R$ 27,00 · Garantia de 7 dias.">
 <meta property="og:url" content="https://www.receitasdaneida.com.br/dindinlucrativo/">
 <meta property="og:image" content="https://www.receitasdaneida.com.br/img/dindin/og-dindin-gourmet.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -559,6 +559,8 @@ html{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){.evo-flow::before,.evo-step{animation:none}}
 @media(min-width:760px){.evo-flow{grid-template-columns:repeat(5,1fr)}.evo-flow::before{left:10%;right:10%;top:23px;bottom:auto;width:auto;height:3px;background:linear-gradient(90deg,var(--dourado),var(--verde),var(--dourado));background-size:200% 100%;animation:evoLineX 4s linear infinite}.evo-step{flex-direction:column;text-align:center;align-items:center;padding:18px 14px}@keyframes evoLineX{to{background-position:200% 0}}}
 
+/* Cinco bônus: 3 em cima, 2 embaixo no desktop; empilhados e grandes no mobile */
+@media(min-width:760px){.bonus-grid{grid-template-columns:repeat(6,1fr)}.bonus-grid .bonus{grid-column:span 2}.bonus-grid .bonus:nth-child(4),.bonus-grid .bonus:nth-child(5){grid-column:span 3}}
 /* Popup oferta especial Completo R$ 21,90 — mobile primeiro, cabe sem corte */
 .special-backdrop{position:fixed;inset:0;z-index:120;background:rgba(42,24,12,.74);backdrop-filter:blur(4px);display:grid;place-items:end center;padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));opacity:0;pointer-events:none;transition:opacity .25s ease}
 .special-backdrop.open{opacity:1;pointer-events:auto}
@@ -764,9 +766,9 @@ body.exit-lock{overflow:hidden}
 
 <section style="padding-top:0"><div class="wrap">
   <div class="center">
-    <span class="eyebrow">Parte 2 · Os 3 bônus · Só no Completo</span>
+    <span class="eyebrow">Parte 2 · Os 5 bônus · Só no Completo</span>
     <h2 class="sec-title">Depois, os bônus que transformam receita em venda</h2>
-    <p class="sec-lead">O produto principal ensina a fazer certo. Os bônus são ferramentas prontas para usar: um faz a conta, outro deixa a divulgação pronta e o terceiro organiza sua primeira semana. Juntos, eles tiram os pontos onde muita aluna para antes de faturar.</p>
+    <p class="sec-lead">O produto principal ensina a fazer certo. Os bônus são ferramentas prontas para usar: um faz a conta, outro deixa a divulgação pronta, o terceiro organiza sua primeira semana — e os dois novos guias ensinam você a ser encontrada no Instagram e a fechar o pedido no WhatsApp. Juntos, eles tiram os pontos onde muita aluna para antes de faturar.</p>
   </div>
   <div class="bonus-grid">
     <article class="bonus"><div class="mock-stage"><div class="mock-3d"><img src="../img/dindin/mockup-3d-calculadora-v3-800.webp" alt="Livro Calculadora de Lucro do Dindin em 3D, bônus do Método Dindin Certo" loading="lazy" decoding="async" width="800" height="1000"></div></div>
@@ -781,13 +783,21 @@ body.exit-lock{overflow:hidden}
       <div class="bonus-body"><span class="k">Bônus #3 · O primeiro passo</span><h3>Primeira Venda em 7 Dias</h3>
       <p>Plano dia a dia: escolher sabores, produzir pouco, fotografar, anunciar e vender — começando pequeno para não perder ingrediente.</p>
       <ul class="inside-list"><li>Um passo claro por dia, sem pular etapa</li><li>Produção pequena antes de gastar muito</li><li>Foto, anúncio e oferta na ordem certa</li></ul><p class="solves">Resolve: “e se eu fizer e não vender?”</p></div></article>
+    <article class="bonus"><div class="mock-stage"><div class="mock-3d"><img src="../img/dindin/mockup-3d-instagram-profissional-800.webp" alt="Livro Guia Instagram Profissional para Vender Mais em 3D, bônus do Método Dindin Certo" loading="lazy" decoding="async" width="800" height="1000"></div></div>
+      <div class="bonus-body"><span class="k">Bônus #4 · Ser encontrada</span><h3>Guia Instagram Profissional para Vender Mais</h3>
+      <p>Produto gostoso que ninguém vê, não vende. Este guia transforma seu Instagram em vitrine do bairro: perfil profissional, bio que diz o que você vende e como pedir, destaques de cardápio e preços, e as primeiras postagens com legenda pronta — bastidores, sabores e como comprar, sem precisar virar influencer.</p>
+      <ul class="inside-list"><li>Conta profissional, @ fácil e bio em 4 linhas</li><li>Destaques Cardápio, Preços, Como pedir e Bastidores</li><li>Primeiras postagens e semana simples de conteúdo</li></ul><p class="solves">Resolve: “ninguém sabe que eu vendo”</p></div></article>
+    <article class="bonus"><div class="mock-stage"><div class="mock-3d"><img src="../img/dindin/mockup-3d-whatsapp-profissional-800.webp" alt="Livro Guia WhatsApp Profissional para Fechar Vendas em 3D, bônus do Método Dindin Certo" loading="lazy" decoding="async" width="800" height="1000"></div></div>
+      <div class="bonus-body"><span class="k">Bônus #5 · Fechar o pedido</span><h3>Guia WhatsApp Profissional para Fechar Vendas</h3>
+      <p>É no WhatsApp que a conversa vira pedido — ou morre no “vou pensar”. Você aprende a montar catálogo por sabor com foto e preço, saudação e respostas rápidas, roteiro de atendimento até o resumo do pedido e etiquetas para não perder nenhuma encomenda.</p>
+      <ul class="inside-list"><li>Catálogo por sabor, com foto, preço e descrição</li><li>Saudação, ausência e respostas rápidas prontas</li><li>Roteiro até o fechamento e etiquetas de pedidos</li></ul><p class="solves">Resolve: “a cliente pergunta e some”</p></div></article>
   </div>
   <div class="evolution"><h3>Juntos, eles formam sua evolução</h3>
   <p>Não são materiais soltos. É uma sequência para você parar de depender de chute, vergonha e improviso — sem promessa de faturamento, com chance real de vender com lucro.</p>
   <ol class="evo-flow">
     <li class="evo-step"><span class="evo-n">1</span><span><b>Fazer certo</b><small>Receita com medida exata, sem desperdiçar ingrediente.</small></span></li>
     <li class="evo-step"><span class="evo-n">2</span><span><b>Cobrar certo</b><small>Conta feita antes de produzir, preço com lucro.</small></span></li>
-    <li class="evo-step"><span class="evo-n">3</span><span><b>Divulgar pronta</b><small>Cardápio e mensagens prontos, sem vergonha.</small></span></li>
+    <li class="evo-step"><span class="evo-n">3</span><span><b>Divulgar pronta</b><small>Cardápio, Instagram profissional e WhatsApp pronto para fechar.</small></span></li>
     <li class="evo-step"><span class="evo-n">4</span><span><b>Primeira venda</b><small>Plano de 7 dias, um passo pequeno por dia.</small></span></li>
     <li class="evo-step win"><span class="evo-n">5</span><span><b>Repetir e crescer</b><small>Próximo lote com o que vendeu, sem recomeçar do zero.</small></span></li>
   </ol></div>
@@ -814,6 +824,8 @@ body.exit-lock{overflow:hidden}
         <li><span class="no">—</span> <span class="dim">Calculadora de Lucro do Dindin</span></li>
         <li><span class="no">—</span> <span class="dim">Kit Pronto para Divulgar</span></li>
         <li><span class="no">—</span> <span class="dim">Primeira Venda em 7 Dias</span></li>
+        <li><span class="no">—</span> <span class="dim">Guia Instagram Profissional para Vender Mais</span></li>
+        <li><span class="no">—</span> <span class="dim">Guia WhatsApp Profissional para Fechar Vendas</span></li>
       </ul>
       <a class="btn ghost" href="https://pay.wiapy.com/Miob3H_dfYi" data-checkout="essencial" rel="noopener">Quero o Essencial por R$ 19,90</a>
       <div class="pay-box" aria-label="Formas de pagamento aceitas">
@@ -841,6 +853,8 @@ body.exit-lock{overflow:hidden}
         <li><span class="tick">✓</span> <span><strong>Calculadora de Lucro do Dindin</strong> — custo, preço e lucro por sabor, com os preços da sua cidade</span></li>
         <li><span class="tick">✓</span> <span><strong>Kit Pronto para Divulgar</strong> — cardápio editável, etiquetas e mensagens prontas de WhatsApp</span></li>
         <li><span class="tick">✓</span> <span><strong>Primeira Venda em 7 Dias</strong> — plano dia a dia para sair do papel começando pequeno</span></li>
+        <li><span class="tick">✓</span> <span><strong>Guia Instagram Profissional para Vender Mais</strong> — vitrine no bairro: perfil, bio, destaques e primeiras postagens prontas</span></li>
+        <li><span class="tick">✓</span> <span><strong>Guia WhatsApp Profissional para Fechar Vendas</strong> — catálogo, respostas rápidas e roteiro até o pedido fechado</span></li>
       </ul>
       <a class="btn" href="https://pay.wiapy.com/jA9ratF9oGK" data-checkout="completo" rel="noopener">Quero o Completo por R$ 27</a>
       <div class="pay-box" aria-label="Formas de pagamento aceitas">
@@ -857,7 +871,7 @@ body.exit-lock{overflow:hidden}
       </div>
     </article>
   </div>
-  <p class="anchor">Por <b>R$ 7,10 a mais</b> que o Essencial, você leva as três respostas para os três medos: <b>a conta, a divulgação e o primeiro passo</b>.</p>
+  <p class="anchor">Por <b>R$ 7,10 a mais</b> que o Essencial, você leva os <b>5 bônus</b>: a conta, a divulgação, o primeiro passo — e os guias para <b>ser encontrada no Instagram e fechar no WhatsApp</b>.</p>
   <div class="trust-band" aria-label="Compra segura" tabindex="0">
     <div class="trust-track">
       <div class="trust-group">
@@ -946,11 +960,13 @@ body.exit-lock{overflow:hidden}
     <button class="special-close" type="button" id="specialClose" aria-label="Fechar oferta especial">×</button>
     <span class="special-tag">Oferta especial · só nesta escolha</span>
     <h2 id="specialTitle">Espera: leve o <b>Completo por só R$ 2,00 a mais</b></h2>
-    <p class="special-lead">Você ia levar só as receitas. Por quase o mesmo preço, leve também as três respostas para os três medos: a conta, a divulgação e o primeiro passo.</p>
+    <p class="special-lead">Você ia levar só as receitas. Por quase o mesmo preço, leve também os 5 bônus: a conta, a divulgação, o primeiro passo e os guias de Instagram e WhatsApp para vender mais.</p>
     <div class="special-mocks">
       <figure><img src="../img/dindin/mockup-3d-calculadora-v3-800.webp" alt="Calculadora de Lucro do Dindin em 3D" loading="lazy" decoding="async" width="800" height="1000"><figcaption>Calculadora de Lucro</figcaption></figure>
       <figure><img src="../img/dindin/mockup-3d-kit-v3-800.webp" alt="Kit Pronto para Divulgar em 3D" loading="lazy" decoding="async" width="800" height="1000"><figcaption>Kit Pronto para Divulgar</figcaption></figure>
       <figure><img src="../img/dindin/mockup-3d-primeira-venda-v3-800.webp" alt="Primeira Venda em 7 Dias em 3D" loading="lazy" decoding="async" width="800" height="1000"><figcaption>Primeira Venda em 7 Dias</figcaption></figure>
+      <figure><img src="../img/dindin/mockup-3d-instagram-profissional-800.webp" alt="Guia Instagram Profissional para Vender Mais em 3D" loading="lazy" decoding="async" width="800" height="1000"><figcaption>Instagram Profissional</figcaption></figure>
+      <figure><img src="../img/dindin/mockup-3d-whatsapp-profissional-800.webp" alt="Guia WhatsApp Profissional para Fechar Vendas em 3D" loading="lazy" decoding="async" width="800" height="1000"><figcaption>WhatsApp Profissional</figcaption></figure>
     </div>
     <p class="special-price">Completo de <s>R$ 27,00</s> por<strong>R$ 21,90</strong></p>
     <p class="special-note">Esta condição não está na página: apareceu porque você escolheu o Essencial. Se sair daqui, o Completo volta a R$ 27,00.</p>
@@ -1233,6 +1249,8 @@ body.exit-lock{overflow:hidden}
         <li><strong>Calculadora de Lucro</strong> — preço sem chute</li>
         <li><strong>Kit Pronto para Divulgar</strong> — cardápio e textos prontos</li>
         <li><strong>Primeira Venda em 7 Dias</strong> — plano dia a dia para começar</li>
+        <li><strong>Guia Instagram Profissional</strong> — ser encontrada no seu bairro</li>
+        <li><strong>Guia WhatsApp Profissional</strong> — fechar o pedido sem perder a cliente</li>
       </ul>
       <p class="exit-price">Completo de <s>R$ 27,00</s> por<strong>R$ 21,90</strong></p>
       <p class="exit-note">Nesta condição especial. Se sair, na página o Completo volta a R$ 27,00. Pix ou cartão · acesso imediato · garantia de 7 dias.</p>
