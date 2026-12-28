@@ -481,6 +481,17 @@ html{overflow-x:clip}
 .hero-photo img{width:100%;height:auto;object-fit:contain}
 @media(max-width:759px){.mock-3d{width:100%}}
 
+
+.two-offers{background:#fff;border-block:1px solid var(--line);padding:34px 0}
+.two-grid{display:grid;gap:14px;margin-top:22px}.two-card{border:2px solid var(--line);border-radius:22px;padding:24px;background:var(--creme)}
+.two-card.featured{border-color:var(--dourado);background:#FFF8E8}.two-card .plan{font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);font-size:.8rem}
+.two-card h3{font-size:1.35rem;margin:8px 0}.two-card p{color:var(--muted)}.two-card .price-mini{font-family:Fraunces,serif;font-weight:900;font-size:2rem;color:var(--marrom);margin-top:12px}
+.structure-grid{display:grid;gap:14px;margin-top:30px;text-align:left}.structure{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.structure b.num{font-family:Fraunces,serif;color:var(--terra);font-size:1.6rem}.structure h3{margin:6px 0}.structure p{color:var(--muted);font-size:.96rem}
+.inside-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;font-weight:600;font-size:.94rem}.inside-list li::before{content:"✓ ";color:var(--verde);font-weight:900}
+.evolution{margin-top:28px;background:var(--marrom);color:var(--creme);border-radius:24px;padding:28px}.evolution h3{color:#fff;font-size:1.45rem;margin-bottom:10px}.evolution p{color:#E9DCC8}
+.evo-chain{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.evo-chain span{background:rgba(255,255,255,.1);border:1px solid rgba(250,243,231,.2);border-radius:999px;padding:8px 13px;font-weight:800;font-size:.88rem}.evo-chain i{color:var(--dourado);font-style:normal;font-weight:900;align-self:center}
+@media(min-width:760px){.two-grid{grid-template-columns:1fr 1.08fr}.structure-grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 <script>document.documentElement.className+=' js';</script>
 </head>
@@ -508,6 +519,16 @@ html{overflow-x:clip}
 </header>
 
 <div class="ribbon" aria-label="Os 10 sabores do método Dindin Gourmet que Vende"><div class="ribbon-track"><span>Leite em pó com creme de avelã</span><i aria-hidden="true">✦</i><span>Morango cremoso</span><i aria-hidden="true">✦</i><span>Paçoca cremosa</span><i aria-hidden="true">✦</i><span>Biscoito de chocolate</span><i aria-hidden="true">✦</i><span>Romeu e Julieta</span><i aria-hidden="true">✦</i><span>Chocolate maltado</span><i aria-hidden="true">✦</i><span>Maracujá trufado</span><i aria-hidden="true">✦</i><span>Coco com chocolate</span><i aria-hidden="true">✦</i><span>Wafer de chocolate</span><i aria-hidden="true">✦</i><span>Mousse de limão</span><i aria-hidden="true">✦</i><span aria-hidden="true">Leite em pó com creme de avelã</span><i aria-hidden="true">✦</i><span aria-hidden="true">Morango cremoso</span><i aria-hidden="true">✦</i><span aria-hidden="true">Paçoca cremosa</span><i aria-hidden="true">✦</i><span aria-hidden="true">Biscoito de chocolate</span><i aria-hidden="true">✦</i><span aria-hidden="true">Romeu e Julieta</span><i aria-hidden="true">✦</i><span aria-hidden="true">Chocolate maltado</span><i aria-hidden="true">✦</i><span aria-hidden="true">Maracujá trufado</span><i aria-hidden="true">✦</i><span aria-hidden="true">Coco com chocolate</span><i aria-hidden="true">✦</i><span aria-hidden="true">Wafer de chocolate</span><i aria-hidden="true">✦</i><span aria-hidden="true">Mousse de limão</span><i aria-hidden="true">✦</i></div></div>
+
+<section class="two-offers"><div class="wrap">
+  <div class="center"><span class="eyebrow">Antes de continuar, entenda a escolha</span>
+  <h2 class="sec-title">Você tem duas ofertas. Só duas.</h2>
+  <p class="sec-lead">O produto principal é o mesmo nos dois pacotes. A diferença é simples: no Completo, os bônus entram para ajudar você a precificar, divulgar e fazer a primeira venda.</p></div>
+  <div class="two-grid">
+    <article class="two-card"><span class="plan">1 · Essencial</span><h3>Só o produto principal</h3><p><strong>Dindin Gourmet que Vende:</strong> 10 sabores com medida exata, base cremosa, produção, conservação e etiqueta.</p><div class="price-mini">R$ 19,90</div><p>Para quem já sabe fazer a conta e divulgar sozinha.</p></article>
+    <article class="two-card featured"><span class="plan">2 · Completo · Recomendado</span><h3>Produto principal + 3 bônus</h3><p>Tudo do Essencial, mais <strong>Calculadora de Lucro, Kit Pronto para Divulgar e Primeira Venda em 7 Dias</strong>.</p><div class="price-mini">R$ 27,00</div><p>Para quem quer o caminho organizado: fazer certo, cobrar certo, divulgar e começar a vender.</p></article>
+  </div>
+</div></section>
 
 <section><div class="wrap">
   <span class="eyebrow">Isso foi escrito para você</span>
@@ -561,9 +582,17 @@ html{overflow-x:clip}
 
 <section><div class="wrap">
   <div class="center">
-    <span class="eyebrow">Dentro do método</span>
-    <h2 class="sec-title">10 sabores com ficha completa</h2>
-    <p class="sec-lead">Ingredientes pesados, preparo passo a passo, rendimento, conservação, validade no freezer e etiqueta — para montar seu cardápio começando com 2 ou 3 sabores bem feitos.</p>
+    <span class="eyebrow">Parte 1 · Produto principal · Nos dois pacotes</span>
+    <h2 class="sec-title">Primeiro, o Dindin Gourmet que Vende</h2>
+    <p class="sec-lead">Não é uma lista solta de receitas. É um material visual e didático, organizado em ordem de uso: você aprende a base, segue a ficha de cada sabor, produz em lote pequeno e sabe como conservar e etiquetar.</p>
+  </div>
+  <div class="structure-grid" aria-label="Estrutura do produto principal">
+    <article class="structure"><b class="num">1</b><h3>Base Cremosa</h3><p>Uma base balanceada, com ingredientes em gramas e ml, para o dindin ficar cremoso e repetir igual.</p></article>
+    <article class="structure"><b class="num">2</b><h3>10 fichas completas</h3><p>Cada sabor com ingredientes pesados, preparo passo a passo e rendimento do lote.</p></article>
+    <article class="structure"><b class="num">3</b><h3>Produção sem desperdício</h3><p>Lote pequeno de 10 × 120 g, utensílios, higiene e ordem de preparo para testar gastando pouco.</p></article>
+    <article class="structure"><b class="num">4</b><h3>Conservação e etiqueta</h3><p>Validade no freezer, conservação e etiqueta para controlar sabor e data sem confusão.</p></article>
+  </div>
+  <div class="center" style="margin-top:38px"><h3 style="font-size:1.6rem">Os 10 sabores que você aprende</h3><p class="sec-lead">Comece com 2 ou 3 bem feitos. O cardápio cresce com a demanda, não com o estoque.</p>
   </div>
   <div class="flavors">
     <article class="flavor premium"><div class="flavor-media" style="--img:url(../img/dindin/sabor-leite-ninho-avela-blur.webp)"><img src="../img/dindin/sabor-leite-ninho-avela.webp" alt="Dindin de leite em pó com creme de avelã em saquinho, com avelãs e leite em pó ao lado" loading="lazy" decoding="async" width="440" height="932"></div><div class="flavor-body"><div class="flavor-top"><span class="cat">Trufado premium</span><span class="n" aria-hidden="true">01</span></div><h3>Leite em pó com creme de avelã</h3><p>O queridinho: creme de avelã pesado, 16 g por unidade.</p></div></article>
@@ -584,9 +613,9 @@ html{overflow-x:clip}
 
 <section style="padding-top:0"><div class="wrap prova-unica">
   <div class="center">
-    <span class="eyebrow">Prova real · Por dentro do material</span>
-    <h2 class="sec-title">Veja exatamente o que você recebe</h2>
-    <p class="sec-lead">Sem repetição e sem capa vazia: a base, a ficha da receita, o rendimento com preço, a calculadora preenchida e o cardápio pronto para divulgar.</p>
+    <span class="eyebrow">Parte 1 · Por dentro do produto principal</span>
+    <h2 class="sec-title">Veja como ele é por dentro</h2>
+    <p class="sec-lead">Página por página, sem capa vazia: a base, a ficha de um sabor e o rendimento. É assim que a metodologia fica fácil de seguir no celular, mesmo para quem está começando.</p>
   </div>
   <ul class="checklist prova-lista">
     <li><span class="tick">✓</span> Utensílios e higiene para produzir com segurança</li>
@@ -597,8 +626,6 @@ html{overflow-x:clip}
     <figure class="dentro"><img src="../img/dindin/pagina-base-cremosa-hq.webp" alt="Página real da Base Cremosa da Neida, com ingredientes em gramas e ml" loading="lazy" decoding="async" width="1080" height="1528"><figcaption><b>1 · A Base Cremosa.</b> A base balanceada de todos os sabores, com medida exata para repetir igual toda vez.</figcaption></figure>
     <figure class="dentro"><img src="../img/dindin/pagina-ficha-sabor-hq.webp" alt="Ficha real do sabor leite em pó com creme de avelã, ingredientes pesados e preparo passo a passo" loading="lazy" decoding="async" width="1080" height="1528"><figcaption><b>2 · Ficha de cada sabor.</b> Ingredientes pesados, rendimento do lote e preparo passo a passo — nada de “a gosto”.</figcaption></figure>
     <figure class="dentro"><img src="../img/dindin/pagina-rendimento-preco-hq.webp" alt="Página real sobre rendimento e precificação do dindin gourmet" loading="lazy" decoding="async" width="1080" height="1528"><figcaption><b>3 · Rendimento e preço.</b> Quanto rende o lote e como pensar o preço sem trabalhar de graça.</figcaption></figure>
-    <figure class="dentro"><img src="../img/dentro/cardapio-kit-hq.webp" alt="Cardápio editável do Kit Pronto para Divulgar, com os 10 sabores e espaço para preços" width="910" height="1287" loading="lazy" decoding="async"><figcaption><b>4 · Cardápio pronto para divulgar.</b> Você preenche nome, WhatsApp e preços — e anuncia com material profissional.</figcaption></figure>
-    <figure class="dentro wide"><img src="../img/dentro/calculadora-exemplo-hq.webp" alt="Exemplo preenchido da Calculadora de Lucro, com custo por unidade, margem e lucro por lote" width="1521" height="1167" loading="lazy" decoding="async"><figcaption><b>5 · Calculadora de Lucro preenchida (exemplo).</b> Você digita os preços da sua cidade e ela mostra custo, margem e lucro antes de comprar o ingrediente.</figcaption></figure>
   </div>
 </div></section>
 
@@ -628,32 +655,35 @@ html{overflow-x:clip}
 
 <section style="padding-top:0"><div class="wrap">
   <div class="center">
-    <span class="eyebrow">Pacote Completo</span>
-    <h2 class="sec-title">As três respostas, na sua mão</h2>
-    <p class="sec-lead">Cada material resolve um travamento real de quem está começando: a conta, a divulgação e o primeiro passo.</p>
+    <span class="eyebrow">Parte 2 · Os 3 bônus · Só no Completo</span>
+    <h2 class="sec-title">Depois, os bônus que transformam receita em venda</h2>
+    <p class="sec-lead">O produto principal ensina a fazer certo. Os bônus são ferramentas prontas para usar: um faz a conta, outro deixa a divulgação pronta e o terceiro organiza sua primeira semana. Juntos, eles tiram os três travamentos que fazem muita aluna parar antes de faturar.</p>
   </div>
   <div class="bonus-grid">
     <article class="bonus"><div class="mock-stage"><div class="tablet"><img src="../img/dindin/bonus-calculadora.webp" alt="Tela da Calculadora de Lucro do Dindin em um tablet, com as instruções de custo, preço e lucro" loading="lazy" decoding="async" width="640" height="359"></div></div>
       <div class="bonus-body"><span class="k">Resposta 1 · A conta certa</span><h3>Calculadora de Lucro do Dindin</h3>
       <p>Preenche o preço dos ingredientes da sua cidade e ela mostra custo, preço de venda e lucro por sabor e por lote — antes de você comprar.</p>
-      <p class="solves">Resolve: “e se eu errar nas contas?”</p></div></article>
+      <ul class="inside-list"><li>Você digita os preços da sua cidade</li><li>Ela calcula custo por unidade e por lote</li><li>Mostra preço de venda, margem e lucro</li></ul><p class="solves">Resolve: “e se eu errar nas contas?”</p></div></article>
     <article class="bonus"><div class="mock-stage"><div class="mock-3d"><img src="../img/dindin/mockup-3d-kit-v3-800.webp" alt="Livro Kit Pronto para Divulgar em 3D, bônus do Método Dindin Certo" loading="lazy" decoding="async" width="800" height="1000"></div></div>
       <div class="bonus-body"><span class="k">Resposta 2 · O cardápio pronto</span><h3>Kit Pronto para Divulgar</h3>
       <p>Cardápio editável, etiquetas e mensagens prontas de WhatsApp para divulgar com material profissional, sem aparecer falando na câmera.</p>
-      <p class="solves">Resolve: “tenho vergonha de oferecer”</p></div></article>
+      <ul class="inside-list"><li>Cardápio editável com os 10 sabores</li><li>Etiquetas prontas para os dindins</li><li>Mensagens de WhatsApp prontas para enviar</li></ul><p class="solves">Resolve: “tenho vergonha de oferecer”</p></div></article>
     <article class="bonus"><div class="mock-stage"><div class="mock-3d"><img src="../img/dindin/mockup-3d-primeira-venda-v3-800.webp" alt="Livro Primeira Venda em 7 Dias em 3D, bônus do Método Dindin Certo" loading="lazy" decoding="async" width="800" height="1000"></div></div>
       <div class="bonus-body"><span class="k">Resposta 3 · O primeiro passo</span><h3>Primeira Venda em 7 Dias</h3>
       <p>Plano dia a dia: escolher sabores, produzir pouco, fotografar, anunciar e vender — começando pequeno para não perder ingrediente.</p>
-      <p class="solves">Resolve: “e se eu fizer e não vender?”</p></div></article>
+      <ul class="inside-list"><li>Um passo claro por dia, sem pular etapa</li><li>Produção pequena antes de gastar muito</li><li>Foto, anúncio e oferta na ordem certa</li></ul><p class="solves">Resolve: “e se eu fizer e não vender?”</p></div></article>
   </div>
-  <a class="btn mid-cta" href="#ofertas">Quero as três respostas por R$ 27</a>
+  <div class="evolution"><h3>Juntos, eles formam sua evolução</h3>
+  <p>Você não recebe materiais soltos. Recebe uma sequência: faz o dindin certo, descobre quanto cobrar, divulga com material profissional e segue um plano para a primeira venda. Isso não promete faturamento — nenhuma oferta séria pode prometer. Mas aumenta sua chance de vender com lucro, porque você para de depender de chute, vergonha e improviso.</p>
+  <div class="evo-chain"><span>1 · Fazer certo</span><i>→</i><span>2 · Cobrar certo</span><i>→</i><span>3 · Divulgar pronta</span><i>→</i><span>4 · Primeira venda</span><i>→</i><span>5 · Repetir e crescer</span></div></div>
+  <a class="btn mid-cta" href="#ofertas">Quero o Completo por R$ 27</a>
   <p class="cta-note" style="text-align:center">Pagamento único · Garantia de 7 dias</p>
 </div></section>
 
 <section class="offers-sec" id="ofertas"><div class="wrap">
   <div class="center">
-    <span class="eyebrow">As duas opções</span>
-    <h2 class="sec-title">Aprender a fazer — ou fazer e começar a vender</h2>
+    <span class="eyebrow">Agora sim, a escolha</span>
+    <h2 class="sec-title">Essencial para aprender. Completo para aprender e começar a vender.</h2>
     <p class="sec-lead">Pagamento único no Pix, cartão de crédito em até 6x ou Google Pay · acesso imediato após a confirmação · garantia de 7 dias nos dois pacotes.</p>
   </div>
   <div class="offers">
