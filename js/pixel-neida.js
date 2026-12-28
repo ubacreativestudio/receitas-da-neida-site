@@ -37,6 +37,12 @@
     s.parentNode.insertBefore(t, s);
   })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
 
+  /* Eventos customizados da landing (exit-intent etc.), UTMs originais preservadas.
+     Em ?teste=neida esta função nem existe: nada dispara. */
+  window.NeidaPixelTrack = function (name, params) {
+    fbq('trackCustom', name, merge(params || {}));
+  };
+
   fbq('init', '1205310051935642');
   fbq('track', 'PageView');
 
@@ -59,6 +65,8 @@
       if (kind === 'essencial' && !btn.closest('#specialOffer')) {
         fbq('trackCustom', 'OfertaEspecialVista', merge({
           content_name: 'dindin-completo-especial',
+          nd_trigger: 'essencial_click',
+          nd_offer: 'completo_especial_2190',
           value: 21.9,
           currency: 'BRL'
         }));
@@ -68,6 +76,8 @@
       var values = { 'essencial': 19.9, 'completo': 27, 'completo-especial': 21.9 };
       fbq('track', 'InitiateCheckout', merge({
         content_name: 'dindin-' + kind,
+        nd_trigger: btn.getAttribute('data-trigger') || 'pacote',
+        nd_offer: kind === 'completo-especial' ? 'completo_especial_2190' : kind,
         content_category: kind === 'completo-especial' ? 'oferta-especial' : 'oferta-principal',
         content_type: 'product',
         value: values[kind] || 27,
