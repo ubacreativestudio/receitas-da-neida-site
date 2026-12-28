@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Dindin Gourmet que Vende — 10 sabores com medida exata, calculadora de lucro, kit de divulgação e plano de primeira venda em 7 dias. Receitas da Neida.">
+<meta name="description" content="Dindin Gourmet que Vende — 10 sabores com medida exata, calculadora digital de lucro no celular, kit de divulgação e plano de primeira venda em 7 dias. Receitas da Neida.">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-neida-branco.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-neida-branco-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon-neida-branco.png">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Receitas da Neida">
 <meta property="og:title" content="Dindin Gourmet que Vende — Receitas da Neida">
-<meta property="og:description" content="10 sabores com medida exata, calculadora de lucro, kit de divulgação, plano de primeira venda e guias de Instagram e WhatsApp para vender mais. Essencial R$ 19,90 · Completo R$ 27,00 · Garantia de 7 dias.">
+<meta property="og:description" content="10 sabores com medida exata, calculadora digital de lucro no celular com relatório em PDF, kit de divulgação, plano de primeira venda e guias de Instagram e WhatsApp para vender mais. Essencial R$ 19,90 · Completo R$ 27,00 · Garantia de 7 dias.">
 <meta property="og:url" content="https://www.receitasdaneida.com.br/dindinlucrativo/">
 <meta property="og:image" content="https://www.receitasdaneida.com.br/img/dindin/og-dindin-gourmet.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -558,6 +558,23 @@ html{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){.evo-flow::before,.evo-step{animation:none}}
 @media(min-width:760px){.evo-flow{grid-template-columns:repeat(5,1fr)}.evo-flow::before{left:10%;right:10%;top:23px;bottom:auto;width:auto;height:3px;background:linear-gradient(90deg,var(--dourado),var(--verde),var(--dourado));background-size:200% 100%;animation:evoLineX 4s linear infinite}.evo-step{flex-direction:column;text-align:center;align-items:center;padding:18px 14px}@keyframes evoLineX{to{background-position:200% 0}}}
 
+/* Calculadora digital — diferencial oficial do Completo */
+.calc-digital{margin-top:22px;background:linear-gradient(135deg,var(--marrom),#54331d);color:#fff;border-radius:28px;padding:26px 22px;display:grid;gap:24px;overflow:hidden;box-shadow:0 24px 54px rgba(59,35,20,.22)}
+.calc-digital .k{display:inline-block;background:var(--dourado);color:var(--marrom);font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;border-radius:999px;padding:7px 12px}
+.calc-digital h3{font-family:Fraunces,serif;font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.08;margin:14px 0 10px;color:#fff}
+.calc-digital h3 em{color:var(--dourado);font-style:normal}
+.calc-digital p{color:#F3E5CC;line-height:1.6}
+.calc-steps{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
+.calc-steps li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(250,243,231,.16);border-radius:16px;padding:13px 14px;line-height:1.45}
+.calc-steps b{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center}
+.calc-results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.calc-results div{background:#FFF6DE;color:var(--marrom);border-radius:16px;padding:14px}
+.calc-results strong{display:block;font-size:1rem}.calc-results span{color:var(--muted);font-size:.9rem;line-height:1.4}
+.calc-phone{margin:0;justify-self:center;width:min(330px,100%)}
+.calc-phone img{width:100%;height:auto;display:block;border-radius:26px;border:6px solid rgba(255,255,255,.92);box-shadow:0 24px 50px rgba(0,0,0,.32)}
+.calc-phone figcaption{text-align:center;color:#F3E5CC;font-weight:800;font-size:.9rem;margin-top:12px;line-height:1.4}
+.calc-access{margin-top:16px;background:rgba(79,122,84,.28);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 16px;font-weight:800;color:#fff;line-height:1.5}
+@media(min-width:820px){.calc-digital{grid-template-columns:1.15fr .85fr;align-items:center;padding:38px}.calc-results{grid-template-columns:repeat(4,1fr)}}
 /* Cinco bônus: 3 em cima, 2 embaixo no desktop; empilhados e grandes no mobile */
 @media(min-width:760px){.bonus-grid{grid-template-columns:repeat(6,1fr)}.bonus-grid .bonus{grid-column:span 2}.bonus-grid .bonus:nth-child(4),.bonus-grid .bonus:nth-child(5){grid-column:span 3}}
 /* Popup oferta especial Completo R$ 21,90 — mobile primeiro, cabe sem corte */
@@ -716,7 +733,7 @@ body.exit-lock{overflow:hidden}
     </figure>
     <ul class="hero-benefits">
       <li><strong>Produzir</strong> 10 sabores com medida exata em gramas e ml</li>
-      <li><strong>Calcular</strong> o preço certo, sem trabalhar de graça</li>
+      <li><strong>Calcular</strong> no celular: custo, faturamento e quanto sobra, sem trabalhar de graça</li>
       <li><strong>Divulgar</strong> com Instagram e WhatsApp prontos para vender</li>
     </ul>
     <a class="btn" href="#ofertas">Quero o Completo por R$ 27</a>
@@ -851,13 +868,13 @@ body.exit-lock{overflow:hidden}
   <div class="center">
     <span class="eyebrow">Parte 2 · Os 5 bônus · Só no Completo</span>
     <h2 class="sec-title">Depois, os bônus que transformam receita em venda</h2>
-    <p class="sec-lead">O produto principal ensina a fazer certo. Os bônus são ferramentas prontas para usar: um faz a conta, outro deixa a divulgação pronta, o terceiro organiza sua primeira semana — e os dois novos guias ensinam você a ser encontrada no Instagram e a fechar o pedido no WhatsApp. Juntos, eles tiram os pontos onde muita aluna para antes de faturar.</p>
+    <p class="sec-lead">O produto principal ensina a fazer certo. Os bônus são ferramentas prontas para usar: a calculadora digital faz a conta no seu celular, outro deixa a divulgação pronta, o terceiro organiza sua primeira semana — e os dois novos guias ensinam você a ser encontrada no Instagram e a fechar o pedido no WhatsApp. Juntos, eles tiram os pontos onde muita aluna para antes de faturar.</p>
   </div>
   <div class="bonus-grid">
     <article class="bonus"><div class="mock-stage"><div class="mock-3d"><img src="../img/dindin/mockup-3d-calculadora-v3-800.webp" alt="Livro Calculadora de Lucro do Dindin em 3D, bônus do Método Dindin Certo" loading="lazy" decoding="async" width="800" height="1000"></div></div>
-      <div class="bonus-body"><span class="k">Bônus #1 · A conta certa</span><h3>Calculadora de Lucro do Dindin</h3>
-      <p>Preenche o preço dos ingredientes da sua cidade e ela mostra custo, preço de venda e lucro por sabor e por lote — antes de você comprar.</p>
-      <ul class="inside-list"><li>Você digita os preços da sua cidade</li><li>Ela calcula custo por unidade e por lote</li><li>Mostra preço de venda, margem e lucro</li></ul><p class="solves">Resolve: “e se eu errar nas contas?”</p></div></article>
+      <div class="bonus-body"><span class="k">Bônus #1 · Diferencial do Completo</span><h3>Calculadora Digital de Lucro da Neida</h3>
+      <p>Não é planilha complicada: é uma calculadora feita para o seu celular. Você escolhe a receita, coloca quanto pagou em cada item na sua cidade e ela faz todas as contas para você.</p>
+      <ul class="inside-list"><li>Escolha o produto e a receita que vai fazer</li><li>Preencha o valor de cada ingrediente e embalagem</li><li>Veja investimento, custo por unidade, faturamento e quanto sobra</li><li>Salve o relatório em PDF para guardar e consultar</li></ul><p class="solves">Resolve: “e se eu errar nas contas?”</p></div></article>
     <article class="bonus"><div class="mock-stage"><div class="mock-3d"><img src="../img/dindin/mockup-3d-kit-v3-800.webp" alt="Livro Kit Pronto para Divulgar em 3D, bônus do Método Dindin Certo" loading="lazy" decoding="async" width="800" height="1000"></div></div>
       <div class="bonus-body"><span class="k">Bônus #2 · O cardápio pronto</span><h3>Kit Pronto para Divulgar</h3>
       <p>Cardápio editável, etiquetas e mensagens prontas de WhatsApp para divulgar com material profissional, sem aparecer falando na câmera.</p>
@@ -874,6 +891,26 @@ body.exit-lock{overflow:hidden}
       <div class="bonus-body"><span class="k">Bônus #5 · Fechar o pedido</span><h3>Guia WhatsApp Profissional para Fechar Vendas</h3>
       <p>É no WhatsApp que a conversa vira pedido — ou morre no “vou pensar”. Você aprende a montar catálogo por sabor com foto e preço, saudação e respostas rápidas, roteiro de atendimento até o resumo do pedido e etiquetas para não perder nenhuma encomenda.</p>
       <ul class="inside-list"><li>Catálogo por sabor, com foto, preço e descrição</li><li>Saudação, ausência e respostas rápidas prontas</li><li>Roteiro até o fechamento e etiquetas de pedidos</li></ul><p class="solves">Resolve: “a cliente pergunta e some”</p></div></article>
+  </div>
+  <div class="calc-digital" id="calculadora-digital" aria-label="Calculadora Digital de Lucro da Neida, bônus exclusivo do pacote Completo">
+    <div>
+      <span class="k">Diferencial · Só no Completo</span>
+      <h3>Você não precisa saber fazer conta. <em>A calculadora faz por você.</em></h3>
+      <p>Este é um dos maiores diferenciais do Método Dindin Certo: cada aluna do pacote Completo usa a Calculadora Digital de Lucro da Neida direto no celular, com as nossas receitas e os preços da realidade dela.</p>
+      <ol class="calc-steps">
+        <li><b>1</b><span><strong>Escolha o produto e a receita</strong> que você vai fazer, com a medida exata já preenchida.</span></li>
+        <li><b>2</b><span><strong>Coloque quanto pagou</strong> em cada ingrediente, saquinho e etiqueta na sua cidade.</span></li>
+        <li><b>3</b><span><strong>Veja o resultado na hora</strong> e ajuste o preço antes de gastar com o lote.</span></li>
+      </ol>
+      <div class="calc-results">
+        <div><strong>Investimento</strong><span>quanto custa fazer o lote</span></div>
+        <div><strong>Custo por dindin</strong><span>sem chute e sem conta manual</span></div>
+        <div><strong>Faturamento</strong><span>quanto entra se vender o lote</span></div>
+        <div><strong>Quanto sobra</strong><span>resultado estimado por unidade e por lote</span></div>
+      </div>
+      <p class="calc-access">Acesso exclusivo para alunas do Completo, direto pelo celular — sem instalar programa e sem entender de planilha. No final, você ainda salva o relatório em PDF para guardar, imprimir ou consultar quando for comprar os ingredientes.</p>
+    </div>
+    <figure class="calc-phone"><img src="../img/dindin/calculadora-digital-mobile-640.webp" alt="Tela real da Calculadora Digital de Lucro da Neida no celular, em cinco passos simples: produto, receita, ingredientes, custos e resultado" loading="lazy" decoding="async" width="390" height="900"><figcaption>Simples para qualquer mulher usar: letras grandes, passos claros e resultado na hora.</figcaption></figure>
   </div>
   <div class="evolution"><h3>Juntos, eles formam sua evolução</h3>
   <p>Não são materiais soltos. É uma sequência para você parar de depender de chute, vergonha e improviso — sem promessa de faturamento, com chance real de vender com lucro.</p>
@@ -904,7 +941,7 @@ body.exit-lock{overflow:hidden}
       <ul>
         <li><span class="tick">✓</span> <span><strong>Método Dindin Gourmet que Vende</strong> — 10 sabores com medida exata</span></li>
         <li><span class="tick">✓</span> Base Cremosa + produção, conservação e etiqueta</li>
-        <li><span class="no">—</span> <span class="dim">Calculadora de Lucro do Dindin</span></li>
+        <li><span class="no">—</span> <span class="dim">Calculadora Digital de Lucro da Neida no celular</span></li>
         <li><span class="no">—</span> <span class="dim">Kit Pronto para Divulgar</span></li>
         <li><span class="no">—</span> <span class="dim">Primeira Venda em 7 Dias</span></li>
         <li><span class="no">—</span> <span class="dim">Guia Instagram Profissional para Vender Mais</span></li>
@@ -933,7 +970,7 @@ body.exit-lock{overflow:hidden}
       <p class="receive">Você recebe tudo do Essencial, mais</p>
       <ul>
         <li><span class="tick">✓</span> Método Dindin Gourmet que Vende (10 sabores, medida exata)</li>
-        <li><span class="tick">✓</span> <span><strong>Calculadora de Lucro do Dindin</strong> — custo, preço e lucro por sabor, com os preços da sua cidade</span></li>
+        <li><span class="tick">✓</span> <span><strong>Calculadora Digital de Lucro da Neida</strong> — acesso exclusivo no celular: escolha a receita, coloque os valores da sua cidade e veja investimento, faturamento, quanto sobra e relatório em PDF</span></li>
         <li><span class="tick">✓</span> <span><strong>Kit Pronto para Divulgar</strong> — cardápio editável, etiquetas e mensagens prontas de WhatsApp</span></li>
         <li><span class="tick">✓</span> <span><strong>Primeira Venda em 7 Dias</strong> — plano dia a dia para sair do papel começando pequeno</span></li>
         <li><span class="tick">✓</span> <span><strong>Guia Instagram Profissional para Vender Mais</strong> — vitrine no bairro: perfil, bio, destaques e primeiras postagens prontas</span></li>
@@ -954,7 +991,7 @@ body.exit-lock{overflow:hidden}
       </div>
     </article>
   </div>
-  <p class="anchor">Por <b>R$ 7,10 a mais</b> que o Essencial, você leva os <b>5 bônus</b>: a conta, a divulgação, o primeiro passo — e os guias para <b>ser encontrada no Instagram e fechar no WhatsApp</b>.</p>
+  <p class="anchor">Por <b>R$ 7,10 a mais</b> que o Essencial, você leva os <b>5 bônus</b>: a calculadora digital que faz a conta no seu celular, a divulgação, o primeiro passo — e os guias para <b>ser encontrada no Instagram e fechar no WhatsApp</b>.</p>
   <div class="trust-band" aria-label="Compra segura" tabindex="0">
     <div class="trust-track">
       <div class="trust-group">
@@ -999,6 +1036,7 @@ body.exit-lock{overflow:hidden}
     <details><summary>Tenho vergonha de vender. Isso é para mim?</summary><p>É justamente para você. O Kit traz cardápio e mensagens prontas para divulgar pelo WhatsApp e pelo status, sem precisar aparecer falando na câmera nem bater de porta em porta. Você começa oferecendo para quem já te conhece, com material profissional.</p></details>
     <details><summary>E se eu fizer e não vender para ninguém?</summary><p>O plano manda começar com lote pequeno de 10 unidades e divulgar antes de produzir muito. Você testa com pouco ingrediente, aprende o que a sua vizinhança compra e só aumenta com demanda. Começar pequeno é a proteção contra perder dinheiro.</p></details>
     <details><summary>Na minha cidade ninguém paga caro em dindin. E aí?</summary><p>Por isso a calculadora usa os preços da sua cidade: ela mostra seu custo real e o preço que faz sentido aí — não um número copiado de vídeo de outra região. Se a conta não fechar num sabor, você descobre antes de comprar o ingrediente.</p></details>
+    <details><summary>Como funciona a Calculadora Digital de Lucro?</summary><p>Ela é exclusiva para alunas do pacote Completo e funciona direto no celular. Você escolhe a receita, preenche quanto pagou em cada item na sua cidade e a calculadora mostra o investimento do lote, o custo de cada dindin, o faturamento projetado e quanto pode sobrar. No final, você salva o relatório em PDF. Você não precisa instalar programa nem saber mexer em planilha.</p></details>
     <details><summary>Quanto custa começar?</summary><p>Depende dos preços da sua cidade, e é exatamente para isso que serve a calculadora: você preenche e sabe o custo do primeiro lote antes de gastar. O lote de teste é pequeno, de 10 unidades.</p></details>
     <details><summary>Preciso de freezer grande?</summary><p>Não. O lote é de 10 unidades de 120 g. Você começa com o freezer de casa e cresce com a demanda.</p></details>
     <details><summary>Quanto tempo dura no freezer?</summary><p>O material traz conservação e validade por preparo, com etiqueta para você controlar data e sabor sem confusão.</p></details>
@@ -1045,7 +1083,7 @@ body.exit-lock{overflow:hidden}
     <h2 id="specialTitle">Espera: leve o <b>Completo por só R$ 2,00 a mais</b></h2>
     <p class="special-lead">Você ia levar só as receitas. Por quase o mesmo preço, leve também os 5 bônus: a conta, a divulgação, o primeiro passo e os guias de Instagram e WhatsApp para vender mais.</p>
     <div class="special-mocks">
-      <figure><img src="../img/dindin/mockup-3d-calculadora-v3-800.webp" alt="Calculadora de Lucro do Dindin em 3D" loading="lazy" decoding="async" width="800" height="1000"><figcaption>Calculadora de Lucro</figcaption></figure>
+      <figure><img src="../img/dindin/mockup-3d-calculadora-v3-800.webp" alt="Calculadora de Lucro do Dindin em 3D" loading="lazy" decoding="async" width="800" height="1000"><figcaption>Calculadora Digital de Lucro</figcaption></figure>
       <figure><img src="../img/dindin/mockup-3d-kit-v3-800.webp" alt="Kit Pronto para Divulgar em 3D" loading="lazy" decoding="async" width="800" height="1000"><figcaption>Kit Pronto para Divulgar</figcaption></figure>
       <figure><img src="../img/dindin/mockup-3d-primeira-venda-v3-800.webp" alt="Primeira Venda em 7 Dias em 3D" loading="lazy" decoding="async" width="800" height="1000"><figcaption>Primeira Venda em 7 Dias</figcaption></figure>
       <figure><img src="../img/dindin/mockup-3d-instagram-profissional-800.webp" alt="Guia Instagram Profissional para Vender Mais em 3D" loading="lazy" decoding="async" width="800" height="1000"><figcaption>Instagram Profissional</figcaption></figure>
@@ -1329,7 +1367,7 @@ body.exit-lock{overflow:hidden}
       <img class="exit-hero" src="../img/dindin/banner-oficial-livro-tablet-640.webp" alt="Dindin Gourmet que Vende, tablet com receita e dindins gourmet" loading="lazy" decoding="async" width="640" height="800">
       <ul class="exit-stack">
         <li><strong>Dindin Gourmet que Vende</strong> — 10 sabores com medida exata</li>
-        <li><strong>Calculadora de Lucro</strong> — preço sem chute</li>
+        <li><strong>Calculadora Digital de Lucro</strong> — no celular, com relatório em PDF</li>
         <li><strong>Kit Pronto para Divulgar</strong> — cardápio e textos prontos</li>
         <li><strong>Primeira Venda em 7 Dias</strong> — plano dia a dia para começar</li>
         <li><strong>Guia Instagram Profissional</strong> — ser encontrada no seu bairro</li>
