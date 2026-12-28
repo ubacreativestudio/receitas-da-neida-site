@@ -20,6 +20,6 @@ function filtrar(){
   if(empty)empty.classList.toggle('show',vis===0);
 }
 chips.forEach(ch=>ch.addEventListener('click',()=>{
-  chips.forEach(x=>x.classList.remove('active'));ch.classList.add('active');cat=ch.dataset.filter;filtrar();
+  chips.forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});ch.classList.add('active');ch.setAttribute('aria-pressed','true');cat=ch.dataset.filter;filtrar();
 }));
 if(search)search.addEventListener('input',filtrar);
