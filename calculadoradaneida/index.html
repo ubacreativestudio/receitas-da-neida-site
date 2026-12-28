@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--brown:#3B2314;--gold:#E9B949;--cream:#FAF3E7;--terra:#C05621;--green:#4F7A54;--green-d:#3c6242;--line:#e7d9c6;--mut:#7a6552}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--cream);color:var(--brown)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-size:18px;margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--cream);color:var(--brown)}
 h1,h2,h3{font-family:Fraunces,serif;line-height:1.12;margin:0}
 .top{background:var(--brown);color:#fff;padding:14px 16px 0}
 .topin{max-width:880px;margin:auto}
@@ -29,11 +29,11 @@ nav.steps{position:sticky;top:0;z-index:20;background:#fffdf8f2;backdrop-filter:
 main{max-width:880px;margin:auto;padding:18px 14px 110px}
 section{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 18px;margin:16px 0;box-shadow:0 4px 20px #3b23140d;scroll-margin-top:74px}
 .kicker{color:var(--terra);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-section h2{font-size:27px;margin:5px 0 6px}.sub{color:var(--mut);line-height:1.55;margin:0 0 16px}
+section h2{font-size:27px;margin:5px 0 6px}.sub{font-size:17px;color:var(--mut);line-height:1.6;margin:0 0 16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{border:2px solid var(--line);border-radius:18px;padding:16px;background:#fffdf8;text-align:left;font:inherit;color:inherit;width:100%}
 button.card{cursor:pointer}button.card.sel{border-color:var(--green);background:#f1f7f0;box-shadow:0 0 0 3px #4f7a5426}
-.card h3{font-size:20px}.card p{color:var(--mut);font-size:14px;line-height:1.5;margin:7px 0}
+.card h3{font-size:20px}.card p{color:var(--mut);font-size:16px;line-height:1.5;margin:7px 0}
 .tag{display:inline-block;background:var(--green);color:#fff;border-radius:99px;padding:4px 10px;font-size:11.5px;font-weight:800}
 .tag.soon{background:#eadfc9;color:var(--brown)}
 .card.off{opacity:.62}
@@ -49,8 +49,8 @@ button.card{cursor:pointer}button.card.sel{border-color:var(--green);background:
 .ing.ok{border-color:#bcd2be}.inghead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .inghead b{font-size:16.5px}.used{background:var(--brown);color:#fff;border-radius:99px;padding:5px 11px;font-weight:800;font-size:13px;white-space:nowrap}
 .inggrid{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:9px;margin-top:12px}
-label{display:block;font-weight:800;font-size:13px;margin:0 0 6px}
-input,select{width:100%;min-height:54px;font:inherit;font-size:17px;font-weight:700;border:2px solid #dccbb2;border-radius:13px;padding:10px;background:#fff;color:var(--brown)}
+label{display:block;font-weight:800;font-size:15px;margin:0 0 6px}
+input,select{width:100%;min-height:62px;font:inherit;font-size:19px;font-weight:700;border:2px solid #dccbb2;border-radius:13px;padding:10px;background:#fff;color:var(--brown)}
 input:focus,select:focus{outline:3px solid #e9b94966;border-color:var(--gold)}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
 .chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;color:var(--brown)}
@@ -82,7 +82,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{padding:11px 8px
 tr.hl td{background:#f1f7f0;font-weight:800}
 .warn{background:#fff0e6;border:1.5px solid #f0c3a5;color:#7c3410;border-radius:14px;padding:14px;line-height:1.55;font-weight:700;margin-top:13px}
 .good{background:#eef6ee;border:1.5px solid #bcd2be;color:#2f5234;border-radius:14px;padding:14px;line-height:1.55;font-weight:700;margin-top:13px}
-.btn{width:100%;min-height:60px;border:0;border-radius:16px;background:var(--green);color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer;margin-top:14px}
+.btn{width:100%;min-height:68px;border:0;border-radius:16px;background:var(--green);color:#fff;font:inherit;font-size:19px;font-weight:800;cursor:pointer;margin-top:14px}
 .btn.gold{background:var(--gold);color:var(--brown)}.btn.ghost{background:#fff;color:var(--brown);border:2px solid var(--line)}
 .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#3b2314f5;color:#fff;padding:11px 16px calc(11px + env(safe-area-inset-bottom))}
 .stickyin{max-width:880px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -97,7 +97,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;line-height:1.6;padding
 <div class="brand"><img src="../img/dindin/logo-neida.webp" alt="Receitas da Neida"><div><span>MÉTODO DINDIN CERTO</span><b>Calculadora de Lucro da Neida</b></div></div>
 <div class="hero"><div>
 <h1>Saiba quanto custa, quanto cobrar e <em>quanto sobra</em> em cada receita.</h1>
-<p>Escolha o produto, escolha a receita e preencha com os preços que <b>você</b> paga na sua cidade. A calculadora faz todas as contas — você não precisa de planilha nem de fazer conta manual.</p>
+<p>É simples, em 5 passos: escolha o produto, escolha a receita e coloque os preços que <b>você</b> paga na sua cidade. Nós fazemos todas as contas para você.</p><p><b>Sem pressa:</b> pode errar e corrigir quantas vezes quiser. Seus valores ficam salvos neste celular.</p>
 <div class="pills"><span class="pill">✓ Medida exata da receita oficial</span><span class="pill">✓ Preços da sua realidade</span><span class="pill">✓ Resultado na hora</span><span class="pill">✓ Relatório em PDF</span></div>
 </div><img src="../img/dindin/hero-dindins-640.webp" alt="Dindins gourmet da Neida"></div>
 </div></header>
@@ -134,7 +134,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;line-height:1.6;padding
 <div class="field"><label>Etiquetas: pacote com quantas?</label><input id="labelQty" inputmode="numeric" placeholder="Ex.: 50"></div>
 <div class="field"><label>Preço do pacote de etiquetas (R$)</label><input id="labelPrice" inputmode="decimal" placeholder="Ex.: 12,00"></div>
 </div>
-<h3 style="font-size:20px;margin:18px 0 4px">Outras despesas do lote <small style="font-family:inherit;color:var(--mut);font-size:13px">(opcional, mas deixa a conta mais verdadeira)</small></h3>
+<h3 style="font-size:20px;margin:18px 0 4px">Outros gastos do lote — só se você tiver <small style="font-family:inherit;color:var(--mut);font-size:13px">(opcional, mas deixa a conta mais verdadeira)</small></h3>
 <div id="extrasBox"></div>
 <h3 style="font-size:20px;margin:18px 0 4px">Rendimento e preço de venda</h3>
 <div class="row">
@@ -145,8 +145,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;line-height:1.6;padding
 <input type="range" id="priceRange" min="2" max="15" step="0.5" value="6">
 <div class="row"><input id="price" inputmode="decimal" value="6,00"><div class="chips" style="align-content:center" id="priceChips"></div></div></div>
 <div class="row">
-<div class="field"><label>Taxa de venda (%)</label><input id="feePct" inputmode="decimal" value="0"><small>Cartão, aplicativo ou comissão. Pix direto: 0.</small></div>
-<div class="field"><label>Margem que você quer (%)</label><input id="desiredMargin" inputmode="numeric" value="50"><small>Usamos para sugerir seu preço ideal.</small></div>
+<div class="field"><label>Taxa de cartão ou aplicativo (%)</label><input id="feePct" inputmode="decimal" value="0"><small>Cartão, aplicativo ou comissão. Pix direto: 0.</small></div>
+<div class="field"><label>Quanto você quer que sobre (%)</label><input id="desiredMargin" inputmode="numeric" value="50"><small>Ex.: 50 quer dizer que metade do preço sobra para você.</small></div>
 </div>
 <button class="btn gold" onclick="go('s5')">Ver meu resultado →</button></section>
 
@@ -159,7 +159,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;line-height:1.6;padding
 </section>
 </main>
 <footer>RECEITAS DA NEIDA • @receitasdaneida<br>Receitas fáceis que viram renda.</footer>
-<div class="stickybar"><div class="stickyin"><div><small>CUSTO POR UNIDADE</small><b id="stickyCost">—</b></div><div style="text-align:right"><small>RESULTADO ESTIMADO DO LOTE</small><b id="stickyResult">—</b></div><a href="#s5">Ver resultado</a></div></div>
+<div class="stickybar"><div class="stickyin"><div><small>CUSTO DE 1 DINDIN</small><b id="stickyCost">—</b></div><div style="text-align:right"><small>QUANTO SOBRA NO LOTE</small><b id="stickyResult">—</b></div><a href="#s5">Ver resultado</a></div></div>
 
 <script src="calc-core.js"></script>
 <script>
@@ -188,9 +188,9 @@ function renderItems(){
  <div class="ing" id="ing${i}">
   <div class="inghead"><b>${it[0]}</b><span class="used">usa ${it[1]} ${it[2]}</span></div>
   <div class="inggrid">
-   <div><label>Embalagem que comprei</label><input class="pack" data-i="${i}" inputmode="decimal" placeholder="Ex.: ${it[2]==='g'?'1000':'1000'}"></div>
+   <div><label>Tamanho da embalagem que você comprou</label><input class="pack" data-i="${i}" inputmode="decimal" placeholder="Ex.: ${it[2]==='g'?'1000':'1000'}"></div>
    <div><label>Unidade</label><select class="unit" data-i="${i}">${it[2]==='g'?'<option value="1">gramas (g)</option><option value="1000">quilos (kg)</option>':'<option value="1">mililitros (ml)</option><option value="1000">litros (L)</option>'}</select></div>
-   <div class="pricef"><label>Preço que paguei (R$)</label><input class="iprice" data-i="${i}" inputmode="decimal" placeholder="Ex.: 20,00"></div>
+   <div class="pricef"><label>Preço que você pagou por ela (R$)</label><input class="iprice" data-i="${i}" inputmode="decimal" placeholder="Ex.: 20,00"></div>
   </div>
   <div class="chips">${PRESETS[it[2]].map(p=>`<button class="chip" onclick="preset(${i},${p})">${p>=1000?(p/1000)+(it[2]==='g'?' kg':' L'):p+' '+it[2]}</button>`).join('')}</div>
   <div class="costline empty" id="cost${i}"><span>Preencha para ver o custo</span><b>—</b></div>
@@ -245,27 +245,27 @@ function calc(){
  const marginMsg=r.margin<0?`<div class="warn">⚠️ Neste preço você <b>não cobre os custos</b> informados. Suba o preço, reduza custos ou reveja o rendimento antes de vender.</div>`
   :r.margin<25?`<div class="warn">⚠️ Margem apertada (${r.margin.toFixed(1)}%). Qualquer imprevisto come o resultado. Considere testar um preço maior.</div>`
   :`<div class="good">✅ Margem de ${r.margin.toFixed(1)}% sobre o preço, com os custos informados. Confira se não ficou nenhum custo de fora.</div>`;
- const sugg=[30,40,50].map(m=>{const p=(m+d.feePct<100)?r.unitCost/(1-(m+d.feePct)/100):null;return `<tr class="${Math.abs(m-d.desiredMargin)<5?'hl':''}"><td>Margem de ${m}%</td><td>${p==null?'—':money(p)}</td></tr>`}).join('');
+ const sugg=[30,40,50].map(m=>{const p=(m+d.feePct<100)?r.unitCost/(1-(m+d.feePct)/100):null;return `<tr class="${Math.abs(m-d.desiredMargin)<5?'hl':''}"><td>${m}% do preço</td><td>${p==null?'—':money(p)}</td></tr>`}).join('');
  $('out').innerHTML=`
  ${filled<d.items.length?`<div class="warn">Faltam ${d.items.length-filled} ingrediente(s) sem preço. O resultado abaixo está <b>incompleto</b> — volte ao passo 3 e preencha todos.</div>`:''}
- <div class="bigresult" style="margin-top:13px"><small>CUSTO DE CADA UNIDADE</small><div class="val">${money(r.unitCost)}</div>
+ <div class="bigresult" style="margin-top:13px"><small>QUANTO CUSTA FAZER 1 DINDIN</small><div class="val">${money(r.unitCost)}</div>
  <p>Vendendo a ${money(d.price)}, sobram <b>${money(r.unitResult)}</b> por unidade antes de custos não informados.</p></div>
  <div class="kpis">
   <div class="kpi"><small>Custo total do lote</small><b>${money(r.batchCost)}</b></div>
   <div class="kpi"><small>Faturamento projetado (${d.soldQty||0} un.)</small><b>${money(r.revenue)}</b></div>
-  <div class="kpi ${r.result>=0?'good':'bad'}"><small>Resultado estimado do lote</small><b>${money(r.result)}</b></div>
-  <div class="kpi ${r.margin>=25?'good':r.margin<0?'bad':''}"><small>Margem sobre o preço</small><b>${r.margin.toFixed(1)}%</b></div>
-  <div class="kpi"><small>Markup sobre o custo</small><b>${r.markup.toFixed(1)}%</b></div>
-  <div class="kpi"><small>Ponto de equilíbrio</small><b>${r.breakEven==null?'—':r.breakEven+' un.'}</b></div>
+  <div class="kpi ${r.result>=0?'good':'bad'}"><small>Quanto sobra no lote inteiro</small><b>${money(r.result)}</b></div>
+  <div class="kpi ${r.margin>=25?'good':r.margin<0?'bad':''}"><small>De cada R$ 10 vendidos, sobram</small><b>${money(r.margin/10)}</b></div>
+  <div class="kpi"><small>Acréscimo sobre o custo (markup)</small><b>${r.markup.toFixed(1)}%</b></div>
+  <div class="kpi"><small>Precisa vender pelo menos</small><b>${r.breakEven==null?'—':r.breakEven+' un.'}</b></div>
  </div>
  <h3 style="font-size:19px;margin-top:20px">Para onde vai o custo do lote</h3>
  <div class="comp"><i style="width:${pct(r.ingredients)}%;background:var(--gold)"></i><i style="width:${pct(r.packaging)}%;background:var(--terra)"></i><i style="width:${pct(r.extras)}%;background:var(--green)"></i></div>
  <div class="legend"><span><span class="dot" style="background:var(--gold)"></span>Ingredientes ${money(r.ingredients)}</span><span><span class="dot" style="background:var(--terra)"></span>Embalagens ${money(r.packaging)}</span><span><span class="dot" style="background:var(--green)"></span>Outras despesas ${money(r.extras)}</span></div>
- <h3 style="font-size:19px;margin-top:20px">Preço para cada margem</h3>
- <table><tr><th>Se você quer</th><th>Cobre pelo menos</th></tr>${sugg}
- <tr class="hl"><td>Sua margem desejada (${d.desiredMargin||0}%)</td><td>${r.suggestedPrice==null?'—':money(r.suggestedPrice)}</td></tr></table>
+ <h3 style="font-size:19px;margin-top:20px">Quanto cobrar para sobrar bem</h3>
+ <table><tr><th>Se você quer que sobre</th><th>Cobre pelo menos</th></tr>${sugg}
+ <tr class="hl"><td>O que você escolheu (${d.desiredMargin||0}%)</td><td>${r.suggestedPrice==null?'—':money(r.suggestedPrice)}</td></tr></table>
  ${marginMsg}
- <p style="color:var(--mut);font-size:13.5px;line-height:1.6"><b>Margem</b> é quanto sobra de cada real vendido. <b>Markup</b> é quanto você acrescenta sobre o custo. São contas diferentes — por isso os dois aparecem.</p>`;
+ <p style="color:var(--mut);font-size:13.5px;line-height:1.6"><b>Para entender:</b> se de cada R$ 10 vendidos sobram R$ 5, sua margem é de 50%. É esse número que mostra se o preço está bom.</p>`;
  // steps state
  document.querySelectorAll('.stepbtn').forEach((b,i)=>{
    b.classList.toggle('done',i<2||(i===2&&filled===d.items.length));
