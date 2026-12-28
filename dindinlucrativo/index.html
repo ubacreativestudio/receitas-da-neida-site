@@ -998,6 +998,10 @@ body.exit-lock{overflow:hidden}
     var all=new URLSearchParams(window.location.search);
     var params=new URLSearchParams();
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){var v=all.get(k);if(v)params.set(k,v)});
+    /* Origem interna do ticket para leitura no Painel/Wiapy, sem tocar nas UTMs do anúncio */
+    var kind=btn.getAttribute('data-checkout');
+    params.set('nd_offer',kind==='completo-especial'?'completo_especial_2190':(kind==='essencial'?'essencial_1990':'completo_2700'));
+    params.set('nd_trigger',btn.getAttribute('data-trigger')||'pacote');
     var qs=params.toString();
     if(qs){ btn.href=btn.href+(btn.href.indexOf('?')===-1?'?':'&')+qs; }
     btn.addEventListener('click',function(ev){
