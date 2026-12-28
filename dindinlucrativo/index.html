@@ -618,6 +618,48 @@ body.special-lock{overflow:hidden}
 .exit-refuse{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:6px;background:none;border:0;color:var(--muted);font:700 .94rem "Plus Jakarta Sans",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 body.exit-lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.exit-backdrop,.exit-sheet{transition:none}}
+
+/* Primeira seção reestruturada (28/12/2026): frase do método, headline menor, banner da oferta, subheadline, bullets, CTA */
+.hero{padding:18px 0 44px}
+.hero-grid{display:block;max-width:980px;margin:0 auto;text-align:center}
+.hero .logo{width:150px;margin:0 auto}
+.hero .preheadline{display:block;width:fit-content;max-width:100%;margin:14px auto 0;background:var(--marrom);color:var(--creme);border:1.5px solid var(--dourado);font-size:.92rem;line-height:1.35}
+.hero .preheadline b{color:var(--dourado)}
+.hero h1{font-size:clamp(1.65rem,5vw,2.6rem);line-height:1.12;margin:14px auto 18px;max-width:24ch}
+.offer-banner{background:linear-gradient(160deg,#4A2C17,var(--marrom) 55%,#2A180B);border:3px solid var(--dourado);border-radius:28px;padding:18px 16px 14px;box-shadow:var(--shadow);text-align:center}
+.offer-banner-head{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.offer-banner-head .ob-title{color:#fff;font-family:Fraunces,serif;font-weight:900;font-size:clamp(1.05rem,3.4vw,1.45rem)}
+.offer-banner-head .ob-price{background:var(--verde);color:#fff;font-weight:900;border-radius:999px;padding:7px 14px;font-size:.95rem}
+.ob-main{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:start;max-width:760px;margin:0 auto}
+.ob-main figure,.ob-bonuses figure{margin:0;min-width:0}
+.ob-main img{width:100%;height:auto;object-fit:contain;display:block;border-radius:14px}
+.ob-main figcaption{color:var(--dourado);font-weight:900;font-size:.82rem;margin-top:8px;line-height:1.3}
+.ob-inside img{border:4px solid #fff;box-shadow:0 14px 28px rgba(0,0,0,.35)}
+.ob-bonuses{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.ob-bonuses img{width:100%;height:auto;object-fit:contain;display:block;border-radius:10px}
+.ob-bonuses figcaption{color:#F3E5CC;font-weight:800;font-size:.72rem;line-height:1.25;margin-top:6px}
+.ob-bonuses figcaption b{color:var(--dourado);display:block}
+.hero .sub{margin:20px auto 0;max-width:58ch;font-size:1.05rem}
+.hero-bullets{list-style:none;padding:0;margin:18px auto 22px;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;text-align:left}
+.hero-bullets li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-weight:700;line-height:1.35;color:var(--marrom)}
+.hero-bullets li::before{content:"✓ ";color:var(--verde-esc);font-weight:900}
+.hero .btn{min-height:60px;font-size:1.08rem;padding-inline:34px}
+.hero .cta-note{text-align:center;margin-top:10px}
+@media(max-width:759px){
+ .hero{padding:12px 0 36px}
+ .hero .logo{width:118px}
+ .hero .preheadline{font-size:.82rem;padding:8px 13px}
+ .hero h1{font-size:1.58rem;margin:12px auto 14px}
+ .offer-banner{padding:14px 10px 10px;border-radius:22px}
+ .ob-main{gap:10px}
+ .ob-main figcaption{font-size:.72rem}
+ .ob-bonuses{gap:6px;margin-top:12px}
+ .ob-bonuses figcaption{font-size:.64rem}
+ .hero .sub{font-size:.98rem;margin-top:16px}
+ .hero-bullets{grid-template-columns:1fr;gap:8px;margin:14px auto 18px}
+ .hero-bullets li{padding:10px 13px;font-size:.94rem}
+ .hero .btn{width:100%}
+}
 </style>
 <script>document.documentElement.className+=' js';</script>
 </head>
@@ -627,18 +669,32 @@ body.exit-lock{overflow:hidden}
 
 <header class="hero">
   <div class="wrap hero-grid">
-    <div>
-      <img class="logo" src="../img/dindin/logo-neida.webp" alt="Receitas da Neida — receitas fáceis que viram renda" width="420" height="140" decoding="async">
-      <span class="preheadline">Para quem sabe cozinhar, mas trava na hora de vender</span>
-      <h1>10 dindins gourmet <em>cremosos</em> para vender de casa — sem errar a receita, o preço nem a divulgação.</h1>
-      <span class="method-seal">Com o <b>Método Dindin Certo</b>: receita, preço e divulgação sem errar.</span>
-      <p class="sub">Se você sabe fazer gostoso, mas trava na conta, na vergonha ou no medo de não vender, comece de casa com um caminho pequeno e organizado — <strong>sem errar a conta, sem vergonha de oferecer e sem começar no escuro</strong>.</p>
-      <a class="btn" href="#ofertas">Quero o Completo por R$ 27</a>
-      <p class="cta-note">Acesso imediato no celular · Garantia de 7 dias · A partir de R$ 19,90</p>
-    </div>
-    <div>
-      <div class="hero-photo"><img fetchpriority="high" loading="eager" src="../img/dindin/banner-oficial-livro-tablet-640.webp" srcset="../img/dindin/banner-oficial-livro-tablet-640.webp 640w, ../img/dindin/banner-oficial-livro-tablet-800.webp 800w" sizes="(max-width:759px) 92vw, 510px" decoding="async" alt="Livro Dindin Gourmet que Vende, tablet com receita e dindins gourmet de vários sabores" width="800" height="1000"></div>
-    </div>
+    <img class="logo" src="../img/dindin/logo-neida.webp" alt="Receitas da Neida — receitas fáceis que viram renda" width="420" height="140" decoding="sync">
+    <span class="preheadline">Com o <b>Método Dindin Certo</b>: receita, preço e divulgação sem errar.</span>
+    <h1>10 dindins gourmet <em>cremosos</em> para vender de casa</h1>
+    <figure class="offer-banner" aria-label="Tudo que você recebe no Pacote Completo: guia principal, página por dentro e os 5 bônus">
+      <div class="offer-banner-head"><span class="ob-title">Tudo que você recebe no Completo</span><span class="ob-price">R$ 27,00</span></div>
+      <div class="ob-main">
+        <figure><img fetchpriority="high" loading="eager" src="../img/dindin/banner-oferta-guia-640.webp" decoding="sync" alt="Livro Dindin Gourmet que Vende, guia principal do Método Dindin Certo" width="640" height="899"><figcaption>Guia principal · 10 sabores</figcaption></figure>
+        <figure class="ob-inside"><img loading="eager" fetchpriority="high" src="../img/dindin/banner-oferta-por-dentro-540.webp" decoding="sync" alt="Por dentro do guia: ficha do sabor com medida exata, rendimento e modo de preparo" width="540" height="764"><figcaption>Por dentro: medida exata</figcaption></figure>
+      </div>
+      <div class="ob-bonuses">
+        <figure><img src="../img/dindin/banner-oferta-bonus1-400.webp" alt="Bônus 1: Calculadora de Lucro do Dindin" loading="eager" fetchpriority="high" decoding="sync" width="400" height="500"><figcaption><b>Bônus 1</b>Calculadora</figcaption></figure>
+        <figure><img src="../img/dindin/banner-oferta-bonus2-400.webp" alt="Bônus 2: Kit Pronto para Divulgar" loading="eager" fetchpriority="high" decoding="sync" width="400" height="500"><figcaption><b>Bônus 2</b>Kit Divulgar</figcaption></figure>
+        <figure><img src="../img/dindin/banner-oferta-bonus3-400.webp" alt="Bônus 3: Primeira Venda em 7 Dias" loading="eager" fetchpriority="high" decoding="sync" width="400" height="500"><figcaption><b>Bônus 3</b>Primeira Venda</figcaption></figure>
+        <figure><img src="../img/dindin/banner-oferta-bonus4-400.webp" alt="Bônus 4: Guia Instagram Profissional para Vender Mais" loading="eager" fetchpriority="high" decoding="sync" width="400" height="500"><figcaption><b>Bônus 4</b>Instagram</figcaption></figure>
+        <figure><img src="../img/dindin/banner-oferta-bonus5-400.webp" alt="Bônus 5: Guia WhatsApp Profissional para Fechar Vendas" loading="eager" fetchpriority="high" decoding="sync" width="400" height="500"><figcaption><b>Bônus 5</b>WhatsApp</figcaption></figure>
+      </div>
+    </figure>
+    <p class="sub">Se você sabe fazer gostoso, mas trava na conta, na vergonha ou no medo de não vender, comece de casa com um caminho pequeno e organizado — <strong>sem errar a conta, sem vergonha de oferecer e sem começar no escuro</strong>.</p>
+    <ul class="hero-bullets">
+      <li>10 sabores com medida exata em gramas e ml</li>
+      <li>Calculadora para precificar sem trabalhar de graça</li>
+      <li>Divulgação pronta no Instagram e no WhatsApp</li>
+      <li>Acesso imediato no celular, com garantia de 7 dias</li>
+    </ul>
+    <a class="btn" href="#ofertas">Quero o Completo por R$ 27</a>
+    <p class="cta-note">Acesso imediato no celular · Garantia de 7 dias · A partir de R$ 19,90</p>
   </div>
 </header>
 
