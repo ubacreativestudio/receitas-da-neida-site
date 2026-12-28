@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-neida-branco.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-neida-branco-32.png">
-<link rel="preload" as="image" href="/img/mockup-50-sobremesas-800.webp">
+<link rel="preload" as="image" imagesrcset="/img/sobremesas/banner-upsell-sobremesas-640.webp 640w, /img/sobremesas/banner-upsell-sobremesas-720.webp 720w, /img/sobremesas/banner-upsell-sobremesas-960.webp 960w, /img/sobremesas/banner-upsell-sobremesas-1280.webp 1280w" imagesizes="(max-width:680px) calc(100vw - 60px), 620px">
 <script async src="/js/pixel-neida.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -60,7 +60,8 @@ h1 .gold{color:var(--dourado-esc)}
 
 
 /* ===== Banner da oferta ===== */
-.offer-banner{position:relative;margin:22px auto 6px;background:linear-gradient(160deg,#fffdf7,#fdf0d2);border:2px solid var(--dourado);border-radius:24px;padding:16px;box-shadow:0 24px 54px rgba(59,35,20,.22);overflow:hidden}
+.offer-banner{position:relative;margin:22px auto 6px;background:linear-gradient(160deg,#fffdf7,#fdf0d2);border:2px solid var(--dourado);border-radius:24px;padding:12px;box-shadow:0 24px 54px rgba(59,35,20,.22);overflow:hidden}
+.offer-banner-img{position:relative;display:block;width:100%;height:auto;object-fit:contain;border-radius:16px}
 .offer-banner:before{content:'';position:absolute;inset:-40% -20% auto;height:65%;background:radial-gradient(closest-side,rgba(233,185,73,.45),transparent 72%);pointer-events:none}
 .offer-banner-head{position:relative;text-align:center;margin-bottom:14px}
 .offer-banner-head span{display:inline-block;background:var(--terracota);color:#fff;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
@@ -198,15 +199,7 @@ footer a{color:var(--muted)}
 <p class="count rise" style="--d:320ms"><b id="countNum">50</b> receitas com medida exata, rendimento e passo a passo</p>
 
 <section class="offer-banner rise" style="--d:400ms" aria-label="Banner da oferta: 50 Receitas de Sobremesas que Vendem por R$ 47,00">
-  <div class="offer-banner-head"><span>Oferta desta página</span><b>50 Receitas de <em>Sobremesas que Vendem</em></b></div>
-  <div class="offer-banner-grid">
-    <img class="mock" src="/img/mockup-50-sobremesas-800.webp" alt="50 Receitas de Sobremesas que Vendem — Receitas da Neida" width="800" height="1000" fetchpriority="high">
-    <div class="offer-photos">
-      <figure><img src="/img/sobremesas/pave-ninho-morango-720.webp" alt="Pavê de Leite Ninho com Morango em travessa" width="720" height="540"><figcaption>Pavês de travessa</figcaption></figure>
-      <figure><img src="/img/sobremesas/cheesecake-morango-720.webp" alt="Cheesecake de Morango sem Forno" width="720" height="540"><figcaption>Tortas geladas</figcaption></figure>
-      <figure><img src="/img/sobremesas/bolo-pote-ninho-morango-720.webp" alt="Bolo de Pote de Leite Ninho com Morango" width="720" height="540"><figcaption>Doces de pote</figcaption></figure>
-    </div>
-  </div>
+  <img class="offer-banner-img" src="/img/sobremesas/banner-upsell-sobremesas-960.webp" srcset="/img/sobremesas/banner-upsell-sobremesas-640.webp 640w, /img/sobremesas/banner-upsell-sobremesas-720.webp 720w, /img/sobremesas/banner-upsell-sobremesas-960.webp 960w, /img/sobremesas/banner-upsell-sobremesas-1280.webp 1280w" sizes="(max-width:680px) calc(100vw - 60px), 620px" alt="Seu cardápio não precisa parar no dindin! 50 Receitas de Sobremesas que Vendem — pavês de travessa, mousses e cremes, tortas geladas, doces de pote e sobremesas clássicas, com medida exata" width="1672" height="941" fetchpriority="high" decoding="async">
   <div class="offer-banner-foot">
     <div class="offer-price"><small>Só nesta página</small><b>R$ 47,00</b></div>
     <ul class="offer-checks"><li>Medida exata em gramas e ml</li><li>Foto realista em cada receita</li><li>Garantia de 7 dias</li></ul>
