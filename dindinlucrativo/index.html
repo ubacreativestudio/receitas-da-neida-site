@@ -492,10 +492,52 @@ html{overflow-x:clip}
 .evolution{margin-top:28px;background:var(--marrom);color:var(--creme);border-radius:24px;padding:28px}.evolution h3{color:#fff;font-size:1.45rem;margin-bottom:10px}.evolution p{color:#E9DCC8}
 .evo-chain{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.evo-chain span{background:rgba(255,255,255,.1);border:1px solid rgba(250,243,231,.2);border-radius:999px;padding:8px 13px;font-weight:800;font-size:.88rem}.evo-chain i{color:var(--dourado);font-style:normal;font-weight:900;align-self:center}
 @media(min-width:760px){.two-grid{grid-template-columns:1fr 1.08fr}.structure-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* Dinamismo profissional — identificação, desejo, praticidade (27/12/2026 noite) */
+.progress{position:fixed;inset:0 auto auto 0;height:4px;width:100%;z-index:80;background:linear-gradient(90deg,var(--terra),var(--dourado),var(--verde));transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.eyebrow{color:#A84A1B}.flavor.fruta .cat{color:#8A5A00}
+.hero{background:radial-gradient(700px 420px at 90% -5%,#F6E3BC 0%,transparent 62%),radial-gradient(520px 360px at -10% 55%,#EAF0E4 0%,transparent 60%),var(--creme)}
+.journey{display:grid;gap:14px;margin-top:30px;text-align:left;position:relative}
+.journey-step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;position:relative;overflow:hidden}
+.journey-step::after{content:attr(data-n);position:absolute;right:14px;top:2px;font-family:Fraunces,serif;font-weight:900;font-size:3.4rem;color:#F3E5CC;line-height:1}
+.journey-step .when{font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:.76rem;color:var(--terra)}
+.journey-step h3{font-size:1.28rem;margin:8px 0;max-width:20ch;position:relative;z-index:1}
+.journey-step p{color:var(--muted);position:relative;z-index:1}
+.journey-step.now{background:linear-gradient(135deg,#FFF6DE,#fff)}
+.journey-step.win{background:linear-gradient(135deg,var(--verde),var(--verde-esc));color:#fff;border:0}
+.journey-step.win h3{color:#fff}.journey-step.win p{color:#EAF3E8}.journey-step.win .when{color:var(--dourado)}.journey-step.win::after{color:rgba(255,255,255,.16)}
+@media(min-width:760px){.journey{grid-template-columns:repeat(3,1fr)}}
+.simulator{margin-top:34px;background:var(--marrom);color:var(--creme);border-radius:28px;padding:30px 24px;box-shadow:var(--shadow)}
+.simulator h3{color:#fff;font-size:clamp(1.45rem,4vw,2rem);max-width:22ch}
+.simulator .sim-lead{color:#E9DCC8;margin-top:10px;max-width:62ch}
+.sim-grid{display:grid;gap:22px;margin-top:26px}
+.sim-control label{display:flex;justify-content:space-between;gap:14px;font-weight:800;margin-bottom:10px}
+.sim-control output{color:var(--dourado);font-family:Fraunces,serif;font-size:1.15rem;white-space:nowrap}
+.sim-control input[type=range]{width:100%;accent-color:var(--dourado);height:36px;cursor:pointer}
+.sim-result{background:rgba(255,255,255,.07);border:1px solid rgba(250,243,231,.22);border-radius:22px;padding:24px;text-align:center;align-self:center}
+.sim-result small{display:block;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#E9DCC8}
+.sim-result strong{display:block;font-family:Fraunces,serif;font-size:clamp(2.2rem,7vw,3.2rem);color:var(--dourado);line-height:1.1;margin:6px 0}
+.sim-result p{color:#E9DCC8;font-size:.94rem}
+.sim-note{margin-top:18px;font-size:.86rem;color:#CBB99E}
+@media(min-width:760px){.sim-grid{grid-template-columns:1.15fr .85fr}.simulator{padding:40px}}
+.swipe-hint{display:none}
+@media(max-width:759px){
+ .quotes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:4px 16px 16px;scrollbar-width:none}
+ .quotes::-webkit-scrollbar,.flavors::-webkit-scrollbar{display:none}
+ .quote-card{flex:0 0 82%;scroll-snap-align:center}
+ .flavors{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-16px;padding:6px 16px 18px;scrollbar-width:none}
+ .flavor{flex:0 0 72%;scroll-snap-align:center}
+ .swipe-hint{display:block;text-align:center;margin-top:2px;color:var(--muted);font-weight:800;font-size:.84rem}
+ .flavor-note{margin-top:8px}
+}
+.evo-chain i{animation:evoPulse 1.6s ease-in-out infinite}
+@keyframes evoPulse{0%,100%{opacity:.45;transform:translateX(0)}50%{opacity:1;transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.progress{display:none}.evo-chain i{animation:none}}
 </style>
 <script>document.documentElement.className+=' js';</script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <div class="topbar">Receitas fáceis que viram renda · <b>garantia de 7 dias</b> em qualquer pacote</div>
 
 <header class="hero">
@@ -503,17 +545,14 @@ html{overflow-x:clip}
     <div>
       <img class="logo" src="../img/dindin/logo-neida.webp" alt="Receitas da Neida — receitas fáceis que viram renda" width="420" height="140" decoding="async">
       <span class="preheadline">Para quem sabe cozinhar, mas trava na hora de vender</span>
-      <span class="product-seal">Dindin Gourmet que Vende · 10 sabores com medida exata + calculadora de lucro · <b>Completo R$ 27</b></span>
       <h1>10 dindins gourmet <em>cremosos</em> para vender de casa — sem errar a receita, o preço nem a divulgação.</h1>
       <span class="method-seal">Com o <b>Método Dindin Certo</b>: receita, preço e divulgação sem errar.</span>
-      <p class="sub">Medida exata em gramas e ml, calculadora de lucro e o caminho da primeira venda — no seu ritmo, sem se expor mais do que você quer.</p>
-      <ul class="hero-points"><li>10 sabores com medida exata</li><li>Lote pequeno de 10 × 120 g</li><li>Conta feita antes de comprar</li><li>Acesso imediato no celular</li></ul>
+      <p class="sub">Se você sabe fazer gostoso, mas trava na conta, na vergonha ou no medo de não vender, este é o caminho pequeno e organizado para começar de casa — sem se expor mais do que você quer.</p>
       <a class="btn" href="#ofertas">Quero o Completo por R$ 27</a>
       <p class="cta-note">Acesso imediato no celular · Garantia de 7 dias · A partir de R$ 19,90</p>
     </div>
     <div>
       <div class="hero-photo"><img fetchpriority="high" loading="eager" src="../img/dindin/banner-oficial-livro-tablet-640.webp" srcset="../img/dindin/banner-oficial-livro-tablet-640.webp 640w, ../img/dindin/banner-oficial-livro-tablet-800.webp 800w" sizes="(max-width:759px) 92vw, 510px" decoding="async" alt="Livro Dindin Gourmet que Vende, tablet com receita e dindins gourmet de vários sabores" width="800" height="1000"></div>
-      <p class="hero-caption"><span class="dot" aria-hidden="true">✓</span> Tudo num só lugar: 10 sabores com medida exata, calculadora de lucro e divulgação pronta para começar.</p>
     </div>
   </div>
 </header>
@@ -524,11 +563,10 @@ html{overflow-x:clip}
   <div class="center"><span class="eyebrow">Imagine começar sem chute</span>
   <h2 class="sec-title">Você não precisa de mais uma receita. Precisa de um caminho pequeno, pronto e fácil de seguir.</h2>
   <p class="sec-lead">A ideia é simples: transformar o que você já sabe fazer na cozinha em uma renda de casa, começando com poucos dindins, gastando pouco para testar e sabendo quanto vai sobrar antes de vender o primeiro.</p></div>
-  <div class="structure-grid" aria-label="O caminho em três passos simples">
-    <article class="structure"><b class="num">1</b><h3>Fazer certo, sem desperdiçar</h3><p>Receita com medida exata e lote pequeno: você testa com pouco ingrediente e o dindin sai cremoso, igual toda vez.</p></article>
-    <article class="structure"><b class="num">2</b><h3>Saber o preço, sem trabalhar de graça</h3><p>A conta é feita antes de comprar: quanto custa cada unidade, por quanto vender e quanto sobra para você.</p></article>
-    <article class="structure"><b class="num">3</b><h3>Divulgar pronta, sem vergonha</h3><p>Cardápio, etiquetas e mensagens prontas para oferecer no WhatsApp com material bonito, sem precisar aparecer falando.</p></article>
-    <article class="structure"><b class="num">4</b><h3>Dar o primeiro passo, sem travar</h3><p>Um plano simples de 7 dias para sair do “um dia eu vendo” e fazer a primeira venda no seu ritmo.</p></article>
+  <div class="journey" aria-label="Sua jornada em três momentos">
+    <article class="journey-step now" data-n="1"><span class="when">Hoje</span><h3>Você sabe cozinhar, mas trava para vender</h3><p>Vergonha, medo de errar a conta e de gastar com ingrediente para depois comer tudo sozinha.</p></article>
+    <article class="journey-step" data-n="2"><span class="when">Primeiro lote pequeno</span><h3>Você testa com 10 dindins e a conta feita antes</h3><p>Medida exata, pouco ingrediente e preço pensado com os custos da sua cidade. Sem estoque grande, sem chute.</p></article>
+    <article class="journey-step win" data-n="3"><span class="when">Primeira oferta</span><h3>Você divulga pronta, pelo WhatsApp</h3><p>Cardápio bonito e mensagem pronta para quem já te conhece. Você não precisa aparecer falando na câmera.</p></article>
   </div>
   <p class="sec-lead center" style="margin-top:26px">É isso que você vai ver nesta página, por dentro e sem pressa. <strong>A escolha do pacote fica só para o final</strong>, depois que você entender exatamente o que recebe.</p>
 </div></section>
@@ -561,25 +599,21 @@ html{overflow-x:clip}
 </div></section>
 
 <section class="dark"><div class="wrap">
-  <span class="eyebrow">O mecanismo</span>
-  <h2 class="sec-title">Três travamentos, três respostas</h2>
-  <p class="sec-lead">A Neida organizou o caminho para responder exatamente aos três medos de quem começa:</p>
-  <div class="steps">
-    <article class="step"><div class="num">1</div>
-      <p class="medo">Medo de errar a receita →</p>
-      <h3>Base Cremosa com medida exata</h3>
-      <p>Uma base balanceada para dindin macio, sem cristal de gelo, com todos os ingredientes em gramas e ml. Lote pequeno de 10 unidades de 120 g: você testa sem gastar muito e repete igual toda vez.</p>
-      <span class="tag">Nos dois pacotes</span></article>
-    <article class="step"><div class="num">2</div>
-      <p class="medo">Medo de errar a conta →</p>
-      <h3>Calculadora de Lucro</h3>
-      <p>Você preenche o preço dos ingredientes na sua cidade e ela mostra quanto custa cada dindin, por quanto vender e quanto sobra. A conta é feita <strong>antes</strong> de você comprar — não depois do prejuízo.</p>
-      <span class="tag">Pacote Completo</span></article>
-    <article class="step"><div class="num">3</div>
-      <p class="medo">Vergonha de oferecer →</p>
-      <h3>Kit Pronto para Divulgar + plano de 7 dias</h3>
-      <p>Cardápio editável, etiquetas e mensagens prontas de WhatsApp: você divulga com material profissional, sem precisar se expor falando na câmera. E o plano Primeira Venda em 7 Dias organiza a semana — escolher sabores, produzir pouco, fotografar, anunciar e vender, um passo por dia.</p>
-      <span class="tag">Pacote Completo</span></article>
+  <span class="eyebrow">Praticidade de verdade</span>
+  <h2 class="sec-title">Antes de comprar ingrediente, veja a conta.</h2>
+  <p class="sec-lead">É assim que a Calculadora de Lucro pensa com você: custo, preço e quantidade entram; a sobra do lote aparece. Arraste e teste com números parecidos com os da sua cidade.</p>
+  <div class="simulator" aria-label="Simulação simples de lucro por lote">
+    <h3>Quanto sobraria no seu lote?</h3>
+    <p class="sim-lead">Uma simulação rápida para você sentir a lógica. Na calculadora completa, cada sabor tem sua ficha de custo detalhada.</p>
+    <div class="sim-grid">
+      <div>
+        <div class="sim-control"><label for="sim-custo">Custo de cada dindin <output id="sim-custo-out">R$ 1,80</output></label><input id="sim-custo" type="range" min="0.8" max="3.5" step="0.1" value="1.8"></div>
+        <div class="sim-control"><label for="sim-preco">Preço de venda <output id="sim-preco-out">R$ 5,00</output></label><input id="sim-preco" type="range" min="3" max="9" step="0.5" value="5"></div>
+        <div class="sim-control"><label for="sim-qtd">Dindins no lote <output id="sim-qtd-out">10 unidades</output></label><input id="sim-qtd" type="range" min="10" max="50" step="10" value="10"></div>
+      </div>
+      <div class="sim-result" aria-live="polite"><small>Sobra estimada do lote</small><strong id="sim-total">R$ 32,00</strong><p id="sim-detail">R$ 3,20 por unidade, antes de outros custos do seu dia a dia.</p></div>
+    </div>
+    <p class="sim-note">Simulação ilustrativa com os números que você escolheu — não é promessa de ganho. Seu custo real depende dos preços da sua cidade, e é exatamente isso que a calculadora completa organiza por sabor.</p>
   </div>
 </div></section>
 
@@ -609,6 +643,7 @@ html{overflow-x:clip}
     <article class="flavor classico"><div class="flavor-media" style="--img:url(../img/dindin/sabor-chocolate-wafer-blur.webp)"><img src="../img/dindin/sabor-chocolate-wafer.webp" alt="Dindin de chocolate com pedaços de wafer dentro do saquinho, wafers ao lado" loading="lazy" decoding="async" width="440" height="932"></div><div class="flavor-body"><div class="flavor-top"><span class="cat">Clássicos que vendem</span><span class="n" aria-hidden="true">09</span></div><h3>Wafer de chocolate</h3><p>Crocância em pedaços, do jeito que a cliente nota.</p></div></article>
     <article class="flavor fruta"><div class="flavor-media" style="--img:url(../img/dindin/sabor-mousse-limao-blur.webp)"><img src="../img/dindin/sabor-mousse-limao.webp" alt="Dindin mousse de limão verde-claro em saquinho, com fatias de limão e hortelã ao lado" loading="lazy" decoding="async" width="440" height="932"></div><div class="flavor-body"><div class="flavor-top"><span class="cat">Frutas e refrescantes</span><span class="n" aria-hidden="true">10</span></div><h3>Mousse de limão</h3><p>Limão por último e com medida, sem quebrar a base.</p></div></article>
   </div>
+  <p class="swipe-hint" aria-hidden="true">Deslize para ver os 10 sabores →</p>
   <p class="flavor-note">Comece com 2 ou 3 sabores bem feitos — o cardápio cresce com a demanda, não com o estoque.</p>
   <a class="btn mid-cta" href="#ofertas">Quero o Completo por R$ 27</a>
   <p class="cta-note" style="text-align:center">Garantia de 7 dias · Acesso imediato no celular</p>
@@ -642,25 +677,12 @@ html{overflow-x:clip}
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <span class="eyebrow">Sem rodeio</span>
-  <h2 class="sec-title">Para quem é — e para quem não é</h2>
-  <div class="who-grid">
-    <div class="who yes"><h3>É para você se…</h3><ul>
-      <li>✓ Quer uma renda extra de casa, começando pequena, sem sair de perto dos filhos</li>
-      <li>✓ Já tentou vender e travou na vergonha, na conta ou no medo de não vender</li>
-      <li>✓ Quer saber o custo real antes de gastar com ingrediente</li></ul></div>
-    <div class="who no"><h3>Não é para você se…</h3><ul>
-      <li>✕ Procura dinheiro sem produzir. Dindin se faz, se congela e se vende — o método encurta o caminho, quem caminha é você</li>
-      <li>✕ Espera resultado garantido. Nenhum material sério pode prometer isso, e este não promete</li></ul></div>
-  </div>
-</div></section>
 
 <section style="padding-top:0"><div class="wrap">
   <div class="center">
     <span class="eyebrow">Parte 2 · Os 3 bônus · Só no Completo</span>
     <h2 class="sec-title">Depois, os bônus que transformam receita em venda</h2>
-    <p class="sec-lead">O produto principal ensina a fazer certo. Os bônus são ferramentas prontas para usar: um faz a conta, outro deixa a divulgação pronta e o terceiro organiza sua primeira semana. Juntos, eles tiram os três travamentos que fazem muita aluna parar antes de faturar.</p>
+    <p class="sec-lead">O produto principal ensina a fazer certo. Os bônus são ferramentas prontas para usar: um faz a conta, outro deixa a divulgação pronta e o terceiro organiza sua primeira semana. Juntos, eles tiram os pontos onde muita aluna para antes de faturar.</p>
   </div>
   <div class="bonus-grid">
     <article class="bonus"><div class="mock-stage"><div class="tablet"><img src="../img/dindin/bonus-calculadora.webp" alt="Tela da Calculadora de Lucro do Dindin em um tablet, com as instruções de custo, preço e lucro" loading="lazy" decoding="async" width="640" height="359"></div></div>
@@ -749,14 +771,14 @@ html{overflow-x:clip}
   <div class="trust-band" aria-label="Compra segura" tabindex="0">
     <div class="trust-track">
       <div class="trust-group">
-      <div class="trust-item"><span class="trust-ico" aria-hidden="true">🔒</span><span><b>Pagamento seguro</b> <small>via Wiapy</small></span></div>
-      <div class="trust-item"><span class="trust-ico" aria-hidden="true">⚡</span><span><b>Pix oficial</b> <small>Banco Central</small></span></div>
-      <div class="trust-item"><span class="trust-ico" aria-hidden="true">✅</span><span><b>Acesso imediato</b> <small>área da aluna</small></span></div>
+      <div class="trust-item"><span class="trust-ico" aria-hidden="true">✓</span><span><b>Pagamento seguro</b> <small>via Wiapy</small></span></div>
+      <div class="trust-item"><span class="trust-ico" aria-hidden="true">◆</span><span><b>Pix oficial</b> <small>Banco Central</small></span></div>
+      <div class="trust-item"><span class="trust-ico" aria-hidden="true">→</span><span><b>Acesso imediato</b> <small>área da aluna</small></span></div>
       </div>
       <div class="trust-group" aria-hidden="true">
-      <div class="trust-item"><span class="trust-ico" aria-hidden="true">🔒</span><span><b>Pagamento seguro</b> <small>via Wiapy</small></span></div>
-      <div class="trust-item"><span class="trust-ico" aria-hidden="true">⚡</span><span><b>Pix oficial</b> <small>Banco Central</small></span></div>
-      <div class="trust-item"><span class="trust-ico" aria-hidden="true">✅</span><span><b>Acesso imediato</b> <small>área da aluna</small></span></div>
+      <div class="trust-item"><span class="trust-ico" aria-hidden="true">✓</span><span><b>Pagamento seguro</b> <small>via Wiapy</small></span></div>
+      <div class="trust-item"><span class="trust-ico" aria-hidden="true">◆</span><span><b>Pix oficial</b> <small>Banco Central</small></span></div>
+      <div class="trust-item"><span class="trust-ico" aria-hidden="true">→</span><span><b>Acesso imediato</b> <small>área da aluna</small></span></div>
       </div>
     </div>
   </div>
@@ -790,8 +812,8 @@ html{overflow-x:clip}
 
 <section class="final"><div class="wrap">
   <span class="eyebrow" style="color:var(--dourado)">Sua cozinha, seu negócio</span>
-  <h2>Vergonha não paga boleto.</h2>
-  <p class="sec-lead">Mas conta certa, cardápio pronto e um primeiro lote pequeno podem começar a pagar — com o seu dinheiro, feito pelas suas mãos, sem sair de perto de quem você ama.</p>
+  <h2>Você já sabe fazer gostoso. Agora faça valer.</h2>
+  <p class="sec-lead">Conta certa, cardápio pronto e um primeiro lote pequeno podem começar a virar renda — com o seu dinheiro, feito pelas suas mãos, sem sair de perto de quem você ama.</p>
   <p class="method-close">Você não compra receitas. Você compra o Dindin Certo.</p>
   <p class="bico">Não é bico. É o seu negócio começando na sua cozinha.</p>
   <a class="btn gold" href="https://pay.wiapy.com/jA9ratF9oGK" data-checkout="completo" rel="noopener">Quero o Completo por R$ 27</a>
@@ -850,7 +872,7 @@ html{overflow-x:clip}
   }
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* Entrada suave ao rolar, com cascata */
-  var revealEls=document.querySelectorAll('.quote-card,.ident-close,.problem-list li,.step,.flavor,.dentro,.who,.bonus,.offer,.anchor,.guarantee,.faq details');
+  var revealEls=document.querySelectorAll('.quote-card,.ident-close,.problem-list li,.journey-step,.structure,.flavor,.dentro,.bonus,.evolution,.offer,.anchor,.guarantee,.faq details');
   if('IntersectionObserver' in window && !reduced){
     revealEls.forEach(function(el,i){el.classList.add('reveal');el.style.setProperty('--d',((i%5)*75)+'ms')});
     var revealEl=function(el){
@@ -946,6 +968,28 @@ html{overflow-x:clip}
     }
     updateSticky();
   }
+  /* Barra de progresso da leitura */
+  var prog=document.querySelector('.progress');
+  if(prog&&!reduced){
+    var updProg=function(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;prog.style.setProperty('--p',max>0?Math.min(window.scrollY/max,1):0)};
+    window.addEventListener('scroll',updProg,{passive:true});updProg();
+  }
+  /* Simulador da conta */
+  var sc=document.getElementById('sim-custo'),sp=document.getElementById('sim-preco'),sq=document.getElementById('sim-qtd');
+  if(sc&&sp&&sq){
+    var fmt=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
+    var updSim=function(){
+      var custo=parseFloat(sc.value),preco=parseFloat(sp.value),qtd=parseInt(sq.value,10);
+      var unidade=preco-custo,total=unidade*qtd;
+      document.getElementById('sim-custo-out').textContent=fmt(custo);
+      document.getElementById('sim-preco-out').textContent=fmt(preco);
+      document.getElementById('sim-qtd-out').textContent=qtd+' unidades';
+      document.getElementById('sim-total').textContent=fmt(total);
+      document.getElementById('sim-detail').textContent=unidade>=0?fmt(unidade)+' por unidade, antes de outros custos do seu dia a dia.':'Nesse preço a conta não fecha — e descobrir isso antes de comprar é o ponto.';
+    };
+    [sc,sp,sq].forEach(function(el){el.addEventListener('input',updSim)});updSim();
+  }
+
 })();
 </script>
 <script defer src="/js/pixel-neida.js"></script>
