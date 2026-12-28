@@ -50,6 +50,18 @@
       currency: 'BRL'
     }));
 
-    /* InitiateCheckout dispara uma única vez, na abertura do checkout Wiapy. */
+    document.addEventListener('click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('[data-checkout]') : null;
+      if (!btn || btn.dataset.icFired) return;
+      btn.dataset.icFired = '1';
+      var essencial = btn.getAttribute('data-checkout') === 'essencial';
+      fbq('track', 'InitiateCheckout', merge({
+        content_name: essencial ? 'dindin-essencial' : 'dindin-completo',
+        content_category: 'oferta-principal',
+        content_type: 'product',
+        value: essencial ? 19.9 : 27,
+        currency: 'BRL'
+      }));
+    }, true);
   }
 })();

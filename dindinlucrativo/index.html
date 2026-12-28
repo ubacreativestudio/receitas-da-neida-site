@@ -21,6 +21,8 @@
 <meta property="og:image" content="https://www.receitasdaneida.com.br/img/dindin/og-dindin-gourmet.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
+<link rel="preconnect" href="https://pay.wiapy.com">
+<link rel="dns-prefetch" href="https://pay.wiapy.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -860,15 +862,12 @@ html{overflow-x:clip}
     if(qs){ btn.href=btn.href+(btn.href.indexOf('?')===-1?'?':'&')+qs; }
     btn.addEventListener('click',function(ev){
       if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button!==0)return;
-      ev.preventDefault();
-      if(btn.classList.contains('is-loading'))return;
-      var destino=btn.href;
+      if(btn.classList.contains('is-loading')){ev.preventDefault();return;}
       if(!btn.dataset.label)btn.dataset.label=btn.textContent;
       btn.classList.add('is-loading');
       btn.setAttribute('aria-disabled','true');
-      btn.setAttribute('aria-live','polite');
       btn.textContent='Abrindo checkout seguro…';
-      setTimeout(function(){window.location.href=destino;},300);
+      /* Sem preventDefault e sem delay: navegação nativa imediata para a Wiapy. */
     });
   });
 
