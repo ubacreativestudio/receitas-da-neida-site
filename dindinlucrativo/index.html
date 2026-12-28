@@ -535,6 +535,22 @@ html{overflow-x:clip}
 .evo-chain i{animation:evoPulse 1.6s ease-in-out infinite}
 @keyframes evoPulse{0%,100%{opacity:.45;transform:translateX(0)}50%{opacity:1;transform:translateX(3px)}}
 @media(prefers-reduced-motion:reduce){.progress{display:none}.evo-chain i{animation:none}}
+
+/* Evolução — fluxo vertical animado (27/12/2026) */
+.evolution{padding:30px 24px;text-align:left}
+.evolution p{font-size:1rem;line-height:1.65}
+.evo-flow{list-style:none;margin:26px 0 4px;padding:0;position:relative;display:grid;gap:12px}
+.evo-flow::before{content:"";position:absolute;left:23px;top:26px;bottom:26px;width:3px;border-radius:99px;background:linear-gradient(180deg,var(--dourado),var(--verde),var(--dourado));background-size:100% 200%;animation:evoLine 4s linear infinite;opacity:.85}
+@keyframes evoLine{to{background-position:0 200%}}
+.evo-step{position:relative;display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(250,243,231,.16);border-radius:18px;padding:16px 18px 16px 14px;animation:evoGlow 5s ease-in-out infinite}
+.evo-step:nth-child(2){animation-delay:1s}.evo-step:nth-child(3){animation-delay:2s}.evo-step:nth-child(4){animation-delay:3s}.evo-step:nth-child(5){animation-delay:4s}
+@keyframes evoGlow{0%,100%{background:rgba(255,255,255,.07);transform:translateX(0)}12%{background:rgba(233,185,73,.20);transform:translateX(5px)}28%{background:rgba(255,255,255,.07);transform:translateX(0)}}
+.evo-n{flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:var(--dourado);color:var(--marrom);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:900;font-size:1.25rem;position:relative;z-index:1;box-shadow:0 0 0 5px var(--marrom)}
+.evo-step.win .evo-n{background:var(--verde);color:#fff}
+.evo-step b{display:block;color:#fff;font-size:1.08rem;line-height:1.25}
+.evo-step small{display:block;color:#E9DCC8;font-size:.94rem;line-height:1.45;margin-top:3px}
+@media(prefers-reduced-motion:reduce){.evo-flow::before,.evo-step{animation:none}}
+@media(min-width:760px){.evo-flow{grid-template-columns:repeat(5,1fr)}.evo-flow::before{left:10%;right:10%;top:23px;bottom:auto;width:auto;height:3px;background:linear-gradient(90deg,var(--dourado),var(--verde),var(--dourado));background-size:200% 100%;animation:evoLineX 4s linear infinite}.evo-step{flex-direction:column;text-align:center;align-items:center;padding:18px 14px}@keyframes evoLineX{to{background-position:200% 0}}}
 </style>
 <script>document.documentElement.className+=' js';</script>
 </head>
@@ -701,8 +717,14 @@ html{overflow-x:clip}
       <ul class="inside-list"><li>Um passo claro por dia, sem pular etapa</li><li>Produção pequena antes de gastar muito</li><li>Foto, anúncio e oferta na ordem certa</li></ul><p class="solves">Resolve: “e se eu fizer e não vender?”</p></div></article>
   </div>
   <div class="evolution"><h3>Juntos, eles formam sua evolução</h3>
-  <p>Você não recebe materiais soltos. Recebe uma sequência: faz o dindin certo, descobre quanto cobrar, divulga com material profissional e segue um plano para a primeira venda. Isso não promete faturamento — nenhuma oferta séria pode prometer. Mas aumenta sua chance de vender com lucro, porque você para de depender de chute, vergonha e improviso.</p>
-  <div class="evo-chain"><span>1 · Fazer certo</span><i>→</i><span>2 · Cobrar certo</span><i>→</i><span>3 · Divulgar pronta</span><i>→</i><span>4 · Primeira venda</span><i>→</i><span>5 · Repetir e crescer</span></div></div>
+  <p>Não são materiais soltos. É uma sequência para você parar de depender de chute, vergonha e improviso — sem promessa de faturamento, com chance real de vender com lucro.</p>
+  <ol class="evo-flow">
+    <li class="evo-step"><span class="evo-n">1</span><span><b>Fazer certo</b><small>Receita com medida exata, sem desperdiçar ingrediente.</small></span></li>
+    <li class="evo-step"><span class="evo-n">2</span><span><b>Cobrar certo</b><small>Conta feita antes de produzir, preço com lucro.</small></span></li>
+    <li class="evo-step"><span class="evo-n">3</span><span><b>Divulgar pronta</b><small>Cardápio e mensagens prontos, sem vergonha.</small></span></li>
+    <li class="evo-step"><span class="evo-n">4</span><span><b>Primeira venda</b><small>Plano de 7 dias, um passo pequeno por dia.</small></span></li>
+    <li class="evo-step win"><span class="evo-n">5</span><span><b>Repetir e crescer</b><small>Próximo lote com o que vendeu, sem recomeçar do zero.</small></span></li>
+  </ol></div>
   <a class="btn mid-cta" href="#ofertas">Quero o Completo por R$ 27</a>
   <p class="cta-note" style="text-align:center">Pagamento único · Garantia de 7 dias</p>
 </div></section>
