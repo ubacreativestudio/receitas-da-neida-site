@@ -746,6 +746,19 @@ body.exit-lock{overflow:hidden}
 /* Headline aprovada 28/12/2026: longa, legivel no celular sem empurrar o banner */
 .hero h1{max-width:30ch;text-wrap:balance}
 @media(max-width:759px){.hero h1{font-size:1.42rem;line-height:1.16;max-width:27ch}}
+/* Botoes: mesma estrategia do upsell (28/12/2026) — degradê, brilho passando sozinho, microcopy de confianca dentro do botao */
+.btn{flex-direction:column;gap:2px;text-align:center;line-height:1.2;border-radius:16px;font-size:19px;padding:18px 22px;transition:transform .18s ease,box-shadow .18s ease}
+.btn:not(.ghost):not(.gold){background:linear-gradient(180deg,#5c8a62,var(--verde) 55%,var(--verde-esc));box-shadow:0 12px 28px rgba(79,122,84,.4)}
+.btn.gold{background:linear-gradient(180deg,#f2cd72,var(--dourado) 55%,#d9a832);box-shadow:0 12px 28px rgba(233,185,73,.45)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(79,122,84,.48)}
+.btn.gold:hover{box-shadow:0 16px 34px rgba(233,185,73,.55)}
+.btn:active{transform:translateY(0) scale(.99)}
+.btn::after{inset:auto;top:0;bottom:0;left:-45%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);transition:none;animation:btnShine 3.2s ease-in-out infinite}
+@keyframes btnShine{0%,55%{left:-45%}85%,100%{left:125%}}
+.btn small{display:block;font-size:13px;font-weight:600;opacity:.94;margin-top:3px}
+.offer .btn{font-size:1.05rem;padding:16px 14px;min-height:64px}
+.sticky .btn{flex-direction:row;font-size:1.02rem;padding:14px 20px}
+@media(prefers-reduced-motion:reduce){.btn::after{animation:none}.btn{transition:none}}
 </style>
 <script>document.documentElement.className+=' js';</script>
 </head>
@@ -766,8 +779,8 @@ body.exit-lock{overflow:hidden}
       <li><strong>Calcular</strong> no celular: custo, faturamento e quanto sobra, sem trabalhar de graça</li>
       <li><strong>Divulgar</strong> com Instagram e WhatsApp prontos para vender</li>
     </ul>
-    <a class="btn" href="#ofertas">Quero o Completo por R$ 27</a>
-    <p class="cta-note">Pagamento único · Produto digital · Acesso imediato · Garantia de 7 dias · A partir de R$ 19,90</p>
+    <a class="btn" href="#ofertas">Quero o Completo por R$ 27<small>Pagamento único • acesso imediato • garantia de 7 dias</small></a>
+    <p class="cta-note">Produto digital · A partir de R$ 19,90</p>
     <p class="sub">Se você sabe fazer gostoso, mas trava na conta, na vergonha ou no medo de não vender, comece de casa com um caminho pequeno e organizado — <strong>com a conta feita, material pronto para oferecer e um primeiro passo claro</strong>.</p>
   </div>
 </header>
@@ -861,8 +874,7 @@ body.exit-lock{overflow:hidden}
   </div>
   <p class="swipe-hint" aria-hidden="true">Passa sozinho · toque para pausar e ler</p>
   <p class="flavor-note">Comece com 2 ou 3 sabores bem feitos — o cardápio cresce com a demanda, não com o estoque.</p>
-  <a class="btn mid-cta" href="#ofertas">Quero o Completo por R$ 27</a>
-  <p class="cta-note" style="text-align:center">Garantia de 7 dias · Acesso imediato no celular</p>
+  <a class="btn mid-cta" href="#ofertas">Quero o Completo por R$ 27<small>Pagamento único • acesso imediato no celular</small></a>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap prova-unica">
@@ -941,8 +953,7 @@ body.exit-lock{overflow:hidden}
       </div>
       <div class="calc-chips" aria-hidden="true"><div class="calc-chips-track"><span>✓ Investimento do lote</span><span>✓ Custo por dindin</span><span>✓ Preço sem chute</span><span>✓ Faturamento projetado</span><span>✓ Quanto sobra</span><span>✓ Relatório em PDF</span><span>✓ Direto no celular</span><span>✓ Investimento do lote</span><span>✓ Custo por dindin</span><span>✓ Preço sem chute</span><span>✓ Faturamento projetado</span><span>✓ Quanto sobra</span><span>✓ Relatório em PDF</span><span>✓ Direto no celular</span></div></div>
       <p class="calc-access">Acesso exclusivo para alunas do Completo, direto pelo celular — sem instalar programa e sem entender de planilha. No final, você ainda salva o relatório em PDF para guardar, imprimir ou consultar quando for comprar os ingredientes.</p>
-      <a class="btn gold calc-cta" href="#ofertas">Quero o Completo com a calculadora →</a>
-      <p class="calc-cta-note">Completo por R$ 27 · Pagamento único · Garantia de 7 dias</p>
+      <a class="btn gold calc-cta" href="#ofertas">Quero o Completo com a calculadora →<small>Completo por R$ 27 • pagamento único • garantia de 7 dias</small></a>
     </div>
     <figure class="calc-phone"><img src="../img/dindin/calculadora-digital-mobile-640.webp" alt="Tela real da Calculadora Digital de Lucro da Neida no celular, em cinco passos simples: produto, receita, ingredientes, custos e resultado" loading="lazy" decoding="async" width="390" height="900"><figcaption>Simples para qualquer mulher usar: letras grandes, passos claros e resultado na hora.</figcaption></figure>
   </div>
@@ -955,8 +966,7 @@ body.exit-lock{overflow:hidden}
     <li class="evo-step"><span class="evo-n">4</span><span><b>Primeira venda</b><small>Plano de 7 dias, um passo pequeno por dia.</small></span></li>
     <li class="evo-step win"><span class="evo-n">5</span><span><b>Repetir e crescer</b><small>Próximo lote com o que vendeu, sem recomeçar do zero.</small></span></li>
   </ol></div>
-  <a class="btn mid-cta" href="#ofertas">Quero o Completo por R$ 27</a>
-  <p class="cta-note" style="text-align:center">Pagamento único · Garantia de 7 dias</p>
+  <a class="btn mid-cta" href="#ofertas">Quero o Completo por R$ 27<small>Pagamento único • acesso imediato • garantia de 7 dias</small></a>
 </div></section>
 
 <section class="offers-sec" id="ofertas"><div class="wrap">
@@ -981,7 +991,7 @@ body.exit-lock{overflow:hidden}
         <li><span class="no">—</span> <span class="dim">Guia Instagram Profissional para Vender Mais</span></li>
         <li><span class="no">—</span> <span class="dim">Guia WhatsApp Profissional para Fechar Vendas</span></li>
       </ul>
-      <a class="btn ghost" href="https://pay.wiapy.com/Miob3H_dfYi" data-checkout="essencial" rel="noopener">Quero o Essencial por R$ 19,90</a>
+      <a class="btn ghost" href="https://pay.wiapy.com/Miob3H_dfYi" data-checkout="essencial" rel="noopener">Quero o Essencial por R$ 19,90<small>Só as receitas • garantia de 7 dias</small></a>
       <div class="pay-box" aria-label="Formas de pagamento aceitas">
         <p class="pay-title">Formas de pagamento aceitas</p>
         <div class="pay-logos" aria-label="Pix, Visa, Mastercard, Elo, American Express, Hipercard e Google Pay">
@@ -1010,7 +1020,7 @@ body.exit-lock{overflow:hidden}
         <li><span class="tick">✓</span> <span><strong>Guia Instagram Profissional para Vender Mais</strong> — vitrine no bairro: perfil, bio, destaques e primeiras postagens prontas</span></li>
         <li><span class="tick">✓</span> <span><strong>Guia WhatsApp Profissional para Fechar Vendas</strong> — catálogo, respostas rápidas e roteiro até o pedido fechado</span></li>
       </ul>
-      <a class="btn" href="https://pay.wiapy.com/jA9ratF9oGK" data-checkout="completo" rel="noopener">Quero o Completo por R$ 27</a>
+      <a class="btn" href="https://pay.wiapy.com/jA9ratF9oGK" data-checkout="completo" rel="noopener">Quero o Completo por R$ 27<small>Pagamento único • acesso imediato na área da aluna</small></a>
       <div class="pay-box" aria-label="Formas de pagamento aceitas">
         <p class="pay-title">Formas de pagamento aceitas</p>
         <div class="pay-logos" aria-label="Pix, Visa, Mastercard, Elo, American Express, Hipercard e Google Pay">
@@ -1088,8 +1098,7 @@ body.exit-lock{overflow:hidden}
   <p class="sec-lead">Conta certa, cardápio pronto e um primeiro lote pequeno podem começar a virar renda — com o seu dinheiro, feito pelas suas mãos, sem sair de perto de quem você ama.</p>
   <p class="method-close">Você não compra receitas. Você compra o Dindin Certo.</p>
   <p class="bico">Não é bico. É o seu negócio começando na sua cozinha.</p>
-  <a class="btn gold" href="https://pay.wiapy.com/jA9ratF9oGK" data-checkout="completo" rel="noopener">Quero o Completo por R$ 27</a>
-  <p class="cta-note">Garantia de 7 dias · Acesso imediato após a confirmação · Pagamento único</p>
+  <a class="btn gold" href="https://pay.wiapy.com/jA9ratF9oGK" data-checkout="completo" rel="noopener">Quero o Completo por R$ 27<small>Pagamento único • acesso imediato • garantia de 7 dias</small></a>
   <div class="final-book"><div class="book"><img class="capa" src="../img/dindin/mockup-3d-dindin-final-800.webp" alt="Livro Dindin Gourmet que Vende em 3D, da Receitas da Neida" loading="lazy" decoding="async" width="800" height="1124"></div></div>
 </div></section>
 
@@ -1126,7 +1135,7 @@ body.exit-lock{overflow:hidden}
     <p class="special-price">Completo de <s>R$ 27,00</s> por<strong>R$ 21,90</strong></p>
     <p class="special-note">Esta condição não está na página: apareceu porque você escolheu o Essencial. Se sair daqui, o Completo volta a R$ 27,00.</p>
     <div class="special-actions">
-    <a class="btn special-accept" href="https://pay.wiapy.com/svitv4adkz_" data-checkout="completo-especial" data-trigger="essencial_click" rel="noopener">Quero o Completo por R$ 21,90</a>
+    <a class="btn special-accept" href="https://pay.wiapy.com/svitv4adkz_" data-checkout="completo-especial" data-trigger="essencial_click" rel="noopener">Quero o Completo por R$ 21,90<small>Pagamento único • acesso imediato • garantia de 7 dias</small></a>
     <a class="special-refuse" href="https://pay.wiapy.com/Miob3H_dfYi" data-checkout="essencial" data-trigger="essencial_click" rel="noopener">Não, seguir com o Essencial por R$ 19,90</a>
     <p class="special-guarantee">Pagamento único · Acesso imediato · Garantia de 7 dias nos dois pacotes</p>
     </div>
@@ -1410,7 +1419,7 @@ body.exit-lock{overflow:hidden}
       <p class="exit-price">Completo de <s>R$ 27,00</s> por<strong>R$ 21,90</strong></p>
       <p class="exit-note">Nesta condição especial. Se sair, na página o Completo volta a R$ 27,00. Pix ou cartão · acesso imediato · garantia de 7 dias.</p>
       <div class="exit-actions">
-        <a class="btn exit-accept" href="https://pay.wiapy.com/svitv4adkz_" data-checkout="completo-especial" data-trigger="exit_intent" rel="noopener">Quero o Método Dindin Certo por R$ 21,90</a>
+        <a class="btn exit-accept" href="https://pay.wiapy.com/svitv4adkz_" data-checkout="completo-especial" data-trigger="exit_intent" rel="noopener">Quero o Método Dindin Certo por R$ 21,90<small>Pagamento único • acesso imediato • garantia de 7 dias</small></a>
         <button class="exit-refuse" type="button" id="exitRefuse">Não, quero sair mesmo assim</button>
       </div>
     </div>
