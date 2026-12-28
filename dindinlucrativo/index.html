@@ -1249,8 +1249,8 @@ body.exit-lock{overflow:hidden}
     if(qs)acceptBtn.href=acceptBtn.href+(acceptBtn.href.indexOf('?')===-1?'?':'&')+qs;
   }
   if(!backdrop||!offers)return;
-  var startedAt=Date.now(), offersSeen=false, checkoutClicked=false, specialSeen=false, shown=false, lastFocus=null;
-  var MIN_TIME=25000, armed=false, armTimer=null;
+  var offersSeen=false, checkoutClicked=false, specialSeen=false, shown=false, lastFocus=null;
+  var armed=false, armTimer=null;
   function storeGet(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
   function storeSet(k){try{sessionStorage.setItem(k,'1')}catch(e){}}
   if(storeGet('nd_exit_shown'))shown=true;
@@ -1259,7 +1259,7 @@ body.exit-lock{overflow:hidden}
     if(window.NeidaPixelTrack)window.NeidaPixelTrack(name,Object.assign({content_name:'dindin-completo-especial',nd_trigger:'exit_intent',nd_offer:'completo_especial_2190',value:21.9,currency:'BRL'},extra||{}));
   }
   function eligible(){
-    return !shown&&!checkoutClicked&&!specialSeen&&offersSeen&&(Date.now()-startedAt>=MIN_TIME)&&!document.hidden&&!document.getElementById('specialOffer').classList.contains('open');
+    return !shown&&!checkoutClicked&&!specialSeen&&offersSeen&&!document.hidden&&!document.getElementById('specialOffer').classList.contains('open');
   }
   function open(reason){
     if(!eligible())return;
@@ -1278,16 +1278,14 @@ body.exit-lock{overflow:hidden}
     track(kind==='refused'?'OfertaEspecialRecusada':'OfertaEspecialFechada');
     if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
   }
-  /* Só depois de ver os pacotes (ou rolar 65% da página) */
+  /* Só depois de ver a seção de ofertas */
   if('IntersectionObserver' in window){
-    new IntersectionObserver(function(en){if(en[0].isIntersecting)offersSeen=true},{threshold:.12}).observe(offers);
+    new IntersectionObserver(function(en){if(en[0].isIntersecting){offersSeen=true;arm()}},{threshold:.12}).observe(offers);
+  }else{
+    var r=offers.getBoundingClientRect();
+    if(r.top<window.innerHeight&&r.bottom>0)offersSeen=true;
   }
-  function checkScrollDepth(){
-    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
-    if(max>0&&window.scrollY/max>=.65)offersSeen=true;
-  }
-  window.addEventListener('scroll',checkScrollDepth,{passive:true});
-  /* Disparo só no voltar: quando ela já viu os pacotes, ficou o tempo mínimo
+  /* Disparo só no voltar: quando ela já viu a seção de ofertas
      e não clicou em checkout nem viu a oferta do Essencial, armamos UMA entrada
      sentinela no histórico. O primeiro voltar consome essa entrada e abre a
      oferta; não armamos de novo — o segundo voltar sai de verdade, sem loop. */
@@ -1299,7 +1297,8 @@ body.exit-lock{overflow:hidden}
     try{history.pushState({ndExitOffer:true},'',window.location.href)}catch(e){armed=false}
     if(armTimer){clearInterval(armTimer);armTimer=null}
   }
-  armTimer=setInterval(arm,1000);
+  arm();
+  armTimer=setInterval(arm,250);
   window.addEventListener('popstate',function(){
     if(!armed)return;
     armed=false;
