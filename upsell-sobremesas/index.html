@@ -168,6 +168,35 @@ footer a{color:var(--muted)}
   .guarantee img{width:84px;height:84px}
   .mock-badge{right:2px}
 }
+
+/* ===== Popup de saída / downsell R$ 37 ===== */
+.downsell{position:fixed;inset:0;z-index:120;display:none;align-items:flex-end;justify-content:center;padding:14px;background:rgba(43,24,12,.72);backdrop-filter:blur(5px)}
+.downsell.open{display:flex}
+.downsell-card{position:relative;width:min(100%,560px);max-height:calc(100dvh - 28px);overflow:auto;background:linear-gradient(180deg,#fffdf7,#fff6e3);border:2px solid var(--dourado);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.42);animation:downsellIn .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes downsellIn{from{opacity:0;transform:translateY(34px) scale(.98)}to{opacity:1;transform:none}}
+.downsell-close{position:absolute;z-index:3;top:10px;right:10px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(59,35,20,.9);color:#fff;font-size:25px;line-height:1;cursor:pointer}
+.downsell-img{display:block;width:100%;height:min(25dvh,260px);object-fit:contain;background:#fdf3df}
+.downsell-body{padding:16px 20px 20px;text-align:center}
+.downsell-kicker{display:inline-block;background:var(--terracota);color:#fff;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.downsell h2{font-size:clamp(26px,6.6vw,38px);margin:10px 0 6px}
+.downsell-copy{font-size:15.5px;line-height:1.45;max-width:470px;margin:0 auto}
+.downsell-timer{margin:12px auto 2px;background:var(--marrom);color:var(--creme);border-radius:18px;padding:9px 14px}
+.downsell-timer small{display:block;color:var(--dourado);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.downsell-timer b{font-family:Fraunces,serif;font-size:36px;line-height:1.05;color:#fff}
+.downsell-timer-bar{height:6px;background:rgba(250,243,231,.2);border-radius:99px;overflow:hidden;margin-top:8px}
+.downsell-timer-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--terracota),var(--dourado));transition:width .25s linear}
+.downsell-price{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 2px}
+.downsell-price s{color:var(--muted);font-size:20px;font-weight:800}
+.downsell-price strong{font-family:Fraunces,serif;color:var(--verde-esc);font-size:48px;line-height:1}
+.downsell-checks{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:12px 0 2px}
+.downsell-checks span{background:#fff;border:1px solid var(--linha);border-radius:999px;padding:7px 11px;font-size:13px;font-weight:800}
+.downsell .cta{margin-top:16px}
+.downsell .cta[aria-disabled="true"]{filter:grayscale(.65);opacity:.62;pointer-events:none}
+.downsell-note{font-size:13px;color:var(--muted);margin-top:4px}
+body.downsell-open{overflow:hidden}
+@media(min-width:640px){.downsell{align-items:center}}
+@media(prefers-reduced-motion:reduce){.downsell-card{animation:none}}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .bar i,.mock,.mock-wrap:before,.mock-badge,.cta:after,.ribbon-track,.how i,.guarantee img,.kicker .dot,.rise,.scarcity.urgent .timer{animation:none}
@@ -176,6 +205,99 @@ footer a{color:var(--muted)}
   .cta{transition:none}
 }
 .cat>div{padding:0;overflow:hidden}.cat img,.gallery img{height:auto}.cat .cat-body{background:transparent;border:0;border-radius:0;box-shadow:none}.cat .cat-body:hover{transform:none;box-shadow:none}
+
+/* ===== Responsivo celular (conferido 360px e 390px) =====
+   Nada de rolagem horizontal, nada cortado, toque confortável. */
+html,body{overflow-x:clip}
+img{max-width:100%}
+@media(max-width:640px){
+  .wrap{padding:0 16px 40px}
+  .scarcity-in{padding:8px 14px 10px;gap:10px}
+  .scarcity .clock{width:44px;height:44px;font-size:12.5px;border-width:2px}
+  .scarcity p{flex:1;min-width:0;font-size:12.5px;line-height:1.32}
+  .scarcity .timer{font-size:22px}
+  .scarcity .timer small{font-size:9px;letter-spacing:.12em}
+  .top{font-size:14px;line-height:1.35;padding:11px 16px;text-wrap:balance}
+  .steps{padding:0 16px;font-size:9.5px;letter-spacing:.03em;gap:6px}
+  .steps span{white-space:nowrap}
+  .logo{width:172px;margin-top:16px}
+  .kicker{font-size:11px;letter-spacing:.11em}
+  h1{font-size:clamp(29px,8.4vw,38px);line-height:1.1;margin:10px 0}
+  .sub{font-size:16.5px;line-height:1.5}
+  .count{font-size:15px;line-height:1.45;text-wrap:balance}
+  .count b{font-size:26px}
+  .offer-banner{margin-top:18px;padding:10px;border-radius:20px}
+  .offer-banner-img{border-radius:13px}
+  .offer-banner-foot{flex-direction:column;gap:10px;padding:14px 16px;border-radius:15px;text-align:center}
+  .offer-price{border-right:0;border-bottom:1px solid rgba(250,243,231,.28);padding:0 0 10px;width:100%}
+  .offer-price b{font-size:36px}
+  .offer-checks{font-size:14px;text-align:left}
+  .cta{font-size:17.5px;line-height:1.3;padding:16px 14px;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-wrap:balance}
+  .cta small{font-size:12.5px;line-height:1.35}
+  .no{font-size:14px;padding:12px 8px;line-height:1.4}
+  .trust{font-size:12px;gap:6px 10px;line-height:1.45}
+  .trust span{overflow-wrap:anywhere}
+  .pay{gap:8px}
+  .pay img{height:20px}
+  .ribbon{margin:26px -16px 2px}
+  .card{padding:20px 16px;margin:20px 0;border-radius:18px}
+  h2{font-size:26px}
+  .card p,.card li{font-size:15.5px}
+  li{padding:9px 0 9px 32px}
+  .cat{gap:10px}
+  .cat .cat-body{padding:11px 12px 13px;font-size:13.5px;line-height:1.42}
+  .cat b{font-size:17.5px}
+  .cat span{font-size:11px}
+  .gallery{margin:0 -16px;padding:4px 16px 14px;scroll-padding-left:16px}
+  .gallery figure{flex-basis:76%}
+  .gallery-title{font-size:21px}
+  .how{grid-template-columns:1fr;gap:10px}
+  .how>div{display:flex;gap:12px;text-align:left;align-items:center;padding:14px}
+  .how>div i{flex:none;margin:0}
+  .how>div>div{display:block;flex:1;min-width:0;background:transparent;border:0;padding:0}
+  .how>div>div b,.how>div>div p{display:block}
+  .how b{font-size:15px}
+  .how p{font-size:13.5px}
+  .price .value{font-size:56px}
+  .price .from,.price p{font-size:15.5px}
+  .guarantee{flex-direction:column;text-align:center;gap:8px}
+  .guarantee img{width:92px;height:92px}
+  .guarantee h2{margin-bottom:6px}
+  footer{padding:8px 16px 30px;overflow-wrap:anywhere}
+  .downsell{padding:10px}
+  .downsell-card{max-height:calc(100dvh - 20px);border-radius:22px}
+  .downsell-img{height:min(21dvh,220px)}
+  .downsell-body{padding:14px 16px 18px}
+  .downsell h2{font-size:clamp(25px,7vw,32px)}
+  .downsell-copy{font-size:15px}
+  .downsell-timer b{font-size:32px}
+  .downsell-price strong{font-size:42px}
+  .downsell-price s{font-size:18px}
+  .downsell-checks span{font-size:12.5px;padding:6px 10px}
+  .downsell-close{width:40px;height:40px}
+}
+@media(max-width:380px){
+  .wrap{padding:0 14px 36px}
+  .scarcity-in{padding:8px 12px 10px;gap:8px}
+  .scarcity .clock{width:40px;height:40px;font-size:11.5px}
+  .scarcity p{font-size:12px}
+  .scarcity .timer{font-size:20px}
+  .steps{padding:0 14px;font-size:9px}
+  h1{font-size:28.5px}
+  .sub{font-size:16px}
+  .offer-banner{padding:8px}
+  .offer-price b{font-size:33px}
+  .offer-checks{font-size:13.5px}
+  .cta{font-size:16.5px;padding:15px 12px}
+  .ribbon{margin-inline:-14px}
+  .card{padding:18px 14px}
+  h2{font-size:24.5px}
+  .cat{gap:8px}
+  .cat .cat-body{padding:10px;font-size:13px}
+  .cat b{font-size:16px}
+  .gallery{margin:0 -14px;padding-inline:14px;scroll-padding-left:14px}
+  .price .value{font-size:50px}
+}
 </style></head><body>
 
 <div class="scarcity" id="scarcityBar" role="timer" aria-label="Tempo restante desta condição">
@@ -275,6 +397,7 @@ footer a{color:var(--muted)}
 <a class="cta reveal" href="https://pay.wiapy.com/SQjnsUd6TXn" data-upsell="aceitar">Sim, quero as 50 sobremesas por R$ 47,00<small>Antes que o tempo desta página acabe</small></a>
 <a class="no" href="https://receitasdaneida.members.wiapy.com" data-upsell="recusar">Não, obrigada. Quero concluir sem as sobremesas.</a>
 </main>
+
 <footer>RECEITAS DA NEIDA • @receitasdaneida<br>Suporte: <a href="mailto:receitasdaneida@gmail.com">receitasdaneida@gmail.com</a></footer>
 
 <script>
@@ -390,16 +513,145 @@ footer a{color:var(--muted)}
   /* ===== UTMs/origem preservadas no clique para o checkout.
      O pixel (pixel-neida.js) mede UpsellAceito/UpsellRecusado e
      CheckoutClicado; o InitiateCheckout padrão é da Wiapy. */
-  document.querySelectorAll('[data-upsell="aceitar"]').forEach(function (a) {
+  document.querySelectorAll('[data-upsell="aceitar"],[data-upsell="aceitar-downsell"]').forEach(function (a) {
     a.addEventListener('click', function () {
       var keep = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
       var cur = new URLSearchParams(location.search), out = new URLSearchParams();
       keep.forEach(function (k) { if (cur.get(k)) out.set(k, cur.get(k)); });
-      out.set('nd_trigger', 'upsell_pos_compra');
-      out.set('nd_offer', 'sobremesas_4700');
+      var downsell = a.getAttribute('data-upsell') === 'aceitar-downsell';
+      out.set('nd_trigger', downsell ? 'upsell_exit' : 'upsell_pos_compra');
+      out.set('nd_offer', downsell ? 'sobremesas_3700' : 'sobremesas_4700');
       if (a.getAttribute('href').indexOf('http') === 0) a.href = a.href.split('?')[0] + '?' + out.toString();
     });
   });
+
+  /* ===== Popup de saída: mesmo produto por R$ 37, decisão em 2:30.
+     Dispara uma única vez por sessão ao tentar sair (voltar, mouse
+     para fora pelo topo no desktop ou tocar em recusar). O prazo fica
+     na sessão: recarregar/reabrir não reinicia o cronômetro. */
+  (function () {
+    var popup = document.getElementById('downsellPopup');
+    if (!popup) return;
+    var accept = document.getElementById('downsellAccept');
+    var closeBtn = document.getElementById('downsellClose');
+    var timerEl = document.getElementById('downsellTimer');
+    var timerBarEl = document.getElementById('downsellTimerBar');
+    var noteEl = document.getElementById('downsellNote');
+    var TOTAL37 = 150 * 1000;
+    var SHOWN_KEY = 'nd-upsell-downsell-37-shown';
+    var DEADLINE_KEY = 'nd-upsell-downsell-37-deadline';
+    var shown = false, accepted = false, expired37 = false, ticking = false;
+    try { shown = sessionStorage.getItem(SHOWN_KEY) === '1'; } catch (e) {}
+
+    function track37(name) {
+      if (window.NeidaPixelTrack) {
+        window.NeidaPixelTrack(name, {
+          content_name: '50-sobremesas-que-vendem',
+          content_ids: ['50-sobremesas-que-vendem'],
+          content_category: 'downsell-upsell',
+          content_type: 'product',
+          num_items: 1,
+          nd_trigger: 'upsell_exit',
+          nd_offer: 'sobremesas_3700',
+          value: 37, currency: 'BRL'
+        });
+      }
+    }
+    function deadline37() {
+      var d = null;
+      try {
+        d = parseInt(sessionStorage.getItem(DEADLINE_KEY), 10);
+        if (!d || isNaN(d)) {
+          d = Date.now() + TOTAL37;
+          sessionStorage.setItem(DEADLINE_KEY, String(d));
+        }
+      } catch (e) { d = Date.now() + TOTAL37; }
+      return d;
+    }
+    function expire37() {
+      if (expired37) return;
+      expired37 = true;
+      timerEl.textContent = '00:00';
+      timerBarEl.style.width = '0%';
+      accept.setAttribute('aria-disabled', 'true');
+      accept.removeAttribute('href');
+      accept.firstChild.textContent = 'O tempo desta condição acabou';
+      noteEl.textContent = 'A condição de R$ 37,00 terminou. Você pode concluir sem as sobremesas.';
+      track37('DownsellUpsellTempoEsgotado');
+    }
+    function tick37() {
+      if (!popup.classList.contains('open')) { ticking = false; return; }
+      var left = deadline37() - Date.now();
+      if (left <= 0) { expire37(); ticking = false; return; }
+      timerEl.textContent = fmt(left);
+      timerBarEl.style.width = (left / TOTAL37 * 100) + '%';
+      setTimeout(tick37, 250);
+    }
+    function openDownsell(reason) {
+      if (shown || accepted) return false;
+      shown = true;
+      try { sessionStorage.setItem(SHOWN_KEY, '1'); } catch (e) {}
+      popup.classList.add('open');
+      popup.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('downsell-open');
+      track37('DownsellUpsellVista');
+      if (!ticking) { ticking = true; tick37(); }
+      if (closeBtn) closeBtn.focus();
+      return true;
+    }
+    function closeDownsell(trackName) {
+      if (!popup.classList.contains('open')) return;
+      popup.classList.remove('open');
+      popup.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('downsell-open');
+      if (trackName) track37(trackName);
+    }
+
+    /* Aceite/recusa do popup: pixel central mede em pixel-neida.js;
+       aqui só marcamos para não reabrir e fechamos a camada. */
+    accept.addEventListener('click', function () {
+      if (expired37) return;
+      accepted = true;
+      closeDownsell(null);
+    });
+    popup.querySelector('[data-upsell="recusar-downsell"]').addEventListener('click', function () {
+      closeDownsell(null);
+    });
+    closeBtn.addEventListener('click', function () { closeDownsell('DownsellUpsellFechado'); });
+    popup.addEventListener('click', function (ev) {
+      if (ev.target === popup) closeDownsell('DownsellUpsellFechado');
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') closeDownsell('DownsellUpsellFechado');
+    });
+
+    /* Recusar o upsell de R$ 47 primeiro mostra o downsell de R$ 37. */
+    document.querySelectorAll('[data-upsell="recusar"]').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        if (openDownsell('recusar')) ev.preventDefault();
+      });
+    });
+    /* Aceitar o R$ 47: nunca mostrar downsell depois. */
+    document.querySelectorAll('[data-upsell="aceitar"]').forEach(function (a) {
+      a.addEventListener('click', function () { accepted = true; });
+    });
+
+    /* Botão voltar: primeira tentativa abre o popup; a segunda sai. */
+    try {
+      history.pushState({ ndUpsellGuard: true }, '', location.href);
+      window.addEventListener('popstate', function () {
+        if (openDownsell('voltar')) {
+          history.pushState({ ndUpsellGuard: true }, '', location.href);
+        }
+      });
+    } catch (e) {}
+
+    /* Desktop: mouse saindo pelo topo da janela. */
+    document.addEventListener('mouseout', function (ev) {
+      if (!ev.relatedTarget && ev.clientY <= 8) openDownsell('mouse-topo');
+    });
+  })();
+
 })();
 </script>
 </body></html>
