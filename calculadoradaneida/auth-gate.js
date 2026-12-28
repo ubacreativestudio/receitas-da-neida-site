@@ -76,14 +76,25 @@
     }
     function conferirAcesso(user) {
       var email = (user.email || "").toLowerCase();
-      return mods[2].getDoc(mods[2].doc(db, "entitlements", email)).then(function (snap) {
-        if (snap.exists() && snap.data().active === true) { liberar(); return true; }
-        return mods[1].signOut(auth).then(function () {
-          show("Não encontramos a compra do pacote Completo neste e-mail. A calculadora é exclusiva do Completo. Se você comprou agora, aguarde alguns minutos e tente de novo; se o problema continuar, fale com o suporte: receitasdaneida@gmail.com");
-          btn.disabled = false;
-          return false;
+      // Acesso pode estar gravado pelo UID (cadastro manual) ou pelo e-mail
+      // (webhook da Wiapy). Tenta os dois; sem documento ativo, barra.
+      function ativo(snap) { return snap.exists() && snap.data().active === true; }
+      return mods[2].getDoc(mods[2].doc(db, "entitlements", user.uid))
+        .then(function (snap) {
+          if (ativo(snap)) return true;
+          return mods[2].getDoc(mods[2].doc(db, "entitlements", email))
+            .then(ativo)
+            .catch(function () { return false; });
+        })
+        .catch(function () { return false; })
+        .then(function (ok) {
+          if (ok) { liberar(); return true; }
+          return mods[1].signOut(auth).then(function () {
+            show("Não encontramos a compra do pacote Completo neste e-mail. A calculadora é exclusiva do Completo. Se você comprou agora, aguarde alguns minutos e tente de novo; se o problema continuar, fale com o suporte: receitasdaneida@gmail.com");
+            btn.disabled = false;
+            return false;
+          });
         });
-      });
     }
 
     mods[1].onAuthStateChanged(auth, function (user) {

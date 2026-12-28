@@ -1,12 +1,11 @@
 // Configuração pública do Firebase (projeto neida-calculadora, plano Spark gratuito).
 // A apiKey do Firebase NÃO é segredo: ela identifica o projeto no navegador.
-// Preencher com os valores do app Web criado no console e mudar enabled para true
-// SOMENTE depois de: Auth e-mail/senha ativado, Firestore criado com as regras
-// de firestore.rules e usuária de teste cadastrada. Ver FASE2-ATIVACAO.md.
+// Login ATIVADO em 28/12/2026: Auth e-mail/senha + Firestore entitlements.
+// Só entra aluna do Completo com acesso ativo; sem compra é barrada.
 window.NEIDA_FIREBASE_CONFIG = {
-  enabled: false,
-  apiKey: "",
+  enabled: true,
+  apiKey: "AIzaSyA8jWlzWrNDXJsfSgn_NbLvL_anDHBRiM0",
   authDomain: "neida-calculadora.firebaseapp.com",
   projectId: "neida-calculadora",
-  appId: ""
+  appId: "1:280291911692:web:38f8b4921d57427d786629"
 };

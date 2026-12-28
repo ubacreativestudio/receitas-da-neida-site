@@ -291,4 +291,4 @@ $('priceRange').addEventListener('input',e=>{$('price').value=Number(e.target.va
 renderRecipes();renderItems();restore();syncToggles();calc();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.stepbtn').forEach(b=>b.classList.toggle('on',b.dataset.s===e.target.id))}),{rootMargin:'-40% 0px -50% 0px'});
 STEPS.forEach(s=>io.observe($(s[0])));
-</script><script src="firebase-config.js"></script><script src="auth-gate.js"></script></body></html>
+</script><script src="firebase-config.js?v=login1"></script><script src="auth-gate.js?v=login1"></script></body></html>
