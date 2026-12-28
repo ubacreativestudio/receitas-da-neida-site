@@ -471,6 +471,7 @@ html{overflow-x:clip}
 }
 
 /* UI/UX 27/12/2026: feedback no clique, faixa de confiança acessível */
+.btn{touch-action:manipulation}
 .btn.is-loading{pointer-events:none;opacity:.92;transform:scale(.985)}
 .btn.is-loading::before{content:"";width:18px;height:18px;flex:0 0 18px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:btnSpin .7s linear infinite}
 @keyframes btnSpin{to{transform:rotate(360deg)}}
@@ -898,6 +899,35 @@ html{overflow-x:clip}
       /* Sem preventDefault e sem delay: navegação nativa imediata para a Wiapy. */
     });
   });
+
+  /* Aquecimento da conexão com a Wiapy no momento da intenção: o preconnect
+     do <head> expira enquanto a pessoa lê a página, então reabrimos DNS+TCP+TLS
+     quando o botão de checkout aparece na tela ou recebe hover/toque/foco.
+     Sem prefetch/prerender do checkout: ele é dinâmico (sessão e pixel da
+     Wiapy disparariam sem clique). Só conexão aquecida, nenhum pedido. */
+  var lastWarm=0;
+  function warmCheckout(){
+    var now=Date.now();
+    if(now-lastWarm<10000)return;
+    lastWarm=now;
+    [['https://pay.wiapy.com',''],['https://cdn.cdnwiapy.com.br',''],['https://challenges.cloudflare.com','anonymous']].forEach(function(o){
+      var l=document.createElement('link');
+      l.rel='preconnect';l.href=o[0];
+      if(o[1])l.crossOrigin=o[1];
+      document.head.appendChild(l);
+    });
+  }
+  document.querySelectorAll('[data-checkout]').forEach(function(btn){
+    ['pointerover','pointerdown','touchstart','focus'].forEach(function(e){
+      btn.addEventListener(e,warmCheckout,{passive:true});
+    });
+  });
+  if('IntersectionObserver' in window){
+    var ioWarm=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting)warmCheckout()});
+    },{rootMargin:'200px 0px'});
+    document.querySelectorAll('[data-checkout]').forEach(function(b){ioWarm.observe(b)});
+  }
 
   window.addEventListener('pageshow',function(){
     document.querySelectorAll('[data-checkout].is-loading').forEach(function(b){
