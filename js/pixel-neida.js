@@ -53,13 +53,24 @@
     document.addEventListener('click', function (ev) {
       var btn = ev.target.closest ? ev.target.closest('[data-checkout]') : null;
       if (!btn || btn.dataset.icFired) return;
+      var kind = btn.getAttribute('data-checkout');
+      /* Clique no Essencial da página abre o popup da oferta especial:
+         ainda não é checkout. Só dispara quando ela aceita ou recusa. */
+      if (kind === 'essencial' && !btn.closest('#specialOffer')) {
+        fbq('trackCustom', 'OfertaEspecialVista', merge({
+          content_name: 'dindin-completo-especial',
+          value: 21.9,
+          currency: 'BRL'
+        }));
+        return;
+      }
       btn.dataset.icFired = '1';
-      var essencial = btn.getAttribute('data-checkout') === 'essencial';
+      var values = { 'essencial': 19.9, 'completo': 27, 'completo-especial': 21.9 };
       fbq('track', 'InitiateCheckout', merge({
-        content_name: essencial ? 'dindin-essencial' : 'dindin-completo',
-        content_category: 'oferta-principal',
+        content_name: 'dindin-' + kind,
+        content_category: kind === 'completo-especial' ? 'oferta-especial' : 'oferta-principal',
         content_type: 'product',
-        value: essencial ? 19.9 : 27,
+        value: values[kind] || 27,
         currency: 'BRL'
       }));
     }, true);
