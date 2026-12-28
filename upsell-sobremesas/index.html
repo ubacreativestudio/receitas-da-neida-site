@@ -58,6 +58,43 @@ h1 .gold{color:var(--dourado-esc)}
 .mock-badge b{display:block;font-family:Fraunces,serif;font-size:21px}
 @keyframes badgePulse{0%,100%{transform:rotate(3deg) scale(1)}50%{transform:rotate(3deg) scale(1.06)}}
 
+
+/* ===== Banner da oferta ===== */
+.offer-banner{position:relative;margin:22px auto 6px;background:linear-gradient(160deg,#fffdf7,#fdf0d2);border:2px solid var(--dourado);border-radius:24px;padding:16px;box-shadow:0 24px 54px rgba(59,35,20,.22);overflow:hidden}
+.offer-banner:before{content:'';position:absolute;inset:-40% -20% auto;height:65%;background:radial-gradient(closest-side,rgba(233,185,73,.45),transparent 72%);pointer-events:none}
+.offer-banner-head{position:relative;text-align:center;margin-bottom:14px}
+.offer-banner-head span{display:inline-block;background:var(--terracota);color:#fff;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.offer-banner-head b{display:block;font-family:Fraunces,serif;font-size:clamp(25px,6.4vw,36px);line-height:1.12;margin-top:10px;text-wrap:balance}
+.offer-banner-head b em{color:var(--terracota);font-style:normal}
+.offer-banner-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:12px;align-items:stretch}
+.offer-banner .mock{height:100%;object-fit:contain;background:#fff}
+.offer-photos{display:grid;grid-template-rows:repeat(3,1fr);gap:12px;min-height:0}
+.offer-photos figure{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 12px 26px rgba(59,35,20,.2);min-height:0}
+.offer-photos img{display:block;width:100%;height:100%;object-fit:cover}
+.offer-photos figcaption{position:absolute;left:8px;bottom:8px;background:rgba(59,35,20,.86);color:#fff;font-size:12px;font-weight:800;line-height:1.2;padding:6px 9px;border-radius:999px}
+.offer-banner-foot{position:relative;display:flex;align-items:center;gap:16px;margin-top:16px;background:var(--marrom);color:var(--creme);border-radius:18px;padding:14px 16px}
+.offer-price{flex:none;text-align:center;border-right:1px solid rgba(250,243,231,.28);padding-right:16px}
+.offer-price small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dourado)}
+.offer-price b{font-family:Fraunces,serif;font-size:38px;line-height:1;color:#fff;white-space:nowrap}
+.offer-checks{list-style:none;padding:0;font-size:14px;font-weight:700;line-height:1.35}
+.offer-checks li{padding:3px 0 3px 26px;border:0}
+.offer-checks li:before{top:3px;width:18px;height:18px;font-size:11px;background:var(--verde)}
+@media(max-width:560px){.offer-banner-grid{grid-template-columns:1fr}.offer-banner .mock{width:min(100%,430px);height:auto;margin:0 auto}.offer-photos{grid-template-columns:repeat(3,1fr);grid-template-rows:none}.offer-photos figure{aspect-ratio:3/4}.offer-photos figcaption{left:4px;right:4px;text-align:center}}
+@media(max-width:480px){.offer-banner{padding:12px}.offer-banner-grid{gap:9px}.offer-photos{gap:9px}.offer-photos figcaption{font-size:10.5px;left:5px;bottom:5px;padding:5px 7px}.offer-banner-foot{gap:12px;padding:12px}.offer-price{padding-right:12px}.offer-price b{font-size:30px}.offer-checks{font-size:13px}}
+
+/* ===== Fotos realistas: categorias + galeria ===== */
+.cat div{padding:0;overflow:hidden}
+.cat img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.cat .cat-body{padding:14px 16px 16px}
+.gallery-title{font-family:Fraunces,serif;font-size:23px;line-height:1.2;margin:24px 0 4px}
+.gallery-sub{color:var(--muted);font-size:14px;margin-bottom:12px}
+.gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:0 -4px;-webkit-overflow-scrolling:touch}
+.gallery figure{flex:0 0 68%;max-width:300px;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--creme);border:1px solid var(--linha);box-shadow:0 10px 24px rgba(59,35,20,.12)}
+.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery figcaption{padding:10px 12px;font-weight:800;font-size:14px;line-height:1.3}
+.gallery figcaption small{display:block;color:var(--terracota);font-size:11px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}
+@media(min-width:640px){.gallery figure{flex-basis:42%}}
+
 /* ===== CTA ===== */
 .cta{position:relative;overflow:hidden;display:block;background:linear-gradient(180deg,#5c8a62,var(--verde) 55%,var(--verde-esc));color:#fff;text-align:center;text-decoration:none;font-weight:800;font-size:19px;padding:18px 16px;border-radius:16px;box-shadow:0 12px 28px rgba(79,122,84,.4);margin:18px 0 8px;transition:transform .18s ease,box-shadow .18s ease}
 .cta:hover,.cta:focus-visible{transform:translateY(-2px);box-shadow:0 16px 34px rgba(79,122,84,.48)}
@@ -137,6 +174,7 @@ footer a{color:var(--muted)}
   .js .reveal{opacity:1;transform:none;transition:none}
   .cta{transition:none}
 }
+.cat>div{padding:0;overflow:hidden}.cat img,.gallery img{height:auto}.cat .cat-body{background:transparent;border:0;border-radius:0;box-shadow:none}.cat .cat-body:hover{transform:none;box-shadow:none}
 </style></head><body>
 
 <div class="scarcity" id="scarcityBar" role="timer" aria-label="Tempo restante desta condição">
@@ -159,10 +197,21 @@ footer a{color:var(--muted)}
 <p class="sub rise" style="--d:240ms">Adicione <b>50 Receitas de Sobremesas que Vendem</b> ao seu pedido e amplie o cardápio sem pesquisar receita por receita, sem testar no escuro e sem depender de um produto só.</p>
 <p class="count rise" style="--d:320ms"><b id="countNum">50</b> receitas com medida exata, rendimento e passo a passo</p>
 
-<div class="mock-wrap rise" style="--d:400ms">
-  <img class="mock" src="/img/mockup-50-sobremesas-800.webp" alt="50 Receitas de Sobremesas que Vendem — Receitas da Neida" width="800" height="1000" fetchpriority="high">
-  <div class="mock-badge" aria-hidden="true">Só nesta página<b>R$ 47,00</b></div>
-</div>
+<section class="offer-banner rise" style="--d:400ms" aria-label="Banner da oferta: 50 Receitas de Sobremesas que Vendem por R$ 47,00">
+  <div class="offer-banner-head"><span>Oferta desta página</span><b>50 Receitas de <em>Sobremesas que Vendem</em></b></div>
+  <div class="offer-banner-grid">
+    <img class="mock" src="/img/mockup-50-sobremesas-800.webp" alt="50 Receitas de Sobremesas que Vendem — Receitas da Neida" width="800" height="1000" fetchpriority="high">
+    <div class="offer-photos">
+      <figure><img src="/img/sobremesas/pave-ninho-morango-720.webp" alt="Pavê de Leite Ninho com Morango em travessa" width="720" height="540"><figcaption>Pavês de travessa</figcaption></figure>
+      <figure><img src="/img/sobremesas/cheesecake-morango-720.webp" alt="Cheesecake de Morango sem Forno" width="720" height="540"><figcaption>Tortas geladas</figcaption></figure>
+      <figure><img src="/img/sobremesas/bolo-pote-ninho-morango-720.webp" alt="Bolo de Pote de Leite Ninho com Morango" width="720" height="540"><figcaption>Doces de pote</figcaption></figure>
+    </div>
+  </div>
+  <div class="offer-banner-foot">
+    <div class="offer-price"><small>Só nesta página</small><b>R$ 47,00</b></div>
+    <ul class="offer-checks"><li>Medida exata em gramas e ml</li><li>Foto realista em cada receita</li><li>Garantia de 7 dias</li></ul>
+  </div>
+</section>
 
 <a class="cta rise" style="--d:480ms" href="CHECKOUT_UPSELL_URL" data-upsell="aceitar">Sim, quero adicionar por R$ 47,00<small>Pagamento único • acesso imediato na área da aluna</small></a>
 <a class="no" href="https://receitasdaneida.members.wiapy.com" data-upsell="recusar">Não, obrigada. Quero concluir sem as sobremesas.</a>
@@ -186,12 +235,22 @@ footer a{color:var(--muted)}
 <section class="card reveal"><h2>O que você recebe</h2>
 <p>Um material completo, organizado por categoria, com <b>medida exata em gramas e ml</b>, rendimento e modo de preparo direto — no padrão Receitas da Neida. Cada receita com a sua imagem, para você saber exatamente o que vai entregar.</p>
 <div class="cat">
-<div><span>10 receitas</span><b>Pavês de travessa</b>Para encomenda e almoço em família.</div>
-<div><span>10 receitas</span><b>Mousses e cremes</b>Potinhos práticos para vender gelado.</div>
-<div><span>10 receitas</span><b>Tortas geladas</b>Fatia bonita, vitrine que chama.</div>
-<div><span>10 receitas</span><b>Doces de pote</b>Montagem em camadas, fácil de transportar.</div>
-<div><span>10 receitas</span><b>Sobremesas clássicas</b>As que a cliente já conhece e pede pelo nome.</div>
-<div><span>Guia rápido</span><b>Montagem e conservação</b>Como montar, gelar, embalar e organizar a produção.</div>
+<div><img src="/img/sobremesas/pave-ninho-morango-720.webp" alt="Pavê de Leite Ninho com Morango" width="720" height="540" loading="lazy" decoding="async"><div class="cat-body"><span>10 receitas</span><b>Pavês de travessa</b>Para encomenda e almoço em família.</div></div>
+<div><img src="/img/sobremesas/mousse-maracuja-720.webp" alt="Mousse de Maracujá Cremoso em potinhos" width="720" height="540" loading="lazy" decoding="async"><div class="cat-body"><span>10 receitas</span><b>Mousses e cremes</b>Potinhos práticos para vender gelado.</div></div>
+<div><img src="/img/sobremesas/cheesecake-morango-720.webp" alt="Cheesecake de Morango sem Forno" width="720" height="540" loading="lazy" decoding="async"><div class="cat-body"><span>10 receitas</span><b>Tortas geladas</b>Fatia bonita, vitrine que chama.</div></div>
+<div><img src="/img/sobremesas/bolo-pote-ninho-morango-720.webp" alt="Bolo de Pote de Leite Ninho com Morango" width="720" height="540" loading="lazy" decoding="async"><div class="cat-body"><span>10 receitas</span><b>Doces de pote</b>Montagem em camadas, fácil de transportar.</div></div>
+<div><img src="/img/sobremesas/manjar-coco-ameixa-720.webp" alt="Manjar de Coco com Calda de Ameixa" width="720" height="540" loading="lazy" decoding="async"><div class="cat-body"><span>10 receitas</span><b>Sobremesas clássicas</b>As que a cliente já conhece e pede pelo nome.</div></div>
+<div><img src="/img/sobremesas/pave-chocolate-720.webp" alt="Pavê de Chocolate Clássico em camadas" width="720" height="540" loading="lazy" decoding="async"><div class="cat-body"><span>Guia rápido</span><b>Montagem e conservação</b>Como montar, gelar, embalar e organizar a produção.</div></div>
+</div>
+<p class="gallery-title">Veja algumas que você vai aprender</p>
+<p class="gallery-sub">Arraste para o lado: cada receita do material vem com a sua imagem, medida exata e rendimento.</p>
+<div class="gallery" aria-label="Fotos de sobremesas do material">
+<figure><img src="/img/sobremesas/torta-holandesa-720.webp" alt="Torta Holandesa" width="720" height="540" loading="lazy" decoding="async"><figcaption><small>Tortas geladas</small>Torta Holandesa</figcaption></figure>
+<figure><img src="/img/sobremesas/sonho-valsa-pote-720.webp" alt="Sonho de Valsa no Pote" width="720" height="540" loading="lazy" decoding="async"><figcaption><small>Doces de pote</small>Sonho de Valsa no Pote</figcaption></figure>
+<figure><img src="/img/sobremesas/torta-banoffee-720.webp" alt="Torta Banoffee Gelada" width="720" height="540" loading="lazy" decoding="async"><figcaption><small>Tortas geladas</small>Torta Banoffee Gelada</figcaption></figure>
+<figure><img src="/img/sobremesas/mousse-chocolate-720.webp" alt="Mousse de Chocolate Meio Amargo" width="720" height="540" loading="lazy" decoding="async"><figcaption><small>Mousses e cremes</small>Mousse de Chocolate Meio Amargo</figcaption></figure>
+<figure><img src="/img/sobremesas/brigadeirao-720.webp" alt="Brigadeirão de Forno" width="720" height="540" loading="lazy" decoding="async"><figcaption><small>Sobremesas clássicas</small>Brigadeirão de Forno</figcaption></figure>
+<figure><img src="/img/sobremesas/pave-chocolate-720.webp" alt="Pavê de Chocolate Clássico" width="720" height="540" loading="lazy" decoding="async"><figcaption><small>Pavês de travessa</small>Pavê de Chocolate Clássico</figcaption></figure>
 </div>
 <ul style="margin-top:10px">
 <li><b>Ficha de cada receita</b>Ingredientes com medida exata, rendimento e passo a passo.</li>
