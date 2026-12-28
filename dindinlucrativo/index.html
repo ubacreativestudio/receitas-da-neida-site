@@ -575,6 +575,33 @@ html{overflow-x:clip}
 .calc-phone figcaption{text-align:center;color:#F3E5CC;font-weight:800;font-size:.9rem;margin-top:12px;line-height:1.4}
 .calc-access{margin-top:16px;background:rgba(79,122,84,.28);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 16px;font-weight:800;color:#fff;line-height:1.5}
 @media(min-width:820px){.calc-digital{grid-template-columns:1.15fr .85fr;align-items:center;padding:38px}.calc-results{grid-template-columns:repeat(4,1fr)}}
+
+/* Calculadora v2 — gatilho de compra: movimento, brilho e CTA (28/12/2026) */
+.calc-digital{position:relative;border:2px solid rgba(233,185,73,.65)}
+.calc-digital::before{content:"";position:absolute;inset:-40% -20%;background:radial-gradient(420px 240px at 85% 8%,rgba(233,185,73,.34),transparent 65%),radial-gradient(380px 260px at 8% 95%,rgba(79,122,84,.42),transparent 65%);animation:calcGlow 6s ease-in-out infinite alternate;pointer-events:none}
+.calc-digital::after{content:"";position:absolute;top:0;bottom:0;width:34%;left:-45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);transform:skewX(-18deg);animation:calcShine 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes calcGlow{from{transform:translate3d(-2%,0,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.06)}}
+@keyframes calcShine{0%,55%{left:-45%}85%,100%{left:125%}}
+.calc-digital>*{position:relative;z-index:1;min-width:0}.calc-digital .k{max-width:100%;text-align:center;line-height:1.35}.calc-digital p.calc-trigger{color:var(--marrom)}.calc-chips{max-width:100%}
+.calc-digital .k{animation:specialPulse 1.9s ease-in-out infinite;box-shadow:0 8px 22px rgba(233,185,73,.35)}
+.calc-trigger{margin-top:14px;background:#FFF6DE;color:var(--marrom);border-left:6px solid var(--dourado);border-radius:14px;padding:13px 15px;font-weight:800;line-height:1.45}
+.calc-trigger b{color:var(--verde-esc)}
+.calc-steps li{animation:evoGlow 4.5s ease-in-out infinite}
+.calc-steps li:nth-child(2){animation-delay:1.5s}.calc-steps li:nth-child(3){animation-delay:3s}
+.calc-results div{transition:transform .25s ease,box-shadow .25s ease}
+.calc-results div:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,.22)}
+.calc-results strong{font-family:Fraunces,serif;font-size:1.08rem}
+.calc-chips{overflow:hidden;margin-top:16px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.calc-chips-track{display:flex;gap:8px;width:max-content;animation:calcMarquee 22s linear infinite}
+.calc-chips span{flex:none;background:rgba(255,255,255,.1);border:1px solid rgba(250,243,231,.28);color:#FFF6DE;font-weight:800;font-size:.86rem;border-radius:999px;padding:8px 13px;white-space:nowrap}
+@keyframes calcMarquee{to{transform:translateX(-50%)}}
+.calc-cta{margin-top:18px;position:relative;overflow:hidden}
+.calc-cta::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:calcShine 3.2s ease-in-out infinite}
+.calc-cta-note{text-align:center;margin-top:9px;font-size:.88rem;font-weight:700;color:#F3E5CC}
+.calc-phone{animation:calcFloat 5s ease-in-out infinite}
+@keyframes calcFloat{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-10px) rotate(.4deg)}}
+.calc-phone img{box-shadow:0 30px 60px rgba(0,0,0,.4),0 0 0 2px rgba(233,185,73,.55),0 0 44px rgba(233,185,73,.28)}
+@media(prefers-reduced-motion:reduce){.calc-digital::before,.calc-digital::after,.calc-digital .k,.calc-steps li,.calc-chips-track,.calc-cta::after,.calc-phone{animation:none}}
 /* Cinco bônus: 3 em cima, 2 embaixo no desktop; empilhados e grandes no mobile */
 @media(min-width:760px){.bonus-grid{grid-template-columns:repeat(6,1fr)}.bonus-grid .bonus{grid-column:span 2}.bonus-grid .bonus:nth-child(4),.bonus-grid .bonus:nth-child(5){grid-column:span 3}}
 /* Popup oferta especial Completo R$ 21,90 — mobile primeiro, cabe sem corte */
@@ -894,8 +921,9 @@ body.exit-lock{overflow:hidden}
   </div>
   <div class="calc-digital" id="calculadora-digital" aria-label="Calculadora Digital de Lucro da Neida, bônus exclusivo do pacote Completo">
     <div>
-      <span class="k">Diferencial · Só no Completo</span>
-      <h3>Você não precisa saber fazer conta. <em>A calculadora faz por você.</em></h3>
+      <span class="k">★ Bônus decisivo · Só no Completo</span>
+      <h3>Receita sem conta vira trabalho de graça. <em>A calculadora faz a conta por você.</em></h3>
+      <p class="calc-trigger">É aqui que muita mulher perde dinheiro sem perceber: vende, vende… e no fim não sobra. Com a calculadora, <b>você sabe quanto custa, quanto cobrar e quanto sobra — antes de produzir o lote.</b></p>
       <p>Este é um dos maiores diferenciais do Método Dindin Certo: cada aluna do pacote Completo usa a Calculadora Digital de Lucro da Neida direto no celular, com as nossas receitas e os preços da realidade dela.</p>
       <ol class="calc-steps">
         <li><b>1</b><span><strong>Escolha o produto e a receita</strong> que você vai fazer, com a medida exata já preenchida.</span></li>
@@ -908,7 +936,10 @@ body.exit-lock{overflow:hidden}
         <div><strong>Faturamento</strong><span>quanto entra se vender o lote</span></div>
         <div><strong>Quanto sobra</strong><span>resultado estimado por unidade e por lote</span></div>
       </div>
+      <div class="calc-chips" aria-hidden="true"><div class="calc-chips-track"><span>✓ Investimento do lote</span><span>✓ Custo por dindin</span><span>✓ Preço sem chute</span><span>✓ Faturamento projetado</span><span>✓ Quanto sobra</span><span>✓ Relatório em PDF</span><span>✓ Direto no celular</span><span>✓ Investimento do lote</span><span>✓ Custo por dindin</span><span>✓ Preço sem chute</span><span>✓ Faturamento projetado</span><span>✓ Quanto sobra</span><span>✓ Relatório em PDF</span><span>✓ Direto no celular</span></div></div>
       <p class="calc-access">Acesso exclusivo para alunas do Completo, direto pelo celular — sem instalar programa e sem entender de planilha. No final, você ainda salva o relatório em PDF para guardar, imprimir ou consultar quando for comprar os ingredientes.</p>
+      <a class="btn gold calc-cta" href="#ofertas">Quero o Completo com a calculadora →</a>
+      <p class="calc-cta-note">Completo por R$ 27 · Pagamento único · Garantia de 7 dias</p>
     </div>
     <figure class="calc-phone"><img src="../img/dindin/calculadora-digital-mobile-640.webp" alt="Tela real da Calculadora Digital de Lucro da Neida no celular, em cinco passos simples: produto, receita, ingredientes, custos e resultado" loading="lazy" decoding="async" width="390" height="900"><figcaption>Simples para qualquer mulher usar: letras grandes, passos claros e resultado na hora.</figcaption></figure>
   </div>
@@ -1194,7 +1225,7 @@ body.exit-lock{overflow:hidden}
   }
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* Entrada suave ao rolar, com cascata */
-  var revealEls=document.querySelectorAll('.quote-card,.ident-close,.problem-list li,.journey-step,.structure,.flavor,.dentro,.bonus,.evolution,.offer,.anchor,.guarantee,.faq details');
+  var revealEls=document.querySelectorAll('.calc-digital,.quote-card,.ident-close,.problem-list li,.journey-step,.structure,.flavor,.dentro,.bonus,.evolution,.offer,.anchor,.guarantee,.faq details');
   if('IntersectionObserver' in window && !reduced){
     revealEls.forEach(function(el,i){el.classList.add('reveal');el.style.setProperty('--d',((i%5)*75)+'ms')});
     var revealEl=function(el){
