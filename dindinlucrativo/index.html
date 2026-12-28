@@ -21,6 +21,7 @@
 <meta property="og:image" content="https://www.receitasdaneida.com.br/img/dindin/og-dindin-gourmet.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
+<script async src="/js/pixel-neida.js"></script>
 <link rel="preconnect" href="https://pay.wiapy.com">
 <link rel="dns-prefetch" href="https://pay.wiapy.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -955,7 +956,7 @@ body.exit-lock{overflow:hidden}
     <p class="special-note">Esta condição não está na página: apareceu porque você escolheu o Essencial. Se sair daqui, o Completo volta a R$ 27,00.</p>
     <div class="special-actions">
     <a class="btn special-accept" href="https://pay.wiapy.com/svitv4adkz_" data-checkout="completo-especial" data-trigger="essencial_click" rel="noopener">Quero o Completo por R$ 21,90</a>
-    <a class="special-refuse" href="https://pay.wiapy.com/Miob3H_dfYi" data-checkout="essencial" rel="noopener">Não, seguir com o Essencial por R$ 19,90</a>
+    <a class="special-refuse" href="https://pay.wiapy.com/Miob3H_dfYi" data-checkout="essencial" data-trigger="essencial_click" rel="noopener">Não, seguir com o Essencial por R$ 19,90</a>
     <p class="special-guarantee">Pagamento único · Acesso imediato · Garantia de 7 dias nos dois pacotes</p>
     </div>
   </div>
@@ -994,8 +995,9 @@ body.exit-lock{overflow:hidden}
 (function(){
   /* Checkout Wiapy: preserva UTMs da URL ao redirecionar */
   document.querySelectorAll('[data-checkout]').forEach(function(btn){
-    var params=new URLSearchParams(window.location.search);
-    params.delete('teste');
+    var all=new URLSearchParams(window.location.search);
+    var params=new URLSearchParams();
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){var v=all.get(k);if(v)params.set(k,v)});
     var qs=params.toString();
     if(qs){ btn.href=btn.href+(btn.href.indexOf('?')===-1?'?':'&')+qs; }
     btn.addEventListener('click',function(ev){
@@ -1241,13 +1243,7 @@ body.exit-lock{overflow:hidden}
 (function(){
   var backdrop=document.getElementById('exitOffer');
   var offers=document.getElementById('ofertas');
-  /* UTMs originais do anúncio preservadas no CTA (sem sobrescrever) */
-  var acceptBtn=backdrop?backdrop.querySelector('.exit-accept'):null;
-  if(acceptBtn){
-    var params=new URLSearchParams(window.location.search);params.delete('teste');
-    var qs=params.toString();
-    if(qs)acceptBtn.href=acceptBtn.href+(acceptBtn.href.indexOf('?')===-1?'?':'&')+qs;
-  }
+  /* UTMs do CTA já anexadas pelo handler geral de checkout (sem duplicar) */
   if(!backdrop||!offers)return;
   var offersSeen=false, checkoutClicked=false, specialSeen=false, shown=false, lastFocus=null;
   var armed=false, armTimer=null;
@@ -1322,6 +1318,5 @@ body.exit-lock{overflow:hidden}
   });
 })();
 </script>
-<script defer src="/js/pixel-neida.js"></script>
 </body>
 </html>
