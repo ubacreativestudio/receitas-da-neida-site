@@ -1250,7 +1250,7 @@ body.exit-lock{overflow:hidden}
   }
   if(!backdrop||!offers)return;
   var startedAt=Date.now(), offersSeen=false, checkoutClicked=false, specialSeen=false, shown=false, lastFocus=null;
-  var MIN_TIME=25000, INACTIVITY=60000, inactivityTimer=null, hiddenAt=0;
+  var MIN_TIME=25000, armed=false, armTimer=null;
   function storeGet(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
   function storeSet(k){try{sessionStorage.setItem(k,'1')}catch(e){}}
   if(storeGet('nd_exit_shown'))shown=true;
@@ -1286,36 +1286,26 @@ body.exit-lock{overflow:hidden}
     var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
     if(max>0&&window.scrollY/max>=.65)offersSeen=true;
   }
-  /* Mobile: rolagem rápida para cima depois de ver preço = sinal provável de saída.
-     Sem interceptar botão voltar, sem loop: fechar devolve a página onde estava. */
-  var lastY=window.scrollY,lastT=Date.now(),upStartY=null,upStartT=0;
-  window.addEventListener('scroll',function(){
-    checkScrollDepth();resetInactivity();
-    var y=window.scrollY,now=Date.now();
-    if(y<lastY-8){
-      if(upStartY===null){upStartY=lastY;upStartT=now}
-      if(upStartY-y>=650&&now-upStartT<=800){open('rapid_scroll_up');upStartY=null}
-    }else if(y>lastY+8){upStartY=null}
-    lastY=y;lastT=now;
-  },{passive:true});
-  /* Desktop: mouse saindo pelo topo */
-  document.addEventListener('mouseout',function(ev){
-    if(!ev.relatedTarget&&ev.clientY<=8)open('mouseleave_top');
-  });
-  /* Retorno ao app/aba depois de sair por alguns segundos */
-  document.addEventListener('visibilitychange',function(){
-    if(document.hidden){hiddenAt=Date.now()}
-    else if(hiddenAt&&Date.now()-hiddenAt>=3000){open('return_to_page');hiddenAt=0;resetInactivity()}
-  });
-  /* Inatividade longa depois de ver os pacotes; qualquer interação reinicia */
-  function resetInactivity(){
-    if(inactivityTimer)clearTimeout(inactivityTimer);
-    inactivityTimer=setTimeout(function(){if(offersSeen)open('inactivity')},INACTIVITY);
+  window.addEventListener('scroll',checkScrollDepth,{passive:true});
+  /* Disparo só no voltar: quando ela já viu os pacotes, ficou o tempo mínimo
+     e não clicou em checkout nem viu a oferta do Essencial, armamos UMA entrada
+     sentinela no histórico. O primeiro voltar consome essa entrada e abre a
+     oferta; não armamos de novo — o segundo voltar sai de verdade, sem loop. */
+  function arm(){
+    if(shown){if(armTimer){clearInterval(armTimer);armTimer=null}return}
+    if(armed)return;
+    if(!eligible())return;
+    armed=true;
+    try{history.pushState({ndExitOffer:true},'',window.location.href)}catch(e){armed=false}
+    if(armTimer){clearInterval(armTimer);armTimer=null}
   }
-  ['pointerdown','touchstart','keydown','wheel'].forEach(function(e){
-    document.addEventListener(e,resetInactivity,{passive:true});
+  armTimer=setInterval(arm,1000);
+  window.addEventListener('popstate',function(){
+    if(!armed)return;
+    armed=false;
+    if(eligible()){open('back_button')}
+    else{history.back()}
   });
-  resetInactivity();
   document.addEventListener('click',function(ev){
     var btn=ev.target.closest?ev.target.closest('[data-checkout]'):null;
     if(btn&&!btn.closest('#exitOffer')){
@@ -1326,7 +1316,7 @@ body.exit-lock{overflow:hidden}
     if(btn&&btn.closest('#exitOffer'))track('OfertaEspecialAceita');
   },true);
   document.getElementById('exitClose').addEventListener('click',function(){close('closed')});
-  document.getElementById('exitRefuse').addEventListener('click',function(){close('refused')});
+  document.getElementById('exitRefuse').addEventListener('click',function(){close('refused');history.back()});
   backdrop.addEventListener('click',function(ev){if(ev.target===backdrop||ev.target.classList.contains('exit-sheet'))close('closed')});
   document.addEventListener('keydown',function(ev){
     if(ev.key==='Escape'&&backdrop.classList.contains('open'))close('closed');
