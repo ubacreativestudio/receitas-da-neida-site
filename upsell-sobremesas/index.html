@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50 Receitas de Sobremesas que Vendem — Receitas da Neida</title>
+<meta name="description" content="Adicione 50 Receitas de Sobremesas que Vendem ao seu pedido: medida exata, rendimento e cardápio de fim de semana. Pagamento único, garantia de 7 dias.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-neida-branco.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-neida-branco-32.png">
+<link rel="preload" as="image" href="/img/mockup-50-sobremesas-800.webp">
+<script async src="/js/pixel-neida.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--marrom:#3B2314;--dourado:#E9B949;--dourado-esc:#B88620;--creme:#FAF3E7;--terracota:#C05621;--verde:#4F7A54;--verde-esc:#3d6243;--linha:#ead9c3;--muted:#7a675a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--creme);color:var(--marrom);line-height:1.55;overflow-x:hidden}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px 48px}
+
+/* ===== Barra de escassez fixa + cronômetro ===== */
+.scarcity{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#2c1809,var(--marrom) 55%,#4a2c15);color:var(--creme);box-shadow:0 6px 22px rgba(59,35,20,.35)}
+.scarcity-in{max-width:680px;margin:0 auto;padding:10px 18px 12px;display:flex;align-items:center;gap:14px}
+.scarcity .clock{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#5a3a1e,var(--marrom));border:2px solid var(--dourado);font-family:Fraunces,serif;font-weight:900;font-size:15px;color:var(--dourado);letter-spacing:.02em}
+.scarcity p{font-size:14px;line-height:1.35}
+.scarcity p b{color:var(--dourado)}
+.scarcity .timer{font-family:Fraunces,serif;font-size:26px;font-weight:900;color:#fff;line-height:1;white-space:nowrap}
+.scarcity .timer small{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado);margin-top:3px;text-align:right}
+.scarcity-bar{height:5px;background:rgba(250,243,231,.18)}
+.scarcity-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--terracota),var(--dourado));transition:width 1s linear}
+.scarcity.urgent .timer{color:#ffb59d;animation:timerPulse 1s ease-in-out infinite}
+.scarcity.expired .clock{border-color:var(--terracota);color:#ffb59d}
+@keyframes timerPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+
+.top{background:var(--verde);color:#fff;text-align:center;padding:12px 18px;font-weight:800;font-size:15px}
+.bar{height:8px;background:#e8dcc8;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--verde),var(--dourado));border-radius:0 8px 8px 0;animation:barFill 1.4s .3s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes barFill{to{width:82%}}
+.steps{display:flex;justify-content:space-between;max-width:680px;margin:8px auto 0;padding:0 18px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.steps .done{color:var(--verde)}
+.steps .now{color:var(--terracota)}
+
+.logo{display:block;width:200px;max-width:60%;margin:20px auto 4px}
+.kicker{text-align:center;color:var(--terracota);font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+.kicker .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--terracota);margin-right:8px;animation:dotPulse 1.6s ease-in-out infinite;vertical-align:1px}
+@keyframes dotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.55}}
+h1{font-family:Fraunces,serif;font-size:clamp(33px,8.6vw,50px);line-height:1.08;text-align:center;margin:12px 0;text-wrap:balance}
+h1 em{color:var(--terracota);font-style:normal}
+h1 .gold{color:var(--dourado-esc)}
+.sub{text-align:center;font-size:18px;max-width:560px;margin:0 auto;text-wrap:balance}
+.count{text-align:center;margin:16px 0 0;font-weight:800;color:var(--verde-esc)}
+.count b{font-family:Fraunces,serif;font-size:30px;color:var(--terracota);vertical-align:-3px}
+
+/* ===== Mockup com movimento ===== */
+.mock-wrap{position:relative;max-width:520px;margin:20px auto 6px}
+.mock-wrap:before{content:'';position:absolute;inset:8% -4% -2%;background:radial-gradient(closest-side,rgba(233,185,73,.5),rgba(233,185,73,0) 72%);filter:blur(6px);animation:halo 4.5s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.mock{position:relative;display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 22px 50px rgba(59,35,20,.28);animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-.3deg)}50%{transform:translateY(-9px) rotate(.3deg)}}
+.mock-badge{position:absolute;right:-6px;top:14px;background:var(--terracota);color:#fff;font-weight:800;font-size:13px;line-height:1.25;text-align:center;padding:10px 14px;border-radius:14px;box-shadow:0 12px 26px rgba(192,86,33,.4);transform:rotate(3deg);animation:badgePulse 2.4s ease-in-out infinite}
+.mock-badge b{display:block;font-family:Fraunces,serif;font-size:21px}
+@keyframes badgePulse{0%,100%{transform:rotate(3deg) scale(1)}50%{transform:rotate(3deg) scale(1.06)}}
+
+/* ===== CTA ===== */
+.cta{position:relative;overflow:hidden;display:block;background:linear-gradient(180deg,#5c8a62,var(--verde) 55%,var(--verde-esc));color:#fff;text-align:center;text-decoration:none;font-weight:800;font-size:19px;padding:18px 16px;border-radius:16px;box-shadow:0 12px 28px rgba(79,122,84,.4);margin:18px 0 8px;transition:transform .18s ease,box-shadow .18s ease}
+.cta:hover,.cta:focus-visible{transform:translateY(-2px);box-shadow:0 16px 34px rgba(79,122,84,.48)}
+.cta:active{transform:translateY(0) scale(.99)}
+.cta:after{content:'';position:absolute;top:0;bottom:0;left:-45%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:ctaShine 3.2s ease-in-out infinite}
+@keyframes ctaShine{0%,55%{left:-45%}85%,100%{left:125%}}
+.cta small{display:block;font-size:13px;font-weight:600;opacity:.94;margin-top:3px}
+.no{display:block;text-align:center;color:var(--muted);font-size:14px;padding:10px;text-decoration:underline}
+.no:hover{color:var(--marrom)}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;margin:10px 0 2px;font-size:12.5px;font-weight:700;color:var(--muted);text-align:center}
+.trust img{height:20px;width:auto;vertical-align:-5px}
+.pay{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.pay img{height:22px;width:auto}
+
+/* ===== Letreiro de categorias ===== */
+.ribbon{margin:30px -18px 4px;background:var(--marrom);color:var(--creme);overflow:hidden;padding:11px 0;transform:rotate(-.6deg) scale(1.02)}
+.ribbon-track{display:flex;gap:0;width:max-content;animation:marquee 26s linear infinite;font-weight:800;font-size:14px;letter-spacing:.04em;white-space:nowrap}
+.ribbon-track span{padding:0 18px}
+.ribbon-track b{color:var(--dourado)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ===== Cards e revelação ao rolar ===== */
+.card{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:24px 20px;margin:26px 0;box-shadow:0 8px 28px rgba(59,35,20,.07)}
+.js .reveal{transform:translateY(30px) scale(.992);transition:transform .8s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms)}
+.js .reveal.in{transform:none}
+h2{font-family:Fraunces,serif;font-size:30px;line-height:1.15;margin-bottom:12px;text-wrap:balance}
+h2 em{color:var(--terracota);font-style:normal}
+ul{list-style:none;padding:0}
+li{padding:10px 0 10px 34px;position:relative;border-bottom:1px solid #f3e7d5}
+li:last-child{border:0}
+li:before{content:'✓';position:absolute;left:2px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--verde);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+li b{display:block}
+.cat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cat div{background:var(--creme);border:1px solid var(--linha);border-radius:16px;padding:16px;transition:transform .25s ease,box-shadow .25s ease}
+.cat div:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(59,35,20,.12)}
+.cat b{font-family:Fraunces,serif;font-size:21px;display:block;line-height:1.2;margin:2px 0 4px}
+.cat span{color:var(--terracota);font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;text-align:center}
+.how div{background:var(--creme);border:1px solid var(--linha);border-radius:16px;padding:16px 10px}
+.how i{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 8px;border-radius:50%;background:var(--dourado);color:var(--marrom);font-family:Fraunces,serif;font-weight:900;font-style:normal;font-size:19px;animation:stepGlow 3s ease-in-out infinite}
+.how div:nth-child(2) i{animation-delay:1s}.how div:nth-child(3) i{animation-delay:2s}
+@keyframes stepGlow{0%,100%{box-shadow:0 0 0 0 rgba(233,185,73,.55)}50%{box-shadow:0 0 0 9px rgba(233,185,73,0)}}
+.how b{display:block;font-size:15px;line-height:1.3}
+.how p{font-size:13.5px;color:var(--muted);margin-top:4px}
+
+/* ===== Preço e garantia ===== */
+.price{text-align:center;border:2px solid var(--dourado);background:linear-gradient(180deg,#fff,#fdf6e3)}
+.price .from{color:var(--muted)}
+.price .value{font-family:Fraunces,serif;font-size:66px;color:var(--verde-esc);line-height:1.05;margin:4px 0}
+.price .timer-note{font-weight:800;color:var(--terracota)}
+.guarantee{display:flex;gap:16px;align-items:center}
+.guarantee img{width:104px;height:104px;object-fit:contain;flex:none;animation:sealFloat 5s ease-in-out infinite}
+@keyframes sealFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 18px 34px}
+footer a{color:var(--muted)}
+
+/* ===== Entrada da hero ===== */
+.rise{animation:rise .85s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+@media(max-width:480px){
+  .scarcity p{font-size:13px}
+  .scarcity .timer{font-size:23px}
+  .scarcity .clock{width:46px;height:46px;font-size:13px}
+  .how{grid-template-columns:1fr}
+  .how div{display:flex;gap:12px;text-align:left;align-items:center}
+  .how i{flex:none;margin:0}
+  .guarantee{align-items:flex-start}
+  .guarantee img{width:84px;height:84px}
+  .mock-badge{right:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .bar i,.mock,.mock-wrap:before,.mock-badge,.cta:after,.ribbon-track,.how i,.guarantee img,.kicker .dot,.rise,.scarcity.urgent .timer{animation:none}
+  .bar i{width:82%}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .cta{transition:none}
+}
+</style></head><body>
+
+<div class="scarcity" id="scarcityBar" role="timer" aria-label="Tempo restante desta condição">
+  <div class="scarcity-in">
+    <div class="clock" aria-hidden="true" id="clockFace">7:00</div>
+    <p id="scarcityText"><b>Condição reservada nesta página.</b><br>Decida antes de o tempo acabar — ao sair, ela pode não voltar.</p>
+    <div class="timer"><span id="timerText">07:00</span><small>restam</small></div>
+  </div>
+  <div class="scarcity-bar" aria-hidden="true"><i id="timerBar"></i></div>
+</div>
+
+<div class="top">Sua compra foi confirmada. Falta só um passo para concluir.</div>
+<div class="bar" aria-hidden="true"><i></i></div>
+<div class="steps" aria-hidden="true"><span class="done">✓ Pedido feito</span><span class="now">Oferta desta página</span><span>Área da aluna</span></div>
+
+<main class="wrap">
+<img class="logo rise" src="/img/logo-horizontal.png" alt="Receitas da Neida" width="200">
+<p class="kicker rise" style="--d:80ms"><span class="dot" aria-hidden="true"></span>Oferta única desta página</p>
+<h1 class="rise" style="--d:160ms">Você já tem o dindin.<br>Agora tenha a <em>sobremesa</em> que a cliente pede no <span class="gold">fim de semana</span>.</h1>
+<p class="sub rise" style="--d:240ms">Adicione <b>50 Receitas de Sobremesas que Vendem</b> ao seu pedido e amplie o cardápio sem pesquisar receita por receita, sem testar no escuro e sem depender de um produto só.</p>
+<p class="count rise" style="--d:320ms"><b id="countNum">50</b> receitas com medida exata, rendimento e passo a passo</p>
+
+<div class="mock-wrap rise" style="--d:400ms">
+  <img class="mock" src="/img/mockup-50-sobremesas-800.webp" alt="50 Receitas de Sobremesas que Vendem — Receitas da Neida" width="800" height="1000" fetchpriority="high">
+  <div class="mock-badge" aria-hidden="true">Só nesta página<b>R$ 47,00</b></div>
+</div>
+
+<a class="cta rise" style="--d:480ms" href="CHECKOUT_UPSELL_URL" data-upsell="aceitar">Sim, quero adicionar por R$ 47,00<small>Pagamento único • acesso imediato na área da aluna</small></a>
+<a class="no" href="https://receitasdaneida.members.wiapy.com" data-upsell="recusar">Não, obrigada. Quero concluir sem as sobremesas.</a>
+<div class="trust"><span>Pagamento seguro</span><span>•</span><span>Garantia de 7 dias</span><span>•</span><span>Suporte receitasdaneida@gmail.com</span></div>
+<div class="pay" aria-label="Formas de pagamento">
+  <img src="/img/pagamento/pix.svg" alt="Pix"><img src="/img/pagamento/visa.svg" alt="Visa"><img src="/img/pagamento/mastercard.svg" alt="Mastercard"><img src="/img/pagamento/elo.svg" alt="Elo"><img src="/img/pagamento/amex.svg" alt="American Express"><img src="/img/pagamento/hipercard.svg" alt="Hipercard"><img src="/img/pagamento/google-pay.svg" alt="Google Pay">
+</div>
+
+<div class="ribbon" aria-hidden="true"><div class="ribbon-track" id="ribbonTrack">
+  <span><b>10</b> Pavês de travessa</span><span>•</span><span><b>10</b> Mousses e cremes</span><span>•</span><span><b>10</b> Tortas geladas</span><span>•</span><span><b>10</b> Doces de pote</span><span>•</span><span><b>10</b> Sobremesas clássicas</span><span>•</span><span>Medida exata em gramas e ml</span><span>•</span>
+</div></div>
+
+<section class="card reveal"><h2>O problema não é falta de vontade. É <em>cardápio curto</em>.</h2>
+<p>Quem compra dindin para a família também procura uma sobremesa para o almoço de domingo, uma travessa para encomenda ou um doce de pote para levar. Se você só tem um produto, essa cliente compra de outra pessoa.</p>
+<ul>
+<li><b>Receita solta da internet sai diferente cada vez</b>Medida vaga, rendimento incerto e medo de desperdiçar ingrediente.</li>
+<li><b>Preço no chute come o lucro</b>Você vende, trabalha, mas não sabe se sobrou dinheiro.</li>
+<li><b>Vergonha de oferecer sempre a mesma coisa</b>Cardápio variado dá assunto novo para postar e motivo para a cliente voltar.</li>
+</ul></section>
+
+<section class="card reveal"><h2>O que você recebe</h2>
+<p>Um material completo, organizado por categoria, com <b>medida exata em gramas e ml</b>, rendimento e modo de preparo direto — no padrão Receitas da Neida. Cada receita com a sua imagem, para você saber exatamente o que vai entregar.</p>
+<div class="cat">
+<div><span>10 receitas</span><b>Pavês de travessa</b>Para encomenda e almoço em família.</div>
+<div><span>10 receitas</span><b>Mousses e cremes</b>Potinhos práticos para vender gelado.</div>
+<div><span>10 receitas</span><b>Tortas geladas</b>Fatia bonita, vitrine que chama.</div>
+<div><span>10 receitas</span><b>Doces de pote</b>Montagem em camadas, fácil de transportar.</div>
+<div><span>10 receitas</span><b>Sobremesas clássicas</b>As que a cliente já conhece e pede pelo nome.</div>
+<div><span>Guia rápido</span><b>Montagem e conservação</b>Como montar, gelar, embalar e organizar a produção.</div>
+</div>
+<ul style="margin-top:10px">
+<li><b>Ficha de cada receita</b>Ingredientes com medida exata, rendimento e passo a passo.</li>
+<li><b>Orientação de precificação</b>Base para calcular seu preço a partir do seu custo, sem copiar preço de outra cidade.</li>
+<li><b>Cardápio de fim de semana</b>Combinações prontas para anunciar junto com o dindin.</li>
+</ul></section>
+
+<section class="card reveal"><h2>Como funciona</h2>
+<div class="how">
+<div><i>1</i><div><b>Toque no botão verde</b><p>Você confirma a adição ao pedido que acabou de fazer.</p></div></div>
+<div><i>2</i><div><b>Receba na área da aluna</b><p>Acesso imediato, junto com o seu material do dindin.</p></div></div>
+<div><i>3</i><div><b>Monte o cardápio</b><p>Escolha as sobremesas do fim de semana e anuncie.</p></div></div>
+</div></section>
+
+<section class="card price reveal"><p class="kicker">Somente nesta página</p>
+<p class="from">Adicione ao pedido que você acabou de fazer por apenas</p>
+<p class="value">R$ 47,00</p>
+<p>Pagamento único. Sem mensalidade.</p>
+<p class="timer-note" id="priceTimerNote">Esta condição fica reservada nesta página por <span id="priceTimer">07:00</span>.</p>
+<a class="cta" href="CHECKOUT_UPSELL_URL" data-upsell="aceitar">Adicionar as 50 sobremesas ao meu pedido</a>
+<p class="note">Se sair desta página, esta condição pode não estar disponível depois.</p>
+<div class="pay" aria-label="Formas de pagamento">
+  <img src="/img/pagamento/pix.svg" alt="Pix"><img src="/img/pagamento/visa.svg" alt="Visa"><img src="/img/pagamento/mastercard.svg" alt="Mastercard"><img src="/img/pagamento/elo.svg" alt="Elo"><img src="/img/pagamento/amex.svg" alt="American Express"><img src="/img/pagamento/hipercard.svg" alt="Hipercard"><img src="/img/pagamento/google-pay.svg" alt="Google Pay">
+</div></section>
+
+<section class="card guarantee reveal"><img src="/img/dindin/selo-garantia-7-dias.webp" alt="Garantia de 7 dias">
+<div><h2>7 dias de garantia</h2><p>Entre, veja o material com calma e, se não for para você, peça o reembolso dentro de 7 dias pelo suporte <b>receitasdaneida@gmail.com</b>. Sem burocracia.</p></div></section>
+
+<a class="cta reveal" href="CHECKOUT_UPSELL_URL" data-upsell="aceitar">Sim, quero as 50 sobremesas por R$ 47,00<small>Antes que o tempo desta página acabe</small></a>
+<a class="no" href="https://receitasdaneida.members.wiapy.com" data-upsell="recusar">Não, obrigada. Quero concluir sem as sobremesas.</a>
+</main>
+<footer>RECEITAS DA NEIDA • @receitasdaneida<br>Suporte: <a href="mailto:receitasdaneida@gmail.com">receitasdaneida@gmail.com</a></footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ===== Cronômetro de escassez: 7 minutos reais desta página.
+     O prazo fica guardado na sessão: recarregar a página NÃO reinicia
+     o relógio. Ao zerar, a barra avisa que o tempo reservado acabou. */
+  var TOTAL = 7 * 60 * 1000;
+  var KEY = 'nd-upsell-sobremesas-deadline';
+  var deadline = null;
+  try {
+    deadline = parseInt(sessionStorage.getItem(KEY), 10);
+    if (!deadline || isNaN(deadline)) {
+      deadline = Date.now() + TOTAL;
+      sessionStorage.setItem(KEY, String(deadline));
+    }
+  } catch (e) { deadline = Date.now() + TOTAL; }
+
+  var bar = document.getElementById('scarcityBar');
+  var timerText = document.getElementById('timerText');
+  var clockFace = document.getElementById('clockFace');
+  var timerBar = document.getElementById('timerBar');
+  var scarcityText = document.getElementById('scarcityText');
+  var priceTimer = document.getElementById('priceTimer');
+  var priceTimerNote = document.getElementById('priceTimerNote');
+  var expiredFired = false;
+
+  function fmt(ms) {
+    var s = Math.max(0, Math.ceil(ms / 1000));
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function tick() {
+    var left = deadline - Date.now();
+    if (left <= 0) {
+      timerText.textContent = '00:00';
+      clockFace.textContent = '0:00';
+      timerBar.style.width = '0%';
+      bar.classList.remove('urgent');
+      bar.classList.add('expired');
+      scarcityText.innerHTML = '<b>O tempo reservado nesta página acabou.</b><br>Se sair agora, esta condição pode não voltar.';
+      if (priceTimerNote) priceTimerNote.textContent = 'O tempo reservado nesta página acabou.';
+      if (!expiredFired) {
+        expiredFired = true;
+        /* Pixel: mede quantas chegam ao fim do tempo sem decidir.
+           Em ?teste=neida o pixel nem carrega e nada dispara. */
+        if (window.NeidaPixelTrack) {
+          window.NeidaPixelTrack('UpsellTempoEsgotado', {
+            content_name: '50-sobremesas-que-vendem',
+            content_ids: ['50-sobremesas-que-vendem'],
+            nd_trigger: 'upsell_pos_compra',
+            nd_offer: 'sobremesas_4700',
+            value: 47, currency: 'BRL'
+          });
+        }
+      }
+      return;
+    }
+    timerText.textContent = fmt(left);
+    clockFace.textContent = fmt(left).replace(/^0/, '');
+    if (priceTimer) priceTimer.textContent = fmt(left);
+    timerBar.style.width = (left / TOTAL * 100) + '%';
+    if (left <= 60 * 1000) bar.classList.add('urgent');
+    setTimeout(tick, 250);
+  }
+  tick();
+
+  /* Trava de segurança: o conteúdo da hero nunca depende da animação
+     para aparecer. Se a animação travar em algum navegador, a classe
+     sai e tudo fica visível. */
+  setTimeout(function () {
+    document.querySelectorAll('.rise').forEach(function (el) { el.classList.remove('rise'); });
+  }, 1600);
+
+  /* ===== Letreiro contínuo (duplica o conteúdo para o loop) ===== */
+  var track = document.getElementById('ribbonTrack');
+  if (track && !reduced) track.innerHTML += track.innerHTML;
+
+  /* ===== Contador 0 -> 50 na hero ===== */
+  var countEl = document.getElementById('countNum');
+  if (countEl && !reduced) {
+    var start = null, countDone = false;
+    var step = function (ts) {
+      if (countDone) return;
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / 1100);
+      countEl.textContent = Math.round(50 * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step); else countDone = true;
+    };
+    requestAnimationFrame(step);
+    setTimeout(function () { countDone = true; countEl.textContent = '50'; }, 1500);
+  }
+
+  /* ===== Revelação ao rolar ===== */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduced) {
+    revealEls.forEach(function (el, i) { el.style.setProperty('--d', ((i % 4) * 70) + 'ms'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function (el) { io.observe(el); });
+    /* Rede de segurança: nada fica invisível se algo falhar */
+    setTimeout(function () { revealEls.forEach(function (el) { el.classList.add('in'); }); }, 6000);
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ===== UTMs/origem preservadas no clique para o checkout.
+     O pixel (pixel-neida.js) mede UpsellAceito/UpsellRecusado e
+     CheckoutClicado; o InitiateCheckout padrão é da Wiapy. */
+  document.querySelectorAll('[data-upsell="aceitar"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var keep = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
+      var cur = new URLSearchParams(location.search), out = new URLSearchParams();
+      keep.forEach(function (k) { if (cur.get(k)) out.set(k, cur.get(k)); });
+      out.set('nd_trigger', 'upsell_pos_compra');
+      out.set('nd_offer', 'sobremesas_4700');
+      if (a.getAttribute('href').indexOf('http') === 0) a.href = a.href.split('?')[0] + '?' + out.toString();
+    });
+  });
+})();
+</script>
+</body></html>
