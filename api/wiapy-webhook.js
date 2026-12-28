@@ -1,0 +1,155 @@
+// Webhook da Wiapy -> acesso à Calculadora da Neida.
+// Roda como função na Vercel (plano atual, sem custo novo). NÃO usa Cloud
+// Functions do Firebase, que exige plano Blaze com cartão.
+// Variáveis de ambiente (configurar na Vercel, nunca no código/chat):
+//   WIAPY_WEBHOOK_TOKEN            token configurado no webhook da Wiapy
+//   WIAPY_COMPLETO_CHECKOUT_IDS    IDs reais dos checkouts Completo e especial
+//                                  R$ 21,90, separados por vírgula
+//   FIREBASE_API_KEY               apiKey pública do app Web do Firebase
+//   FIREBASE_SERVICE_ACCOUNT_JSON  JSON da conta de serviço (segredo)
+// Sem essas variáveis o endpoint responde 503 e não libera ninguém.
+const crypto = require("crypto");
+const { decideEntitlement } = require("../lib/entitlement.js");
+
+const PROJECT_ID = "neida-calculadora";
+
+function timingSafeEqualStr(a, b) {
+  const ba = Buffer.from(String(a || ""));
+  const bb = Buffer.from(String(b || ""));
+  if (ba.length !== bb.length || ba.length === 0) return false;
+  return crypto.timingSafeEqual(ba, bb);
+}
+
+function base64url(input) {
+  return Buffer.from(input).toString("base64").replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+}
+
+async function serviceAccountToken(sa) {
+  const now = Math.floor(Date.now() / 1000);
+  const header = base64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
+  const claims = base64url(JSON.stringify({
+    iss: sa.client_email,
+    scope: "https://www.googleapis.com/auth/datastore https://www.googleapis.com/auth/identitytoolkit",
+    aud: "https://oauth2.googleapis.com/token",
+    iat: now,
+    exp: now + 3600
+  }));
+  const signer = crypto.createSign("RSA-SHA256");
+  signer.update(header + "." + claims);
+  const signature = signer.sign(sa.private_key).toString("base64").replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+  const res = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+      assertion: header + "." + claims + "." + signature
+    })
+  });
+  if (!res.ok) throw new Error("oauth_falhou_" + res.status);
+  return (await res.json()).access_token;
+}
+
+function firestoreDocUrl(collection, id) {
+  return "https://firestore.googleapis.com/v1/projects/" + PROJECT_ID +
+    "/databases/(default)/documents/" + collection + "/" + encodeURIComponent(id);
+}
+
+async function firestoreGet(token, collection, id) {
+  const res = await fetch(firestoreDocUrl(collection, id), {
+    headers: { Authorization: "Bearer " + token }
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error("firestore_get_" + res.status);
+  return res.json();
+}
+
+async function firestorePatch(token, collection, id, fields) {
+  const mask = Object.keys(fields).map((k) => "updateMask.fieldPaths=" + encodeURIComponent(k)).join("&");
+  const res = await fetch(firestoreDocUrl(collection, id) + "?" + mask, {
+    method: "PATCH",
+    headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+    body: JSON.stringify({ fields })
+  });
+  if (!res.ok) throw new Error("firestore_patch_" + res.status);
+  return res.json();
+}
+
+// Cria a usuária no Firebase Auth sem senha (ela cria a própria pelo link).
+// Retorna true se criou agora, false se já existia.
+async function ensureAuthUser(token, email) {
+  const res = await fetch("https://identitytoolkit.googleapis.com/v1/projects/" + PROJECT_ID + "/accounts", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+    body: JSON.stringify({ email, emailVerified: false, disabled: false })
+  });
+  if (res.ok) return true;
+  const body = await res.text();
+  if (body.indexOf("EMAIL_EXISTS") >= 0) return false;
+  throw new Error("auth_create_" + res.status);
+}
+
+async function sendCreatePasswordEmail(apiKey, email) {
+  const res = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=" + encodeURIComponent(apiKey), {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Firebase-Locale": "pt-BR" },
+    body: JSON.stringify({ requestType: "PASSWORD_RESET", email })
+  });
+  if (!res.ok) throw new Error("auth_reset_email_" + res.status);
+}
+
+module.exports = async (req, res) => {
+  if (req.method !== "POST") return res.status(405).json({ error: "method_not_allowed" });
+
+  const expectedToken = process.env.WIAPY_WEBHOOK_TOKEN;
+  const allowedIds = (process.env.WIAPY_COMPLETO_CHECKOUT_IDS || "").split(",");
+  const apiKey = process.env.FIREBASE_API_KEY;
+  const saJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+  if (!expectedToken || !apiKey || !saJson || allowedIds.filter(Boolean).length === 0) {
+    return res.status(503).json({ error: "webhook_nao_configurado" });
+  }
+
+  const authHeader = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
+  if (!timingSafeEqualStr(authHeader, expectedToken)) {
+    return res.status(401).json({ error: "unauthorized" });
+  }
+
+  const decision = decideEntitlement(req.body || {}, allowedIds);
+  if (decision.action === "ignore") {
+    return res.status(200).json({ ignored: true, reason: decision.reason });
+  }
+
+  try {
+    const sa = JSON.parse(saJson);
+    const token = await serviceAccountToken(sa);
+
+    // Idempotência: mesmo pagamento+ação não processa duas vezes.
+    const seen = await firestoreGet(token, "webhookEvents", decision.idempotencyKey);
+    if (seen) return res.status(200).json({ duplicate: true });
+
+    const active = decision.action === "grant";
+    await firestorePatch(token, "entitlements", decision.email, {
+      active: { booleanValue: active },
+      product: { stringValue: "dindin-completo" },
+      checkoutId: { stringValue: decision.checkoutId },
+      paymentId: { stringValue: decision.paymentId },
+      status: { stringValue: decision.status },
+      updatedAt: { timestampValue: new Date().toISOString() }
+    });
+
+    if (active) {
+      const created = await ensureAuthUser(token, decision.email);
+      if (created) await sendCreatePasswordEmail(apiKey, decision.email);
+    }
+
+    await firestorePatch(token, "webhookEvents", decision.idempotencyKey, {
+      action: { stringValue: decision.action },
+      email: { stringValue: decision.email },
+      processedAt: { timestampValue: new Date().toISOString() }
+    });
+
+    return res.status(200).json({ ok: true, action: decision.action });
+  } catch (error) {
+    // 500 faz a Wiapy tentar de novo; nunca fingir sucesso sem liberar.
+    return res.status(500).json({ error: "processamento_falhou" });
+  }
+};
