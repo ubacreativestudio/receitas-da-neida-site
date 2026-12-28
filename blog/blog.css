@@ -76,3 +76,37 @@ footer a{color:var(--dourado);text-decoration:none;font-weight:700}
 
 @media (scripting:none){.reveal{opacity:1;transform:none}}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--dourado);outline-offset:3px}
+
+/* Mobile de verdade (28/12/2026) */
+html,body{overflow-x:clip}
+img{height:auto}
+.chip{min-height:44px}
+@media(max-width:700px){
+ .wrap,.article-wrap{padding:0 18px}
+ .header-in{padding:8px 14px;gap:10px}
+ .header-in .logo{height:40px;max-width:42vw;object-fit:contain}
+ nav{gap:14px;flex-shrink:0}
+ nav a{padding:12px 1px;white-space:nowrap}
+ .hero{padding:32px 0 40px}
+ .hero-grid{gap:28px}
+ .hero h1{font-size:2.2rem}
+ .hero p.sub{font-size:1.05rem;line-height:1.6}
+ .hero-img{transform:none}
+ section{padding:42px 0}
+ h2{font-size:1.95rem}
+ .card .tx{padding:18px}
+ .tools{margin-top:26px}
+ .article-head{padding:20px 0 24px}
+ .article-head h1{font-size:2.1rem}
+ .answer{padding:18px;font-size:1.06rem}
+ .prose{font-size:1.05rem;line-height:1.72}
+ .prose h2{font-size:1.65rem;margin-top:32px}
+ .callout,.erro{padding:20px}
+ .signature{padding:18px;gap:14px}
+ .signature img{width:64px;height:64px;flex-shrink:0}
+ .breadcrumb a{display:inline-block;padding:6px 1px}
+ footer .pill{max-width:86vw;padding:8px 16px}
+ footer .pill img{height:48px;max-width:100%}
+ footer a{display:inline-block;padding:8px 2px}
+}
+@media(max-width:380px){.hero h1{font-size:2.05rem}.article-head h1{font-size:1.95rem}nav{gap:10px}}
