@@ -128,4 +128,51 @@
       });
     });
   }
+
+  /* Upsell pós-compra: 50 Receitas de Sobremesas que Vendem (R$ 47) */
+  if (window.location.pathname.indexOf('/upsell-sobremesas') === 0) {
+    var upsellBase = {
+      content_name: '50-sobremesas-que-vendem',
+      content_ids: ['50-sobremesas-que-vendem'],
+      content_category: 'upsell',
+      content_type: 'product',
+      num_items: 1,
+      nd_trigger: 'upsell_pos_compra',
+      nd_offer: 'sobremesas_4700',
+      value: 47,
+      currency: 'BRL'
+    };
+    fbq('track', 'ViewContent', merge(Object.assign({}, upsellBase)), { eventID: eventId() });
+    fbq('trackCustom', 'UpsellVista', merge(Object.assign({}, upsellBase)), { eventID: eventId() });
+
+    document.addEventListener('click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('[data-upsell]') : null;
+      if (!btn || btn.dataset.upFired) return;
+      btn.dataset.upFired = '1';
+      var action = btn.getAttribute('data-upsell');
+      if (action === 'aceitar') {
+        fbq('trackCustom', 'UpsellAceito', merge(Object.assign({}, upsellBase)), { eventID: eventId() });
+        /* Intenção de checkout; InitiateCheckout padrão é da Wiapy. */
+        fbq('trackCustom', 'CheckoutClicado', merge(Object.assign({}, upsellBase)), { eventID: eventId() });
+      } else if (action === 'recusar') {
+        fbq('trackCustom', 'UpsellRecusado', merge(Object.assign({}, upsellBase)), { eventID: eventId() });
+      } else if (action === 'aceitar-downsell' || action === 'recusar-downsell') {
+        /* Downsell de saída do upsell: mesmo produto por R$ 37.
+           Vista/fechado/tempo esgotado são medidos na página via
+           NeidaPixelTrack (DownsellUpsellVista/Fechado/TempoEsgotado). */
+        var downsellBase = Object.assign({}, upsellBase, {
+          content_category: 'downsell-upsell',
+          nd_trigger: 'upsell_exit',
+          nd_offer: 'sobremesas_3700',
+          value: 37
+        });
+        if (action === 'aceitar-downsell') {
+          fbq('trackCustom', 'DownsellUpsellAceito', merge(Object.assign({}, downsellBase)), { eventID: eventId() });
+          fbq('trackCustom', 'CheckoutClicado', merge(Object.assign({}, downsellBase)), { eventID: eventId() });
+        } else {
+          fbq('trackCustom', 'DownsellUpsellRecusado', merge(Object.assign({}, downsellBase)), { eventID: eventId() });
+        }
+      }
+    }, true);
+  }
 })();

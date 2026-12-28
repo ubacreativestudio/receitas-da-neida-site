@@ -398,6 +398,27 @@ img{max-width:100%}
 <a class="no" href="https://receitasdaneida.members.wiapy.com" data-upsell="recusar">Não, obrigada. Quero concluir sem as sobremesas.</a>
 </main>
 
+<div class="downsell" id="downsellPopup" role="dialog" aria-modal="true" aria-labelledby="downsellTitle" aria-hidden="true">
+  <div class="downsell-card">
+    <button class="downsell-close" id="downsellClose" type="button" aria-label="Fechar oferta especial">×</button>
+    <img class="downsell-img" src="/img/sobremesas/banner-upsell-sobremesas-960.webp" srcset="/img/sobremesas/banner-upsell-sobremesas-640.webp 640w, /img/sobremesas/banner-upsell-sobremesas-720.webp 720w, /img/sobremesas/banner-upsell-sobremesas-960.webp 960w" sizes="(max-width:600px) calc(100vw - 28px), 560px" alt="50 Receitas de Sobremesas que Vendem: pavês, mousses, tortas geladas, doces de pote e sobremesas clássicas" width="1672" height="941" loading="lazy" decoding="async">
+    <div class="downsell-body">
+      <span class="downsell-kicker">Espera — última condição nesta página</span>
+      <h2 id="downsellTitle">Leve as <em>50 sobremesas</em> por apenas R$ 37,00</h2>
+      <p class="downsell-copy">O mesmo material completo, com medida exata e foto em cada receita, por <b>R$ 10,00 a menos</b> para você ampliar o cardápio sem começar do zero.</p>
+      <div class="downsell-timer" role="timer" aria-label="Tempo para decidir esta oferta">
+        <small>Decida em</small><b id="downsellTimer">02:30</b>
+        <div class="downsell-timer-bar" aria-hidden="true"><i id="downsellTimerBar"></i></div>
+      </div>
+      <div class="downsell-price" aria-label="De 47 reais por 37 reais"><s>R$ 47,00</s><strong>R$ 37,00</strong></div>
+      <div class="downsell-checks"><span>✓ 50 receitas</span><span>✓ Medida exata</span><span>✓ Acesso imediato</span><span>✓ Garantia de 7 dias</span></div>
+      <a class="cta" id="downsellAccept" href="https://pay.wiapy.com/checkout/6b32cafd5b076a4865dddcea" data-upsell="aceitar-downsell">Sim, quero por R$ 37,00<small>Pagamento único • acesso imediato na área da aluna</small></a>
+      <a class="no" href="https://receitasdaneida.members.wiapy.com" data-upsell="recusar-downsell">Não, obrigada. Quero sair sem as sobremesas.</a>
+      <p class="downsell-note" id="downsellNote">Quando o cronômetro acabar, esta condição de R$ 37,00 sai desta página.</p>
+    </div>
+  </div>
+</div>
+
 <footer>RECEITAS DA NEIDA • @receitasdaneida<br>Suporte: <a href="mailto:receitasdaneida@gmail.com">receitasdaneida@gmail.com</a></footer>
 
 <script>
