@@ -178,8 +178,8 @@ summary{transition:color .2s ease}summary:hover{color:var(--terra)}
 /* Fita de sabores em movimento */
 .strip b span{font-size:inherit;font-weight:inherit;opacity:1}
 .ribbon{background:var(--dourado);color:var(--marrom);overflow:hidden;padding:13px 0;border-block:1px solid rgba(59,35,20,.14)}
-.ribbon-track{display:flex;width:max-content;animation:marquee 30s linear infinite}
-.ribbon:hover .ribbon-track{animation-play-state:paused}
+.ribbon-track{display:flex;width:max-content;animation:marquee 48s linear infinite}
+.ribbon:hover .ribbon-track,.ribbon:active .ribbon-track,.ribbon:focus-within .ribbon-track{animation-play-state:paused}
 .ribbon-track span{font-family:"Fraunces",serif;font-weight:700;font-size:1.02rem;white-space:nowrap;padding:0 14px}
 .ribbon-track i{font-style:normal;color:var(--terra);align-self:center}
 /* Sabores com foto grande */
@@ -440,7 +440,7 @@ html{overflow-x:clip}
 
 /* Carrossel de confiança compacto, movimento contínuo (27/12/2026) */
 .trust-band{margin:14px auto 0;max-width:920px;background:linear-gradient(180deg,#FFF6DE,var(--creme2));border:1.5px solid var(--dourado);border-radius:16px;padding:8px 0;box-shadow:0 8px 22px rgba(59,35,20,.08);overflow:hidden}
-.trust-track{display:flex;width:max-content;animation:trustScroll 16s linear infinite;will-change:transform}
+.trust-track{display:flex;width:max-content;animation:trustScroll 30s linear infinite;will-change:transform}
 .trust-group{display:flex;gap:8px;padding-right:8px}
 .trust-item{display:flex;align-items:center;gap:8px;padding:7px 13px 7px 8px;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:99px;white-space:nowrap}
 .trust-ico{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--marrom);color:var(--dourado);display:grid;place-items:center;font-size:.95rem;line-height:1}
@@ -643,7 +643,7 @@ html{overflow-x:clip}
     <article class="flavor classico"><div class="flavor-media" style="--img:url(../img/dindin/sabor-chocolate-wafer-blur.webp)"><img src="../img/dindin/sabor-chocolate-wafer.webp" alt="Dindin de chocolate com pedaços de wafer dentro do saquinho, wafers ao lado" loading="lazy" decoding="async" width="440" height="932"></div><div class="flavor-body"><div class="flavor-top"><span class="cat">Clássicos que vendem</span><span class="n" aria-hidden="true">09</span></div><h3>Wafer de chocolate</h3><p>Crocância em pedaços, do jeito que a cliente nota.</p></div></article>
     <article class="flavor fruta"><div class="flavor-media" style="--img:url(../img/dindin/sabor-mousse-limao-blur.webp)"><img src="../img/dindin/sabor-mousse-limao.webp" alt="Dindin mousse de limão verde-claro em saquinho, com fatias de limão e hortelã ao lado" loading="lazy" decoding="async" width="440" height="932"></div><div class="flavor-body"><div class="flavor-top"><span class="cat">Frutas e refrescantes</span><span class="n" aria-hidden="true">10</span></div><h3>Mousse de limão</h3><p>Limão por último e com medida, sem quebrar a base.</p></div></article>
   </div>
-  <p class="swipe-hint" aria-hidden="true">Deslize para ver os 10 sabores →</p>
+  <p class="swipe-hint" aria-hidden="true">Passa sozinho · toque para pausar e ler</p>
   <p class="flavor-note">Comece com 2 ou 3 sabores bem feitos — o cardápio cresce com a demanda, não com o estoque.</p>
   <a class="btn mid-cta" href="#ofertas">Quero o Completo por R$ 27</a>
   <p class="cta-note" style="text-align:center">Garantia de 7 dias · Acesso imediato no celular</p>
@@ -945,6 +945,43 @@ html{overflow-x:clip}
     new IntersectionObserver(function(en){
       ribbon.classList.toggle('paused',!en[0].isIntersecting);
     }).observe(ribbon);
+  }
+  /* Carrosséis passam sozinhos, devagar e legíveis; toque pausa para ler */
+  if(!reduced){
+    document.querySelectorAll('.quotes,.flavors').forEach(function(el){
+      var visible=false,pausedUntil=0;
+      var pause=function(ms){pausedUntil=Date.now()+(ms||8000)};
+      ['pointerdown','touchstart','wheel','focusin'].forEach(function(e){
+        el.addEventListener(e,function(){pause(9000)},{passive:true});
+      });
+      ['pointerup','touchend','touchcancel'].forEach(function(e){
+        el.addEventListener(e,function(){pause(6000)},{passive:true});
+      });
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(en){visible=en[0].isIntersecting},{threshold:.35}).observe(el);
+      }else{visible=true}
+      setInterval(function(){
+        if(document.hidden||!visible||Date.now()<pausedUntil)return;
+        var max=el.scrollWidth-el.clientWidth;
+        if(max<=4)return;
+        var card=el.children[0];
+        var step=card?card.offsetWidth+14:el.clientWidth*.8;
+        var next=el.scrollLeft+step;
+        if(next>max-4)next=0;
+        el.scrollTo({left:next,behavior:'smooth'});
+      },4600);
+    });
+    /* Fita de sabores também pausa no toque */
+    if(ribbon){
+      ['pointerdown','touchstart'].forEach(function(e){
+        ribbon.addEventListener(e,function(){ribbon.classList.add('paused')},{passive:true});
+      });
+      ['pointerup','pointerleave','touchend','touchcancel'].forEach(function(e){
+        ribbon.addEventListener(e,function(){
+          setTimeout(function(){ribbon.classList.remove('paused')},2500);
+        },{passive:true});
+      });
+    }
   }
   /* CTA fixo: aparece depois do hero e some nas ofertas e no fechamento */
   var sticky=document.querySelector('.sticky'),hero=document.querySelector('.hero'),hiddenBy=new Set();
