@@ -1,0 +1,31 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculadora de Lucro — Receitas da Neida</title>
+<style>
+:root{--brown:#3B2314;--gold:#E9B949;--cream:#FAF3E7;--terra:#C05621;--green:#4F7A54}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--cream);color:var(--brown)}main{max-width:720px;margin:auto;padding:16px}header{background:var(--brown);color:#fff;border-radius:20px;padding:22px}h1{margin:0;font-size:30px}.badge{color:var(--gold);font-weight:700}section{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 2px 12px #0001}label{display:block;font-weight:700;margin:12px 0 6px}input,select{width:100%;min-height:52px;font-size:18px;border:2px solid #d8c9b8;border-radius:12px;padding:10px}.item{border-top:1px solid #eee;padding:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cost{color:var(--green);font-weight:800}button{width:100%;min-height:58px;border:0;border-radius:14px;background:var(--green);color:#fff;font-size:18px;font-weight:800;margin-top:12px}.warn{background:#fff1e8;color:#8a3512;padding:12px;border-radius:12px}.result{font-size:18px;line-height:1.7}.big{font-size:30px;font-weight:900;color:var(--green)}small{color:#6b5848}@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}h1{font-size:26px}}@media print{button{display:none}body{background:#fff}section{box-shadow:none}}
+</style></head><body><main>
+<header><div class="badge">MÉTODO DINDIN CERTO · PROTÓTIPO</div><h1>Calculadora de Lucro da Neida</h1><p>Descubra o custo do lote, o preço certo e o resultado estimado — sem fazer conta manual.</p></header>
+<section><h2>1. Escolha o sabor</h2><label>Sabor oficial</label><select id="flavor"></select><p><small>Lote oficial: 10 unidades de 120 g (1.200 g). Você pode ajustar o rendimento real abaixo.</small></p><div id="items"></div></section>
+<section><h2>2. Embalagens e outras despesas</h2><div class="grid"><div><label>Saquinhos/etiquetas no lote (R$)</label><input id="packaging" inputmode="decimal" value="0"></div><div><label>Energia, gás, mão de obra e perdas (R$)</label><input id="extras" inputmode="decimal" value="0"></div></div></section>
+<section><h2>3. Rendimento e preço</h2><div class="grid">
+<div><label>Unidades produzidas</label><input id="yieldQty" inputmode="numeric" value="10"></div>
+<div><label>Unidades que pretende vender</label><input id="soldQty" inputmode="numeric" value="10"></div>
+<div><label>Preço por unidade (R$)</label><input id="price" inputmode="decimal" value="6"></div>
+<div><label>Taxa de venda (%)</label><input id="feePct" inputmode="decimal" value="0"></div>
+<div><label>Margem desejada (%)</label><input id="desiredMargin" inputmode="decimal" value="50"></div></div></section>
+<section><h2>Seu resultado estimado</h2><div id="out" class="result"></div><button onclick="window.print()">Salvar relatório em PDF</button><p><small>Estimativa com os custos informados. Não é promessa de lucro ou de vendas. Faturamento não é lucro.</small></p></section>
+</main><script src="calc-core.js"></script><script>
+const $=id=>document.getElementById(id),money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+NeidaCalc.RECIPES.forEach((r,i)=>flavor.add(new Option(r.name,i)));
+function renderItems(){items.innerHTML=NeidaCalc.RECIPES[flavor.value].items.map((it,i)=>`<div class="item"><b>${it[0]} — ${it[1]} ${it[2]}</b><div class="grid"><div><label>Tamanho da embalagem (${it[2]})</label><input data-i="${i}" class="pack" inputmode="decimal" placeholder="Ex.: 1000"></div><div><label>Preço pago (R$)</label><input data-i="${i}" class="price" inputmode="decimal" placeholder="Ex.: 20,00"></div></div><div class="cost" id="cost${i}"></div></div>`).join('');document.querySelectorAll('input').forEach(e=>e.oninput=calc);calc()}
+function calc(){const recipe=NeidaCalc.RECIPES[flavor.value];const data=recipe.items.map((it,i)=>({name:it[0],used:it[1],packSize:document.querySelector(`.pack[data-i="${i}"]`).value||1,packPrice:document.querySelector(`.price[data-i="${i}"]`).value||0}));
+const r=NeidaCalc.calculate({items:data,packaging:packaging.value,extras:extras.value,yieldQty:yieldQty.value,soldQty:soldQty.value,price:price.value,feePct:feePct.value,desiredMargin:desiredMargin.value});
+r.items.forEach((it,i)=>document.getElementById('cost'+i).textContent='Custo no lote: '+money(it.cost));
+out.innerHTML=(r.errors.length?`<div class="warn">${r.errors.join('<br>')}</div>`:'')+`
+Ingredientes: <b>${money(r.ingredients)}</b><br>Embalagens: <b>${money(r.packaging)}</b> · Outras despesas: <b>${money(r.extras)}</b><br>
+Custo total do lote: <b>${money(r.batchCost)}</b><br>Custo por unidade: <span class="big">${money(r.unitCost)}</span><br>
+Faturamento projetado: <b>${money(r.revenue)}</b><br>Resultado estimado do lote: <b>${money(r.result)}</b> (${money(r.unitResult)}/un.)<br>
+Margem: <b>${r.margin.toFixed(1)}%</b> · Markup: <b>${r.markup.toFixed(1)}%</b><br>
+Ponto de equilíbrio: <b>${r.breakEven??'—'} unidades</b><br>
+Preço sugerido para sua margem: <b>${r.suggestedPrice==null?'—':money(r.suggestedPrice)}</b>
+${r.margin<0?'<div class="warn">Atenção: neste preço, você não cobre os custos informados.</div>':''}`}
+flavor.onchange=renderItems;renderItems();
+</script></body></html>
