@@ -1,4 +1,4 @@
-/* Pixel Meta + GA4 — Receitas da Neida (dataset "Receitas da Neida — Site"; GA4 G-GM7KFQYDFH)
+/* Pixel Meta + GA4 + Clarity — Receitas da Neida (dataset "Receitas da Neida — Site"; GA4 G-GM7KFQYDFH; Clarity 100sn52y9s8)
    Modo teste interno: ?teste=neida não dispara nada.
 
    Arquitetura do funil (fonte única por evento padrão):
@@ -99,6 +99,18 @@
     });
     gtag('event', name, out);
   }
+  /* Microsoft Clarity (projeto 100sn52y9s8): só neste ramo, após
+     aceite de cookies — mesmo consentimento do pixel/GA4.
+     Gravações e mapas de calor com mascaramento padrão do Clarity
+     (texto e campos sensíveis mascarados). Leitura nossa de
+     comportamento; não envia nada à Meta nem dispara compra. */
+  (function (c, l, a, r, i, t, y) {
+    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+    t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+  })(window, document, 'clarity', 'script', '100sn52y9s8');
+  try { window.clarity('set', 'pagina', window.location.pathname); } catch (e) {}
+
   var gaNames = { CheckoutClicado:'checkout_clicado', OfertaEspecialVista:'oferta_especial_vista',
     OfertaEspecialAceita:'oferta_especial_aceita', OfertaEspecialRecusada:'oferta_especial_recusada',
     OfertaEspecialFechada:'oferta_especial_fechada', UpsellVista:'upsell_vista',
