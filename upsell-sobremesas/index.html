@@ -608,8 +608,9 @@ img{max-width:100%}
       timerBarEl.style.width = (left / TOTAL37 * 100) + '%';
       setTimeout(tick37, 250);
     }
-    function openDownsell(reason) {
-      if (shown || accepted) return false;
+    function openDownsell(reason, force) {
+      if (accepted) return false;
+      if (shown && !force) return false;
       shown = true;
       try { sessionStorage.setItem(SHOWN_KEY, '1'); } catch (e) {}
       popup.classList.add('open');
@@ -646,10 +647,12 @@ img{max-width:100%}
       if (ev.key === 'Escape') closeDownsell('DownsellUpsellFechado');
     });
 
-    /* Recusar o upsell de R$ 47 primeiro mostra o downsell de R$ 37. */
+    /* Recusar o upsell de R$ 47 sempre mostra o downsell de R$ 37,
+       em qualquer botão de recusa da página (mesmo se o popup já
+       apareceu por saída/voltar nesta sessão). */
     document.querySelectorAll('[data-upsell="recusar"]').forEach(function (a) {
       a.addEventListener('click', function (ev) {
-        if (openDownsell('recusar')) ev.preventDefault();
+        if (openDownsell('recusar', true)) ev.preventDefault();
       });
     });
     /* Aceitar o R$ 47: nunca mostrar downsell depois. */
