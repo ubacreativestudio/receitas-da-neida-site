@@ -175,7 +175,7 @@
         content_name: 'dindin-' + kind,
         content_ids: ['dindin-' + kind],
         nd_trigger: trigger,
-        nd_offer: kind === 'completo-especial' ? 'completo_especial_2190' : kind,
+        nd_offer: kind === 'completo-especial' ? 'completo_especial_2190' : (kind === 'essencial' ? 'essencial_1990' : 'completo_2700'),
         content_category: kind === 'completo-especial' ? 'oferta-especial' : 'oferta-principal',
         content_type: 'product',
         num_items: 1,
