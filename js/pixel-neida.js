@@ -1,4 +1,4 @@
-/* Pixel Meta — Receitas da Neida (dataset "Receitas da Neida — Site")
+/* Pixel Meta + GA4 — Receitas da Neida (dataset "Receitas da Neida — Site"; GA4 G-GM7KFQYDFH)
    Modo teste interno: ?teste=neida não dispara nada.
 
    Arquitetura do funil (fonte única por evento padrão):
@@ -73,6 +73,40 @@
     return 'nd-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
   }
 
+  /* GA4 (G-GM7KFQYDFH): só neste ramo, ou seja, após aceite de
+     cookies — mesmo consentimento do pixel. Leitura nossa de
+     comportamento/funil; não envia nada à Meta e não dispara
+     compra (Purchase é só da Wiapy/CAPI). */
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-GM7KFQYDFH', { anonymize_ip: true });
+  var gaScript = document.createElement('script');
+  gaScript.async = true;
+  gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-GM7KFQYDFH';
+  document.head.appendChild(gaScript);
+  function gaEvent(name, params) {
+    var out = {};
+    var src = merge(params || {});
+    ['nd_offer','nd_trigger','value','currency','content_name','content_category',
+     'utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){
+      if (src[k] !== undefined) out[k] = src[k];
+    });
+    if (src.content_ids) out.items = src.content_ids.map(function(id){
+      return { item_id: id, item_name: src.content_name || id,
+               item_category: src.content_category || '', price: src.value, quantity: 1 };
+    });
+    gtag('event', name, out);
+  }
+  var gaNames = { CheckoutClicado:'checkout_clicado', OfertaEspecialVista:'oferta_especial_vista',
+    OfertaEspecialAceita:'oferta_especial_aceita', OfertaEspecialRecusada:'oferta_especial_recusada',
+    OfertaEspecialFechada:'oferta_especial_fechada', UpsellVista:'upsell_vista',
+    UpsellAceito:'upsell_aceito', UpsellRecusado:'upsell_recusado',
+    UpsellTempoEsgotado:'upsell_tempo_esgotado', DownsellUpsellVista:'downsell_vista',
+    DownsellUpsellAceito:'downsell_aceito', DownsellUpsellRecusado:'downsell_recusado',
+    DownsellUpsellFechado:'downsell_fechado', DownsellUpsellTempoEsgotado:'downsell_tempo_esgotado' };
+
   /* Código base padrão Meta */
   !(function (f, b, e, v, n, t, s) {
     if (f.fbq) return;
@@ -95,6 +129,7 @@
      Em ?teste=neida esta função nem existe: nada dispara. */
   window.NeidaPixelTrack = function (name, params) {
     fbq('trackCustom', name, merge(params || {}), { eventID: eventId() });
+    gaEvent(gaNames[name] || name, params || {});
   };
 
 
@@ -136,6 +171,7 @@
       currency: 'BRL'
     }), { eventID: vcIdDindin });
     viewContentServer('/dindinlucrativo/', vcIdDindin);
+    gaEvent('view_item', { content_name:'dindin-gourmet', content_ids:['dindin-gourmet'], content_category:'oferta-principal', nd_offer:'completo_2700', nd_trigger:'landing', value:27, currency:'BRL' });
 
     document.addEventListener('click', function (ev) {
       var btn = ev.target.closest ? ev.target.closest('[data-checkout]') : null;
@@ -154,6 +190,7 @@
           value: 21.9,
           currency: 'BRL'
         }), { eventID: eventId() });
+        gaEvent('oferta_especial_vista', { content_name:'dindin-completo-especial', content_ids:['dindin-completo-especial'], nd_trigger:'essencial_click', nd_offer:'completo_especial_2190', value:21.9, currency:'BRL' });
         return;
       }
       btn.dataset.icFired = '1';
@@ -167,6 +204,7 @@
           value: 21.9,
           currency: 'BRL'
         }), { eventID: eventId() });
+        gaEvent(kind === 'completo-especial' ? 'oferta_especial_aceita' : 'oferta_especial_recusada', { content_name:'dindin-completo-especial', content_ids:['dindin-completo-especial'], nd_trigger:'essencial_click', nd_offer:'completo_especial_2190', value:21.9, currency:'BRL' });
       }
       var values = { 'essencial': 19.9, 'completo': 27, 'completo-especial': 21.9 };
       /* Intenção de checkout na landing. O InitiateCheckout padrão é
@@ -182,6 +220,13 @@
         value: values[kind] || 27,
         currency: 'BRL'
       }), { eventID: eventId() });
+      gaEvent('checkout_clicado', {
+        content_name: 'dindin-' + kind, content_ids: ['dindin-' + kind],
+        nd_trigger: trigger,
+        nd_offer: kind === 'completo-especial' ? 'completo_especial_2190' : (kind === 'essencial' ? 'essencial_1990' : 'completo_2700'),
+        content_category: kind === 'completo-especial' ? 'oferta-especial' : 'oferta-principal',
+        value: values[kind] || 27, currency: 'BRL'
+      });
     }, true);
 
     /* Voltou do checkout (bfcache): libera novo clique/evento */
@@ -208,6 +253,8 @@
     var vcIdUpsell = eventId();
     fbq('track', 'ViewContent', merge(Object.assign({}, upsellBase)), { eventID: vcIdUpsell });
     viewContentServer('/upsell-sobremesas/', vcIdUpsell);
+    gaEvent('view_item', Object.assign({}, upsellBase));
+    gaEvent('upsell_vista', Object.assign({}, upsellBase));
     fbq('trackCustom', 'UpsellVista', merge(Object.assign({}, upsellBase)), { eventID: eventId() });
 
     document.addEventListener('click', function (ev) {
@@ -217,10 +264,13 @@
       var action = btn.getAttribute('data-upsell');
       if (action === 'aceitar') {
         fbq('trackCustom', 'UpsellAceito', merge(Object.assign({}, upsellBase)), { eventID: eventId() });
+        gaEvent('upsell_aceito', Object.assign({}, upsellBase));
+        gaEvent('checkout_clicado', Object.assign({}, upsellBase));
         /* Intenção de checkout; InitiateCheckout padrão é da Wiapy. */
         fbq('trackCustom', 'CheckoutClicado', merge(Object.assign({}, upsellBase)), { eventID: eventId() });
       } else if (action === 'recusar') {
         fbq('trackCustom', 'UpsellRecusado', merge(Object.assign({}, upsellBase)), { eventID: eventId() });
+        gaEvent('upsell_recusado', Object.assign({}, upsellBase));
       } else if (action === 'aceitar-downsell' || action === 'recusar-downsell') {
         /* Downsell de saída do upsell: mesmo produto por R$ 37.
            Vista/fechado/tempo esgotado são medidos na página via
@@ -233,9 +283,12 @@
         });
         if (action === 'aceitar-downsell') {
           fbq('trackCustom', 'DownsellUpsellAceito', merge(Object.assign({}, downsellBase)), { eventID: eventId() });
+          gaEvent('downsell_aceito', Object.assign({}, downsellBase));
+          gaEvent('checkout_clicado', Object.assign({}, downsellBase));
           fbq('trackCustom', 'CheckoutClicado', merge(Object.assign({}, downsellBase)), { eventID: eventId() });
         } else {
           fbq('trackCustom', 'DownsellUpsellRecusado', merge(Object.assign({}, downsellBase)), { eventID: eventId() });
+          gaEvent('downsell_recusado', Object.assign({}, downsellBase));
         }
       }
     }, true);
