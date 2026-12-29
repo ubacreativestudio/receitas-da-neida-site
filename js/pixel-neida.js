@@ -97,11 +97,35 @@
     fbq('trackCustom', name, merge(params || {}), { eventID: eventId() });
   };
 
+
+  function cookie(name) {
+    var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  /* ViewContent também pelo servidor (CAPI), mesmo event_id do pixel:
+     a Meta deduplica e conta uma vez, com cobertura maior. Só roda
+     neste ramo, ou seja, após aceite de cookies. */
+  function viewContentServer(path, id) {
+    setTimeout(function () {
+      var payload = { consent: 'accepted', path: path, event_id: id,
+        fbp: cookie('_fbp'), fbc: cookie('_fbc') };
+      var fbclid = params.get('fbclid');
+      if (!payload.fbc && fbclid) payload.fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+      var u = utms(); for (var k in u) payload[k] = u[k];
+      try {
+        fetch('/api/viewcontent-capi/', { method: 'POST', keepalive: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload) }).catch(function () {});
+      } catch (e) {}
+    }, 900);
+  }
+
   fbq('init', '1205310051935642');
   fbq('track', 'PageView', merge({}), { eventID: eventId() });
 
   /* Eventos do funil só na landing do Dindin */
   if (window.location.pathname.indexOf('/dindinlucrativo') === 0) {
+    var vcIdDindin = eventId();
     fbq('track', 'ViewContent', merge({
       content_name: 'dindin-gourmet',
       content_ids: ['dindin-gourmet'],
@@ -110,7 +134,8 @@
       num_items: 1,
       value: 27,
       currency: 'BRL'
-    }), { eventID: eventId() });
+    }), { eventID: vcIdDindin });
+    viewContentServer('/dindinlucrativo/', vcIdDindin);
 
     document.addEventListener('click', function (ev) {
       var btn = ev.target.closest ? ev.target.closest('[data-checkout]') : null;
@@ -180,7 +205,9 @@
       value: 47,
       currency: 'BRL'
     };
-    fbq('track', 'ViewContent', merge(Object.assign({}, upsellBase)), { eventID: eventId() });
+    var vcIdUpsell = eventId();
+    fbq('track', 'ViewContent', merge(Object.assign({}, upsellBase)), { eventID: vcIdUpsell });
+    viewContentServer('/upsell-sobremesas/', vcIdUpsell);
     fbq('trackCustom', 'UpsellVista', merge(Object.assign({}, upsellBase)), { eventID: eventId() });
 
     document.addEventListener('click', function (ev) {
