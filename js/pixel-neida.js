@@ -13,6 +13,44 @@
   var params = new URLSearchParams(window.location.search);
   if (params.get('teste') === 'neida') return;
 
+  /* Consentimento de cookies: pixel só carrega após aceite.
+     Recusa não bloqueia navegação, oferta nem checkout. */
+  var consent = null;
+  try { consent = localStorage.getItem('nd-cookie-consent'); } catch (e) {}
+  if (consent !== 'accepted') {
+    window.NeidaPixelTrack = function () {};
+    if (consent !== 'rejected') {
+      var showBanner = function () {
+        if (document.getElementById('nd-cookie-banner')) return;
+        var bar = document.createElement('div');
+        bar.id = 'nd-cookie-banner';
+        bar.setAttribute('role', 'region');
+        bar.setAttribute('aria-label', 'Aviso de cookies');
+        bar.innerHTML = '<p>Usamos cookies para medir anúncios e melhorar sua experiência. Você pode recusar e continuar normalmente. <a href="/politica-de-privacidade/">Privacidade</a></p><div><button type="button" data-consent="rejected">Recusar</button><button type="button" data-consent="accepted">Aceitar</button></div>';
+        var style = document.createElement('style');
+        style.textContent = '#nd-cookie-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:720px;margin:auto;background:#3B2314;color:#FAF3E7;border:1px solid rgba(233,185,73,.55);border-radius:16px;padding:14px 16px;box-shadow:0 18px 50px rgba(0,0,0,.35);font:600 14px/1.45 system-ui,sans-serif;display:flex;gap:14px;align-items:center;justify-content:space-between}#nd-cookie-banner p{margin:0}#nd-cookie-banner a{color:#E9B949}#nd-cookie-banner div{display:flex;gap:8px;flex:none}#nd-cookie-banner button{border:0;border-radius:999px;padding:10px 16px;font:800 14px system-ui,sans-serif;cursor:pointer}#nd-cookie-banner [data-consent="rejected"]{background:transparent;color:#FAF3E7;border:1px solid rgba(250,243,231,.65)}#nd-cookie-banner [data-consent="accepted"]{background:#E9B949;color:#3B2314}@media(max-width:620px){#nd-cookie-banner{align-items:stretch;flex-direction:column;bottom:8px;left:8px;right:8px;padding:12px}#nd-cookie-banner div{justify-content:flex-end}}';
+        document.head.appendChild(style);
+        document.body.appendChild(bar);
+        bar.addEventListener('click', function (ev) {
+          var btn = ev.target.closest ? ev.target.closest('[data-consent]') : null;
+          if (!btn) return;
+          var choice = btn.getAttribute('data-consent');
+          try { localStorage.setItem('nd-cookie-consent', choice); } catch (e) {}
+          bar.remove();
+          if (choice === 'accepted') {
+            var script = document.createElement('script');
+            script.src = '/js/pixel-neida.js?consent=accepted';
+            script.async = true;
+            document.head.appendChild(script);
+          }
+        });
+      };
+      if (document.body) showBanner();
+      else document.addEventListener('DOMContentLoaded', showBanner);
+    }
+    return;
+  }
+
   /* UTMs originais do anúncio preservadas nos parâmetros dos eventos.
      Nunca sobrescrever utm_* com a etapa interna do funil: a origem
      interna vai em nd_trigger/nd_offer. */
