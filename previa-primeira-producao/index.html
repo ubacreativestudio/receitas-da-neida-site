@@ -50,7 +50,7 @@ h2{font-family:Georgia,serif;font-size:23px;margin:26px 0 4px}
 .trilho::-webkit-scrollbar{display:none}
 .destaque{flex:0 0 80%;scroll-snap-align:start;background:#fff;border:1px solid var(--linha);border-radius:22px;overflow:hidden;text-align:left;padding:0;box-shadow:0 10px 24px rgba(59,35,20,.10);transition:transform .2s}
 .destaque:active{transform:scale(.985)}
-.destaque img{width:100%;height:230px;object-fit:contain;background:linear-gradient(160deg,#fff8ea,#f3e2c2);display:block}
+.destaque img{width:100%;height:230px;object-fit:cover;object-position:center;background:linear-gradient(160deg,#fff8ea,#f3e2c2);display:block}
 .destaque .corpo{padding:14px 16px 16px}
 .etiqueta{display:inline-block;background:#f6e7c8;color:#7a5410;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px}
 .destaque b{font-family:Georgia,serif;font-size:21px;display:block;margin:8px 0 2px;line-height:1.2}
@@ -80,7 +80,7 @@ h2{font-family:Georgia,serif;font-size:23px;margin:26px 0 4px}
 .card{background:#fff;border:1px solid var(--linha);border-radius:20px;overflow:hidden;text-align:left;padding:0;box-shadow:0 6px 16px rgba(59,35,20,.07);animation:sobe .45s cubic-bezier(.22,.9,.3,1) both;transition:transform .18s;position:relative}
 @keyframes sobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .card:active{transform:scale(.97)}
-.card img{width:100%;height:150px;object-fit:contain;background:linear-gradient(160deg,#fff8ea,#f3e2c2);display:block}
+.card img{width:100%;height:150px;object-fit:cover;object-position:center;background:linear-gradient(160deg,#fff8ea,#f3e2c2);display:block}
 .card .corpo{padding:12px 13px 14px}
 .card small{color:var(--suave);font-weight:800;font-size:12px}
 .card b{font-size:16.5px;line-height:1.28;display:block;margin:3px 0 9px;min-height:42px}
@@ -111,9 +111,9 @@ select:focus,input:focus{outline:3px solid rgba(233,185,73,.55);border-color:var
 .alerta.mostra{display:block;animation:entra .3s both}
 
 /* calculadora detalhada (igual à Calculadora da Neida) */
-.calc-passos{display:flex;gap:6px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none;margin:0 -16px;padding-left:16px;padding-right:16px}
+.calc-passos{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;overflow:visible;padding:14px 0 4px;scrollbar-width:none;margin:0 -16px;padding-left:16px;padding-right:16px}
 .calc-passos::-webkit-scrollbar{display:none}
-.calc-passo{flex:0 0 auto;border:2px solid var(--linha);background:#fff;border-radius:999px;padding:9px 14px;font-weight:800;font-size:13.5px;color:#6d4c2f}
+.calc-passo{min-width:0;border:2px solid var(--linha);background:#fff;border-radius:999px;padding:8px 2px;font-weight:800;font-size:11px;white-space:nowrap;color:#6d4c2f}
 .calc-passo i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#eadfc9;font-style:normal;margin-right:6px;font-size:12px}
 .calc-passo.feito i{background:var(--verde);color:#fff}
 .bloco{background:#fff;border:1.5px solid var(--linha);border-radius:22px;padding:18px;margin-top:16px;box-shadow:0 8px 20px rgba(59,35,20,.06);scroll-margin-top:76px}
@@ -197,7 +197,7 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
 .detalhe{position:fixed;inset:0;margin:0 auto;max-width:560px;background:var(--creme);z-index:40;overflow-y:auto;transform:translateX(102%);transition:transform .42s cubic-bezier(.22,.9,.3,1);visibility:hidden}
 .detalhe.aberto{transform:none;visibility:visible}
 .detalhe .foto{position:relative;background:linear-gradient(160deg,#fff8ea,#f0dcba)}
-.detalhe .foto img{width:100%;height:min(52dvh,400px);object-fit:contain;display:block}
+.detalhe .foto img{width:100%;height:min(52dvh,400px);object-fit:cover;object-position:center;display:block}
 .voltar{position:absolute;top:14px;left:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(59,35,20,.92);color:var(--creme);font-size:22px;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:3}
 .detalhe .fav{top:14px;right:14px;width:46px;height:46px}
 .d-corpo{padding:20px 18px 110px}
@@ -216,7 +216,7 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
 .cta:active{transform:scale(.98)}
 .cta.verde{background:var(--verde);color:#fff;box-shadow:0 10px 22px rgba(79,122,84,.35)}
 .cta.claro{background:#fff;border:2px solid var(--linha);margin-top:11px}
-.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,16px);background:var(--marrom);color:var(--creme);font-weight:800;padding:13px 20px;border-radius:999px;z-index:60;opacity:0;pointer-events:none;transition:all .32s;box-shadow:0 12px 28px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:178px;transform:translate(-50%,16px);background:var(--marrom);color:var(--creme);font-weight:800;padding:13px 20px;border-radius:999px;z-index:60;opacity:0;pointer-events:none;transition:all .32s;box-shadow:0 12px 28px rgba(0,0,0,.3);max-width:92vw;text-align:center}
 .toast.mostra{opacity:1;transform:translate(-50%,0)}
 .rodape{text-align:center;color:var(--suave);font-size:13px;padding:30px 16px 6px;line-height:1.6}
 @media(max-width:380px){.grade{grid-template-columns:1fr 1fr;gap:10px}.card img{height:124px}.card b{font-size:15px}}
@@ -263,7 +263,7 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
 .modulo .check label{font-size:15.5px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(192,86,33,.55);outline-offset:2px}
 img{max-width:100%}
-.card img,.destaque img,.detalhe .foto img{object-fit:contain}
+.card img,.destaque img,.detalhe .foto img{object-fit:cover;object-position:center}
 @media(max-width:430px){h1{font-size:26px}.d-corpo h1{font-size:29px}.acessos{gap:10px}.acesso{padding:14px;min-height:126px}.acesso b{font-size:15.5px}.bloco,.painel{padding:15px}.dupla{gap:9px}.topo{padding:10px 12px}.chip-previa{font-size:10px;padding:5px 7px}.mono{width:40px;height:40px}}
 @media(max-width:360px){.acessos{grid-template-columns:1fr}.acesso{min-height:0}.grade{grid-template-columns:1fr 1fr;gap:9px}.card img{height:112px}.card b{font-size:14.5px;min-height:38px}.abrir{padding:7px 10px;font-size:12.5px}.dupla,.inggrid,.kpis{grid-template-columns:1fr}.cats{grid-template-columns:1fr}.cat{min-height:88px}.resumo-fixo{bottom:82px}.grande-resultado .val{font-size:36px}nav button{font-size:10.5px}}
 </style>
@@ -493,14 +493,14 @@ const coracao='<svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 
 let favoritos=new Set(), atual=R[0], catAtiva='Todas', toastTimer;
 try{favoritos=new Set(JSON.parse(localStorage.getItem('neida-favoritos')||'[]'))}catch(e){}
 function salvarFav(){try{localStorage.setItem('neida-favoritos',JSON.stringify([...favoritos]))}catch(e){}}
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('mostra');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('mostra'),2400)}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('mostra');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('mostra'),1600)}
 
 /* navegação entre telas */
 let estadoEmpurrado=false;
 function mostrarTela(tela){
   document.querySelectorAll('.tela').forEach(s=>s.classList.toggle('ativa',s.id==='tela-'+tela));
   document.querySelectorAll('nav button[data-tela]').forEach(b=>b.classList.toggle('on',b.dataset.tela===tela));
-  window.scrollTo({top:0,behavior:'instant'});
+  window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;
 }
 function irPara(tela){
   if(tela!=='inicio'&&!estadoEmpurrado){try{history.pushState({appNeida:tela},'')}catch(e){}estadoEmpurrado=true}
@@ -805,8 +805,12 @@ function calcular(){
     :margem<25?`<div class="aviso">Atenção: margem apertada (${margem.toFixed(1)}%). Qualquer imprevisto come o resultado. Considere testar um preço maior.</div>`
     :`<div class="tudo-certo">Margem de ${margem.toFixed(1)}% sobre o preço, com os custos informados. Confira se não ficou nenhum custo de fora.</div>`;
   const tabela=[30,40,50].map(m=>{const p=(m+d.taxa<100)?custoUn/(1-(m+d.taxa)/100):null;return `<tr class="${Math.abs(m-d.margemDesejada)<5?'destaque-linha':''}"><td>${m}% do preço</td><td>${p==null?'—':fmt(p)}</td></tr>`}).join('');
+  const incompleto=preenchidos<d.itens.length||custoTotal<=0||d.rendeu<=0||d.vender<=0||d.preco<=0;
+  if(incompleto){$('cFixoCusto').textContent='—';$('cFixoSobra').textContent='—';
+    $('cResultado').innerHTML=`<div class="aviso">Conta incompleta: preencha preço de todos os ingredientes, rendimento, unidades para vender e preço de venda. Sem custo real, não mostramos margem nem lucro.</div><div class="grande-resultado"><small>QUANTO CUSTA FAZER 1 DINDIN</small><div class="val">—</div><p>Complete o passo 3 para ver custo, preço e quanto sobra de verdade.</p></div>`;
+    document.querySelectorAll('.calc-passo').forEach((b,i)=>b.classList.toggle('feito',i<2));
+    return;}
   $('cResultado').innerHTML=`
-  ${preenchidos<d.itens.length?`<div class="aviso">Faltam ${d.itens.length-preenchidos} ingrediente(s) sem preço. O resultado abaixo está <b>incompleto</b> — volte ao passo 3 e preencha todos.</div>`:''}
   <div class="grande-resultado"><small>QUANTO CUSTA FAZER 1 DINDIN</small><div class="val">${fmt(custoUn)}</div>
   <p>Vendendo a ${fmt(d.preco)}, sobram <b>${fmt(sobraUn)}</b> por unidade antes de custos não informados.</p></div>
   <div class="kpis">
@@ -894,8 +898,8 @@ function abrirBonus(i){
   const d=$('detalheBonus');d.classList.add('aberto');d.setAttribute('aria-hidden','false');d.scrollTop=0;
   document.body.style.overflow='hidden';
 }
-$('bVoltar').onclick=voltarHome;
-$('bAcao').onclick=()=>{fecharDetalhe('detalheBonus');if(bonusAtual.tela)irPara(bonusAtual.tela)};
+$('bVoltar').onclick=()=>{fecharDetalhe('detalheBonus');irPara('bonus')};
+$('bAcao').onclick=()=>{fecharDetalhe('detalheBonus');irPara(bonusAtual.tela||'bonus')};
 function copiarModelo(btn){
   const texto=btn.parentElement.querySelector('span').innerText;
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texto).then(()=>toast('Mensagem copiada! Cole no WhatsApp ou Instagram.')).catch(()=>toast('Selecione o texto e copie manualmente.'))}
