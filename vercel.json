@@ -101,10 +101,5 @@
    ]
   }
  ],
- "trailingSlash": true,
- "functions": {
-  "api/app-content.js": {
-   "includeFiles": "lib/app-*.html"
-  }
- }
+ "trailingSlash": true
 }

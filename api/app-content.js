@@ -1,18 +1,13 @@
 // Conteúdo pago (webapp + calculadora) servido SÓ após login Firebase
 // válido + entitlement ativo do pacote Completo, conferidos no servidor.
-// O HTML completo fica em lib/app-*.html (não é servido como arquivo
-// estático); a página pública é só a tela de login, sem receitas.
+// O HTML completo fica em api/_content.js (api/ não é servido como estático); a página pública é só a tela de login, sem receitas.
 // Variáveis (Vercel, nunca no código): FIREBASE_API_KEY (pública),
 // FIREBASE_SERVICE_ACCOUNT_JSON (segredo). Sem elas: 503, ninguém entra.
 const crypto = require("crypto");
-const fs = require("fs");
-const path = require("path");
+const CONTENT = require("./_content.js");
 
 const PROJECT_ID = "neida-calculadora";
-const APPS = {
-  metodo: "app-metodoprimeiraproducao.html",
-  calculadora: "app-calculadora.html"
-};
+const APPS = CONTENT;
 
 function base64url(input) {
   return Buffer.from(input).toString("base64").replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
@@ -76,8 +71,8 @@ module.exports = async (req, res) => {
   if (req.method !== "GET") return res.status(405).json({ error: "method_not_allowed" });
 
   const app = String((req.query && req.query.app) || "metodo");
-  const file = APPS[app];
-  if (!file) return res.status(404).json({ error: "app_desconhecido" });
+  const html = APPS[app];
+  if (!html) return res.status(404).json({ error: "app_desconhecido" });
 
   const apiKey = process.env.FIREBASE_API_KEY;
   const saJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
@@ -95,7 +90,6 @@ module.exports = async (req, res) => {
       (await entitlementActive(token, user.email));
     if (!active) return res.status(403).json({ error: "sem_acesso_completo" });
 
-    const html = fs.readFileSync(path.join(process.cwd(), "lib", file), "utf8");
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     return res.status(200).send(html);
   } catch (error) {
