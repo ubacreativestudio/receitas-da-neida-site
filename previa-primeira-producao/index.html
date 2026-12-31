@@ -189,8 +189,8 @@ input[type=range]{accent-color:var(--verde);padding:0;min-height:38px;border:0;b
 .voltar-home:active{transform:scale(.96)}
 /* navegação inferior */
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);z-index:30;background:rgba(59,35,20,.98);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(36,20,7,.35)}
-nav button{flex:1;background:none;border:0;color:#cdb894;font-weight:800;font-size:12.5px;padding:8px 2px 6px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:3px;transition:all .22s;position:relative}
-nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s}
+nav button{flex:1;min-width:0;white-space:nowrap;background:none;border:0;color:#cdb894;font-weight:800;font-size:11.5px;padding:8px 1px 6px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:3px;transition:all .22s;position:relative}
+nav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s}
 nav button.on{color:var(--dourado);background:rgba(250,243,231,.09)}
 nav button.on svg{transform:translateY(-2px) scale(1.12)}
 /* tela de detalhe (receita / bônus) */
@@ -265,7 +265,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 img{max-width:100%}
 .card img,.destaque img,.detalhe .foto img{object-fit:contain}
 @media(max-width:430px){h1{font-size:26px}.d-corpo h1{font-size:29px}.acessos{gap:10px}.acesso{padding:14px;min-height:126px}.acesso b{font-size:15.5px}.bloco,.painel{padding:15px}.dupla{gap:9px}.topo{padding:10px 12px}.chip-previa{font-size:10px;padding:5px 7px}.mono{width:40px;height:40px}}
-@media(max-width:360px){.acessos{grid-template-columns:1fr}.acesso{min-height:0}.grade{grid-template-columns:1fr 1fr;gap:9px}.card img{height:112px}.card b{font-size:14.5px;min-height:38px}.abrir{padding:7px 10px;font-size:12.5px}.dupla,.inggrid,.kpis{grid-template-columns:1fr}.cats{grid-template-columns:1fr}.cat{min-height:88px}.resumo-fixo{bottom:82px}.grande-resultado .val{font-size:36px}nav button{font-size:11px}}
+@media(max-width:360px){.acessos{grid-template-columns:1fr}.acesso{min-height:0}.grade{grid-template-columns:1fr 1fr;gap:9px}.card img{height:112px}.card b{font-size:14.5px;min-height:38px}.abrir{padding:7px 10px;font-size:12.5px}.dupla,.inggrid,.kpis{grid-template-columns:1fr}.cats{grid-template-columns:1fr}.cat{min-height:88px}.resumo-fixo{bottom:82px}.grande-resultado .val{font-size:36px}nav button{font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -479,6 +479,7 @@ img{max-width:100%}
   <button data-tela="receitas"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Receitas</button>
   <button data-tela="calculadora"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01M8.5 19h.01M12 19h.01M15.5 19h.01"/></svg>Calculadora</button>
   <button data-tela="bonus"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3Zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3Z"/></svg>Bônus</button>
+  <button type="button" aria-label="Abrir o Blog da Neida" onclick="window.open('https://www.receitasdaneida.com.br/blog/','_blank','noopener')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 18V5.5"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Blog</button>
 </nav>
 <div class="toast" id="toast" role="status"></div>
 
@@ -498,7 +499,7 @@ function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('mostra
 let estadoEmpurrado=false;
 function mostrarTela(tela){
   document.querySelectorAll('.tela').forEach(s=>s.classList.toggle('ativa',s.id==='tela-'+tela));
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tela===tela));
+  document.querySelectorAll('nav button[data-tela]').forEach(b=>b.classList.toggle('on',b.dataset.tela===tela));
   window.scrollTo({top:0,behavior:'instant'});
 }
 function irPara(tela){
@@ -514,7 +515,7 @@ window.addEventListener('popstate',()=>{
   estadoEmpurrado=false;
   fecharDetalhe('detalhe');fecharDetalhe('detalheBonus');mostrarTela('inicio');
 });
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>irPara(b.dataset.tela));
+document.querySelectorAll('nav button[data-tela]').forEach(b=>b.onclick=()=>irPara(b.dataset.tela));
 
 /* jornada — metodologia Medida, Conta e Encomenda */
 const JORNADA=[
