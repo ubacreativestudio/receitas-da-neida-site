@@ -1,4 +1,5 @@
-// Webhook da Wiapy -> acesso à Calculadora da Neida.
+// Webhook da Wiapy -> acesso ao pacote Completo (webapp Método Primeira
+// Produção + calculadora, mesmo entitlement).
 // Roda como função na Vercel (plano atual, sem custo novo). NÃO usa Cloud
 // Functions do Firebase, que exige plano Blaze com cartão.
 // Variáveis de ambiente (configurar na Vercel, nunca no código/chat):
@@ -7,9 +8,13 @@
 //                                  R$ 21,90, separados por vírgula
 //   FIREBASE_API_KEY               apiKey pública do app Web do Firebase
 //   FIREBASE_SERVICE_ACCOUNT_JSON  JSON da conta de serviço (segredo)
+//   GMAIL_CLIENT_ID/SECRET/REFRESH_TOKEN  OAuth da conta receitasdaneida@gmail.com
+//                                  (e-mail de boas-vindas da Neida, sem custo;
+//                                  sem isso cai no e-mail padrão do Firebase)
 // Sem essas variáveis o endpoint responde 503 e não libera ninguém.
 const crypto = require("crypto");
 const { decideEntitlement } = require("../lib/entitlement.js");
+const { sendWelcomeEmail, gmailConfigured, APP_URL } = require("../lib/welcome-email.js");
 
 const PROJECT_ID = "neida-calculadora";
 
@@ -88,6 +93,18 @@ async function ensureAuthUser(token, email) {
   throw new Error("auth_create_" + res.status);
 }
 
+// Gera o link de criar senha SEM o Firebase enviar o e-mail dele.
+async function generateCreatePasswordLink(token, email) {
+  const res = await fetch("https://identitytoolkit.googleapis.com/v1/projects/" + PROJECT_ID + "/accounts:sendOobCode", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+    body: JSON.stringify({ requestType: "PASSWORD_RESET", email, returnOobLink: true,
+      continueUrl: APP_URL })
+  });
+  if (!res.ok) throw new Error("auth_link_" + res.status);
+  return (await res.json()).oobLink;
+}
+
 async function sendCreatePasswordEmail(apiKey, email) {
   const res = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=" + encodeURIComponent(apiKey), {
     method: "POST",
@@ -138,7 +155,15 @@ module.exports = async (req, res) => {
 
     if (active) {
       const created = await ensureAuthUser(token, decision.email);
-      if (created) await sendCreatePasswordEmail(apiKey, decision.email);
+      if (created) {
+        if (gmailConfigured(process.env)) {
+          // Boas-vindas da própria Neida: receitasdaneida@gmail.com.
+          const link = await generateCreatePasswordLink(token, decision.email);
+          await sendWelcomeEmail(process.env, decision.email, link);
+        } else {
+          await sendCreatePasswordEmail(apiKey, decision.email);
+        }
+      }
     }
 
     await firestorePatch(token, "webhookEvents", decision.idempotencyKey, {
