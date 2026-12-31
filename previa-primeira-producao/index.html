@@ -185,6 +185,8 @@ input[type=range]{accent-color:var(--verde);padding:0;min-height:38px;border:0;b
 .bonus-card b{font-size:17px;display:block;line-height:1.25}
 .bonus-card small{color:#6d4c2f;line-height:1.4;display:block;margin-top:2px}
 .bonus-card .seta{margin-left:auto;font-size:22px;color:var(--suave)}
+.voltar-home{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--marrom);background:#fff;color:var(--marrom);border-radius:999px;padding:11px 18px;font-weight:900;font-size:15px;margin-bottom:14px;transition:transform .15s}
+.voltar-home:active{transform:scale(.96)}
 /* navegação inferior */
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);z-index:30;background:rgba(59,35,20,.98);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(36,20,7,.35)}
 nav button{flex:1;background:none;border:0;color:#cdb894;font-weight:800;font-size:12.5px;padding:8px 2px 6px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:3px;transition:all .22s;position:relative}
@@ -303,6 +305,7 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
 
   <!-- RECEITAS -->
   <section class="tela" id="tela-receitas">
+    <button class="voltar-home" onclick="voltarHome()" aria-label="Voltar para a página inicial do app">← Voltar</button>
     <h1>Suas 40 receitas</h1>
     <p class="sub">Toque num sabor para abrir a receita completa, com medida exata e passo a passo.</p>
     <div class="busca">
@@ -317,6 +320,7 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
 
   <!-- CALCULADORA -->
   <section class="tela" id="tela-calculadora">
+    <button class="voltar-home" onclick="voltarHome()" aria-label="Voltar para a página inicial do app">← Voltar</button>
     <h1>Calculadora da Neida</h1>
     <p class="sub">Saiba quanto custa, quanto cobrar e <b>quanto sobra</b> em cada receita. É simples, em 5 passos, com os preços que <b>você</b> paga na sua cidade. Sem pressa: pode errar e corrigir quantas vezes quiser — seus valores ficam salvos neste celular.</p>
     <div class="calc-passos" id="calcPassos"></div>
@@ -390,6 +394,7 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
 
 <!-- BÔNUS -->
   <section class="tela" id="tela-bonus">
+    <button class="voltar-home" onclick="voltarHome()" aria-label="Voltar para a página inicial do app">← Voltar</button>
     <h1>Seus bônus</h1>
     <p class="sub">Tudo dentro do app, para você divulgar e receber a primeira encomenda sem vergonha.</p>
     <div class="bonus-lista" id="bonusLista"></div>
@@ -459,11 +464,25 @@ function salvarFav(){try{localStorage.setItem('neida-favoritos',JSON.stringify([
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('mostra');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('mostra'),2400)}
 
 /* navegação entre telas */
-function irPara(tela){
+let estadoEmpurrado=false;
+function mostrarTela(tela){
   document.querySelectorAll('.tela').forEach(s=>s.classList.toggle('ativa',s.id==='tela-'+tela));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tela===tela));
   window.scrollTo({top:0,behavior:'instant'});
 }
+function irPara(tela){
+  if(tela!=='inicio'&&!estadoEmpurrado){try{history.pushState({appNeida:tela},'')}catch(e){}estadoEmpurrado=true}
+  mostrarTela(tela);
+}
+/* voltar de qualquer aba (botão Voltar ou voltar do celular) vai para a home do app */
+function voltarHome(){
+  if(estadoEmpurrado){history.back();return}
+  fecharDetalhe('detalhe');fecharDetalhe('detalheBonus');mostrarTela('inicio');
+}
+window.addEventListener('popstate',()=>{
+  estadoEmpurrado=false;
+  fecharDetalhe('detalhe');fecharDetalhe('detalheBonus');mostrarTela('inicio');
+});
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>irPara(b.dataset.tela));
 
 /* jornada — metodologia Medida, Conta e Encomenda */
@@ -577,6 +596,7 @@ function ligarChecks(raiz){
 }
 function atualizarFavDetalhe(){$('dFav').classList.toggle('on',favoritos.has(atual.id))}
 function abrirReceita(id){
+  if(!estadoEmpurrado){try{history.pushState({appNeida:'receita'},'')}catch(e){}estadoEmpurrado=true}
   atual=R.find(r=>r.id===id);
   $('dImg').src=IMGS[atual.img];$('dImg').alt='Dindin gourmet de '+atual.name;
   $('dCat').textContent='Receita '+atual.id+' • '+atual.cat;
@@ -592,7 +612,7 @@ function fecharDetalhe(id){
   const d=$(id);d.classList.remove('aberto');d.setAttribute('aria-hidden','true');
   document.body.style.overflow='';
 }
-$('dVoltar').onclick=()=>fecharDetalhe('detalhe');
+$('dVoltar').onclick=voltarHome;
 $('dFav').onclick=e=>alternarFav(e,atual.id);
 $('dCalc').onclick=()=>{
   fecharDetalhe('detalhe');
@@ -800,6 +820,7 @@ $('bonusLista').innerHTML=BONUS.map((b,i)=>
   </button>`).join('');
 let bonusAtual=BONUS[0];
 function abrirBonus(i){
+  if(!estadoEmpurrado){try{history.pushState({appNeida:'bonus'},'')}catch(e){}estadoEmpurrado=true}
   bonusAtual=BONUS[i];
   $('bEtiqueta').textContent='Bônus '+(i+1)+' de 5';
   $('bNome').textContent=bonusAtual.nome;
@@ -816,7 +837,7 @@ function abrirBonus(i){
   const d=$('detalheBonus');d.classList.add('aberto');d.setAttribute('aria-hidden','false');d.scrollTop=0;
   document.body.style.overflow='hidden';
 }
-$('bVoltar').onclick=()=>fecharDetalhe('detalheBonus');
+$('bVoltar').onclick=voltarHome;
 $('bAcao').onclick=()=>{fecharDetalhe('detalheBonus');if(bonusAtual.tela)irPara(bonusAtual.tela)};
 function copiarModelo(btn){
   const texto=btn.parentElement.querySelector('span').innerText;
