@@ -245,6 +245,27 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
 .blog-card{display:block;background:linear-gradient(135deg,var(--verde),#375c3c);color:#fff;border-radius:22px;padding:20px;margin-top:16px;text-decoration:none;box-shadow:0 12px 26px rgba(79,122,84,.3)}
 .blog-card b{font-family:Georgia,serif;font-size:22px;display:block}
 .blog-card span{line-height:1.5;opacity:.92}
+
+/* auditoria profissional: icones, bonus profundo, celular pequeno */
+.ic svg,.cat .ic svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.acesso .ic{color:var(--marrom)}
+.cat .ic{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.meta span{display:inline-flex;align-items:center;gap:7px}
+.meta svg{width:17px;height:17px;fill:none;stroke:var(--terra);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.guia{display:grid;gap:12px;margin-top:14px}
+.guia-card{background:#fff;border:1.5px solid var(--linha);border-radius:20px;padding:17px;box-shadow:0 7px 18px rgba(59,35,20,.06)}
+.guia-card h3{font-family:Georgia,serif;font-size:19px;margin:0 0 7px}
+.guia-card p,.guia-card li{line-height:1.58;color:#5d4027}
+.guia-card p{margin:0}.guia-card ul{margin:8px 0 0;padding-left:20px}.guia-card li{margin:5px 0}
+.modulo section{background:#fff;border:1.5px solid var(--linha);border-radius:20px;padding:17px;margin-top:14px;box-shadow:0 6px 16px rgba(59,35,20,.05)}
+.modulo section h3{margin:0 0 9px!important;font-size:20px}
+.modulo section p{margin:0 0 9px}
+.modulo .check label{font-size:15.5px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(192,86,33,.55);outline-offset:2px}
+img{max-width:100%}
+.card img,.destaque img,.detalhe .foto img{object-fit:contain}
+@media(max-width:430px){h1{font-size:26px}.d-corpo h1{font-size:29px}.acessos{gap:10px}.acesso{padding:14px;min-height:126px}.acesso b{font-size:15.5px}.bloco,.painel{padding:15px}.dupla{gap:9px}.topo{padding:10px 12px}.chip-previa{font-size:10px;padding:5px 7px}.mono{width:40px;height:40px}}
+@media(max-width:360px){.acessos{grid-template-columns:1fr}.acesso{min-height:0}.grade{grid-template-columns:1fr 1fr;gap:9px}.card img{height:112px}.card b{font-size:14.5px;min-height:38px}.abrir{padding:7px 10px;font-size:12.5px}.dupla,.inggrid,.kpis{grid-template-columns:1fr}.cats{grid-template-columns:1fr}.cat{min-height:88px}.resumo-fixo{bottom:82px}.grande-resultado .val{font-size:36px}nav button{font-size:11px}}
 </style>
 </head>
 <body>
@@ -260,7 +281,7 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
     <div class="ola">
       <img id="fotoNeida" alt="Dindins gourmet da Receitas da Neida">
       <div>
-        <h1>Olá, aluna! 👋</h1>
+        <h1>Olá, aluna!</h1>
         <p class="sub">Sua primeira produção <b>vendida antes de congelar</b> começa aqui.</p>
       </div>
     </div>
@@ -276,13 +297,13 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
     <h2>Tudo que você comprou, num toque</h2>
     <p class="sub">Toque no cartão e entre direto no conteúdo.</p>
     <div class="acessos">
-      <button class="acesso destaque" onclick="irPara('receitas')"><span class="ic" style="background:#E9B949">🍦</span><b>40 receitas de dindin gourmet</b><small>Imagem completa, medida exata, rendimento e passo a passo de cada sabor.</small></button>
-      <button class="acesso" onclick="irPara('calculadora')"><span class="ic" style="background:#eef4ea">🧮</span><b>Calculadora da Neida</b><small>Descubra custo, preço e quanto sobra.</small></button>
-      <button class="acesso" onclick="abrirBonus(1)"><span class="ic" style="background:#fdeee3">📣</span><b>Kit Pronto para Divulgar</b><small>Cardápio, etiquetas e textos prontos.</small></button>
-      <button class="acesso" onclick="abrirBonus(2)"><span class="ic" style="background:#fff3cf">🗓️</span><b>Primeira Venda em 7 Dias</b><small>Um passo claro por dia, até a encomenda.</small></button>
-      <button class="acesso" onclick="abrirBonus(3)"><span class="ic" style="background:#f7e8f3">📸</span><b>Instagram Profissional</b><small>Perfil, destaques e ideias de publicação.</small></button>
-      <button class="acesso" onclick="abrirBonus(4)"><span class="ic" style="background:#e7f6ec">💬</span><b>WhatsApp Profissional</b><small>Status, catálogo e mensagens para copiar.</small></button>
-      <a class="acesso" href="https://www.receitasdaneida.com.br/blog/" target="_blank" rel="noopener"><span class="ic" style="background:#eef4ea">🌿</span><b>Blog da Neida</b><small>Dicas para vender comida de casa e cuidar do seu dinheiro.</small></a>
+      <button class="acesso destaque" onclick="irPara('receitas')"><span class="ic" style="background:#E9B949"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10h10l-5 11Z"/><path d="M7 10a5 5 0 1 1 10 0"/><path d="M9 10l3 6 3-6"/></svg></span><b>40 receitas de dindin gourmet</b><small>Imagem completa, medida exata, rendimento e passo a passo de cada sabor.</small></button>
+      <button class="acesso" onclick="irPara('calculadora')"><span class="ic" style="background:#eef4ea"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></span><b>Calculadora da Neida</b><small>Descubra custo, preço e quanto sobra.</small></button>
+      <button class="acesso" onclick="abrirBonus(1)"><span class="ic" style="background:#fdeee3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-7-4 16-5-6-9-3Z"/><path d="m12 14 9-10"/></svg></span><b>Kit Pronto para Divulgar</b><small>Cardápio, etiquetas e textos prontos.</small></button>
+      <button class="acesso" onclick="abrirBonus(2)"><span class="ic" style="background:#fff3cf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7 14h.01M12 14h.01M17 14h.01"/></svg></span><b>Primeira Venda em 7 Dias</b><small>Um passo claro por dia, até a encomenda.</small></button>
+      <button class="acesso" onclick="abrirBonus(3)"><span class="ic" style="background:#f7e8f3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg></span><b>Instagram Profissional</b><small>Perfil, destaques e ideias de publicação.</small></button>
+      <button class="acesso" onclick="abrirBonus(4)"><span class="ic" style="background:#e7f6ec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-16.6 4.4L3 21l4.7-1.3A9 9 0 0 1 21 12Z"/></svg></span><b>WhatsApp Profissional</b><small>Status, catálogo e mensagens para copiar.</small></button>
+      <a class="acesso" href="https://www.receitasdaneida.com.br/blog/" target="_blank" rel="noopener"><span class="ic" style="background:#eef4ea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21c0-9 5-15 14-16-1 9-6 14-14 16Z"/><path d="M5 21c3-6 7-10 12-12"/></svg></span><b>Blog da Neida</b><small>Dicas para vender comida de casa e cuidar do seu dinheiro.</small></a>
     </div>
 
     <div class="jornada">
@@ -300,6 +321,14 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
     <h2>Escolha por categoria</h2>
     <div class="cats" id="cats"></div>
 
+    <h2>Guia rápido da produção profissional</h2>
+    <p class="sub">O padrão da Neida antes de abrir qualquer receita.</p>
+    <div class="guia">
+      <article class="guia-card"><h3>Utensílios que resolvem</h3><p>Balança de cozinha, liquidificador, jarra medidora, funil largo, colher e espátula de silicone, peneira fina, saquinhos próprios para dindin/geladinho, etiquetas, caneta permanente, bandeja e caixa térmica com gelo reutilizável para entregar.</p><ul><li>Pese em gramas: xícara muda de casa para casa.</li><li>Funil largo evita derramar e perder produto.</li><li>Saquinho resistente, bem amarrado e sem ar, vende com aparência profissional.</li></ul></article>
+      <article class="guia-card"><h3>Produtos e marcas de referência</h3><p>Use leite condensado integral, creme de leite, leite integral e leite em pó integral. Marcas que costumam entregar bom padrão: <strong>Moça, Itambé e Piracanjuba</strong> no leite condensado; <strong>Nestlé, Itambé e Piracanjuba</strong> no creme de leite; <strong>Ninho e Itambé</strong> no leite em pó. Equivalente da sua cidade serve, desde que o rótulo seja integral.</p><ul><li>Evite mistura láctea no lugar de leite condensado: muda doçura, corpo e cremosidade.</li><li>Fruta madura, sem parte estragada, e polpa sem excesso de água.</li><li>Chocolate e creme de avelã de boa qualidade aparecem no sabor final.</li></ul></article>
+      <article class="guia-card"><h3>Tempo, congelamento e conservação</h3><p>Preparo médio de <strong>15 a 25 minutos</strong> por produção de 10 unidades. Congele por <strong>8 a 12 horas</strong>, deitado, sem apertar, em congelador bem frio. Etiquete sabor e data, venda primeiro o que foi produzido primeiro e não recongele dindin que descongelou.</p></article>
+      <article class="guia-card"><h3>Higiene que protege sua venda</h3><p>Mãos lavadas, cabelo preso, bancada limpa, utensílios lavados e ingredientes dentro da validade. Prove com colher limpa, nunca com o dedo. Produto bonito por fora e seguro por dentro é o que faz a cliente voltar.</p></article>
+    </div>
     <p class="rodape">RECEITAS DA NEIDA • @receitasdaneida<br>Dindin, geladinho ou sacolé: o nome muda, o método é o mesmo.</p>
   </section>
 
@@ -341,7 +370,7 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
     <div class="bloco" id="calcS3">
       <span class="passo-n">Passo 3 de 5</span><h2>Quanto você pagou em cada ingrediente?</h2>
       <p class="sub">Para cada item da receita <b id="cReceitaNome"></b>, informe o tamanho da embalagem que você comprou e o preço que pagou. A calculadora descobre sozinha quanto custa só a quantidade usada.</p>
-      <div class="exemplo">💡 <b>Exemplo:</b> você comprou 1 kg de leite em pó por R$ 20,00 e a receita usa 80 g. O custo na produção é só <b>R$ 1,60</b> — a conta é automática.</div>
+      <div class="exemplo"><b>Exemplo prático:</b> você comprou 1 kg de leite em pó por R$ 20,00 e a receita usa 80 g. O custo na produção é só <b>R$ 1,60</b> — a conta é automática.</div>
       <p style="font-weight:800;margin:16px 0 0" id="cPreenchidos"></p>
       <div class="meter"><i id="cBarra" style="width:0%"></i></div>
       <div id="cItens"></div>
@@ -383,7 +412,7 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
       <span class="passo-n">Passo 5 de 5</span><h2>Seu resultado</h2>
       <p class="sub" id="cResultadoSub"></p>
       <div id="cResultado"></div>
-      <button class="cta verde" onclick="window.print()">📄 Salvar relatório em PDF</button>
+      <button class="cta verde" onclick="window.print()">Salvar relatório em PDF</button>
       <button class="cta claro" onclick="calcIr('calcS3')">Revisar os valores</button>
       <p style="color:var(--suave);font-size:13.5px;line-height:1.6;font-weight:600">Estimativa calculada com os custos que você informou. Faturamento não é lucro, e resultado estimado não é promessa de lucro ou de vendas. Se algum custo ficou de fora, o resultado real será menor.</p>
     </div>
@@ -398,7 +427,7 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
     <h1>Seus bônus</h1>
     <p class="sub">Tudo dentro do app, para você divulgar e receber a primeira encomenda sem vergonha.</p>
     <div class="bonus-lista" id="bonusLista"></div>
-    <a class="blog-card" href="https://www.receitasdaneida.com.br/blog/" target="_blank" rel="noopener"><b>Blog da Neida 🌿</b><span>Continue aprendendo: precificação, venda de casa, utensílios e ideias para crescer um passo de cada vez. Toque para abrir.</span></a>
+    <a class="blog-card" href="https://www.receitasdaneida.com.br/blog/" target="_blank" rel="noopener"><b>Blog da Neida</b><span>Continue aprendendo: precificação, venda de casa, utensílios e ideias para crescer um passo de cada vez. Toque para abrir.</span></a>
     <p class="rodape">Produtos extras comprados à parte ficam na área de membros da Wiapy.</p>
   </section>
 </div>
@@ -413,11 +442,9 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
   <div class="d-corpo">
     <span class="etiqueta" id="dCat"></span>
     <h1 id="dNome"></h1>
-    <div class="meta">
-      <span>🍦 Rende 10 un. de 120 ml</span>
-      <span>❄️ Congelar 8 horas</span>
-      <span>⏱️ Preparo 15 min</span>
-    </div>
+    <div class="meta" id="dMeta"></div>
+    <h3>Antes de começar: utensílios</h3>
+    <div class="check" id="dUtensilios"></div>
     <h3>Base cremosa da Neida</h3>
     <div class="check" id="dBase"></div>
     <h3>Sabor</h3>
@@ -425,6 +452,10 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
     <h3>Passo a passo</h3>
     <div class="check" id="dPassos"></div>
     <div class="dica" id="dEquilibrio"></div>
+    <h3>Produtos e marcas que funcionam bem</h3>
+    <div class="check" id="dMarcas"></div>
+    <h3>Dicas profissionais deste sabor</h3>
+    <div class="check" id="dDicas"></div>
     <div class="dica"><b>Segredo da cremosidade:</b> prove antes de encher os saquinhos. Gelado, o doce diminui um pouco — a base precisa estar um pouquinho mais doce que o ponto final.</div>
     <button class="cta verde" id="dCalc">Calcular o preço deste sabor</button>
     <button class="cta claro" id="dProxima">Ver a próxima receita →</button>
@@ -495,14 +526,14 @@ let jornadaFeita=new Set();
 function renderJornada(){
   $('passosJornada').innerHTML=JORNADA.map(p=>
    `<button class="passo ${jornadaFeita.has(p.n)?'feito':''}" data-passo="${p.n}">
-      <span class="n">${jornadaFeita.has(p.n)?'✓':p.n}</span>
+      <span class="n">${jornadaFeita.has(p.n)?'':p.n}</span>
       <span><b>${p.titulo}</b><small>${p.desc}</small></span><span class="seta">›</span>
     </button>`).join('');
   $('barraJornada').style.width=(jornadaFeita.size/3*100)+'%';
   document.querySelectorAll('[data-passo]').forEach(b=>b.onclick=()=>{
     const p=JORNADA.find(x=>x.n==b.dataset.passo);
     jornadaFeita.add(p.n);renderJornada();irPara(p.tela);
-    if(jornadaFeita.size===3)toast('Jornada completa! Agora é produzir com encomenda. 🎉');
+    if(jornadaFeita.size===3)toast('Jornada completa. Agora é produzir com encomenda.');
   });
 }
 renderJornada();
@@ -531,10 +562,10 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   },4200);
 }
 const CATS=[
- {nome:'Favoritos',cor:'#C05621',ic:'⭐'},
- {nome:'Frutas e clássicos',cor:'#4F7A54',ic:'🍓'},
- {nome:'Cremosos que vendem',cor:'#8a5a1d',ic:'🍫'},
- {nome:'Premium',cor:'#3B2314',ic:'👑'}
+ {nome:'Favoritos',cor:'#C05621',ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.9-5.4 2.9 1-6L3.3 9.4l6-.9Z"/></svg>'},
+ {nome:'Frutas e clássicos',cor:'#4F7A54',ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C7 17 4.5 13.5 6 9.5 7.2 6.3 10 7 12 8c2-1 4.8-1.7 6 1.5 1.5 4-1 7.5-6 11.5Z"/><path d="M12 8c0-2 1-3.5 3-4M12 8c-1-2-3-3-5-3"/></svg>'},
+ {nome:'Cremosos que vendem',cor:'#8a5a1d',ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M5 15h14M12 3v18"/></svg>'},
+ {nome:'Premium',cor:'#3B2314',ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.5 11h-15Z"/><path d="M5 21h14"/></svg>'}
 ];
 $('cats').innerHTML=CATS.map(c=>{
   const q=R.filter(r=>r.cat===c.nome).length;
@@ -570,20 +601,59 @@ function alternarFav(ev,id){
   ev.stopPropagation();
   const r=R.find(x=>x.id===id);
   if(favoritos.has(id)){favoritos.delete(id);toast('Removido dos favoritos')}
-  else{favoritos.add(id);toast('❤️ '+r.name+' salvo nos favoritos')}
+  else{favoritos.add(id);toast(r.name+' salvo nos favoritos')}
   salvarFav();renderGrade();atualizarFavDetalhe();
 }
 
 /* detalhe da receita */
-const BASE=['500 ml de leite integral','395 g de leite condensado (1 lata)','200 g de creme de leite','40 g de leite em pó'];
-const PASSOS=[
- 'Bata a base cremosa com o sabor por 2 minutos, até ficar liso e cremoso.',
- 'Prove a doçura: um pouquinho mais doce que o ponto final, porque gelado o sabor diminui.',
- 'Com um funil, encha cada saquinho com 120 ml, sem derramar e sem bolha de ar.',
- 'Amarre bem firme, tire o excesso de ar e confira se não vaza.',
- 'Leve ao congelador por no mínimo 8 horas, deitado e sem apertar.',
- 'Divulgue antes de produzir: receba a encomenda, depois faça a produção.'
-];
+const BASE=['500 ml de leite integral','395 g de leite condensado integral (1 lata)','200 g de creme de leite','40 g de leite em pó integral'];
+const UTENSILIOS=['Balança de cozinha e jarra medidora','Liquidificador, colher e espátula de silicone','Funil largo para encher sem derramar','10 saquinhos próprios para dindin/geladinho de 120 ml','Etiquetas com sabor e data + caneta permanente','Bandeja para levar ao congelador sem apertar'];
+function tempoReceita(r){
+  const n=(r.name+' '+r.ing).toLowerCase();
+  let prep=15;
+  if(/morango|manga|abacaxi|banana|uva|cupua|açaí|milho|limão|maracujá/.test(n))prep=20;
+  if(/tapioca|coco|paçoca|amendoim|biscoito|wafer|prestígio|romeu|cheesecake|torta/.test(n))prep=25;
+  const cong=/açaí|cupua|manga|uva|abacaxi/.test(n)?'10 a 12 horas':'8 a 10 horas';
+  return {prep,cong};
+}
+function marcasReceita(r){
+  const n=(r.name+' '+r.ing).toLowerCase();const lista=[
+   'Leite condensado integral: Moça, Itambé, Piracanjuba ou equivalente integral da sua cidade.',
+   'Creme de leite e leite integral: Nestlé, Itambé, Piracanjuba ou equivalente com bom teor de gordura.',
+   'Leite em pó integral: Ninho, Itambé ou equivalente. Evite composto lácteo para não perder corpo.'];
+  if(/chocolate|cacau|brigadeiro|prestígio|wafer|biscoito/.test(n))lista.push('Chocolate/cacau: Nestlé, Garoto, Sicao ou Harald. Cacau em pó rende mais sabor que achocolatado.');
+  if(/avelã/.test(n))lista.push('Creme de avelã: Nutella ou equivalente cremoso. Ele já adoça: respeite o ajuste da receita.');
+  if(/paçoca|amendoim/.test(n))lista.push('Paçoca/amendoim: escolha produto fresco, sem cheiro de ranço. Amendoim torrado sem sal dá sabor mais limpo.');
+  if(/coco|tapioca/.test(n))lista.push('Coco e tapioca: coco ralado sem açúcar e tapioca granulada hidratada até ficar macia e transparente.');
+  if(/morango|manga|abacaxi|banana|uva|limão|maracujá|cupua|açaí|milho/.test(n))lista.push('Fruta/polpa: fruta madura e firme ou polpa concentrada. Escorra o excesso de água para não virar pedra de gelo.');
+  if(/doce de leite|churros/.test(n))lista.push('Doce de leite firme, de colher: Itambé, Aviação ou equivalente consistente. Doce mole demais afina a base.');
+  if(/café/.test(n))lista.push('Café forte e frio, coado na hora. Café quente talha a base e perde aroma.');
+  if(/queijo|goiabada|romeu/.test(n))lista.push('Queijo minas fresco e goiabada firme em cubinhos: o contraste é o charme deste sabor.');
+  lista.push('Confira sempre o rótulo: integral não é igual a mistura láctea, e essa troca muda textura e preço.');
+  return lista;
+}
+function dicasReceita(r){
+  const t=tempoReceita(r);return [
+   r.note,
+   'Prove antes de encher: gelado, o doce diminui. A mistura deve estar um pouquinho mais doce que o ponto final.',
+   'Encha 120 ml por saquinho com funil, tire o ar, amarre firme e confira se não vaza antes de congelar.',
+   'Congele deitado, sem apertar, por '+t.cong+'. Congelador cheio e abrindo toda hora demora mais.',
+   'Etiquete sabor e data. Venda primeiro o que foi produzido primeiro e não recongele o que descongelou.',
+   'Se ficar aguado ou com cristal de gelo: fruta com água demais, base fina ou congelamento lento. Escorra a fruta e respeite as medidas.',
+   'Se ficar doce demais: reduza o leite condensado na próxima produção e anote o ajuste. Nunca mude tudo de uma vez.'];
+}
+function passosReceita(r){
+  const t=tempoReceita(r);return [
+   'Higiene primeiro: mãos lavadas, bancada limpa, utensílios lavados e ingredientes conferidos na validade.',
+   'Separe e pese tudo antes de ligar o liquidificador. Produção profissional não mede no olho.',
+   'Bata leite, leite condensado, creme de leite e leite em pó por 1 minuto, até a base ficar lisa.',
+   'Acrescente o sabor de '+r.name+' respeitando o ajuste desta receita e bata só até misturar bem.',
+   'Prove com colher limpa e confira doçura, textura e pedaços. Ajuste pouco, prove de novo.',
+   'Com funil largo, encha cada saquinho com 120 ml, sem derramar e sem bolha de ar.',
+   'Amarre firme, limpe o saquinho por fora, etiquete sabor e data e confira vazamento.',
+   'Leve ao congelador deitado, sem apertar, por '+t.cong+'. Só divulgue como pronto depois de firme.',
+   'Para entregar: caixa térmica com gelo reutilizável, produto limpo, etiquetado e pagamento combinado.'];
+}
 function listaCheck(itens,prefixo){
   return itens.map((t,i)=>`<label><input type="checkbox" data-check="${prefixo}"><span>${t}</span></label>`).join('');
 }
@@ -591,7 +661,7 @@ function ligarChecks(raiz){
   raiz.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{
     c.closest('label').classList.toggle('feito',c.checked);
     const todos=[...raiz.querySelectorAll('input[type=checkbox]')];
-    if(todos.length&&todos.every(x=>x.checked))toast('Tudo conferido! Pode produzir. 🍦');
+    if(todos.length&&todos.every(x=>x.checked))toast('Tudo conferido! Pode produzir. <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10h10l-5 11Z"/><path d="M7 10a5 5 0 1 1 10 0"/><path d="M9 10l3 6 3-6"/></svg>');
   });
 }
 function atualizarFavDetalhe(){$('dFav').classList.toggle('on',favoritos.has(atual.id))}
@@ -601,9 +671,15 @@ function abrirReceita(id){
   $('dImg').src=IMGS[atual.img];$('dImg').alt='Dindin gourmet de '+atual.name;
   $('dCat').textContent='Receita '+atual.id+' • '+atual.cat;
   $('dNome').textContent=atual.name;
+  const tempos=tempoReceita(atual);
+  $('dMeta').innerHTML='<span>'+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10h10l-5 11Z"/><path d="M7 10a5 5 0 1 1 10 0"/></svg>'+'Rende 10 un. de 120 ml</span><span>'+'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+'Preparo '+tempos.prep+' min</span><span>'+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7l14 10M19 7L5 17M12 3l-2 3M12 3l2 3M12 21l-2-3M12 21l2-3"/></svg>'+'Congelar '+tempos.cong+'</span>';
+  $('dUtensilios').innerHTML=listaCheck(UTENSILIOS,'utensilio');
   $('dBase').innerHTML=listaCheck(BASE,'base');
   $('dSabor').innerHTML=listaCheck(atual.ing.split(' + '),'sabor');
-  $('dPassos').innerHTML=listaCheck(PASSOS,'passo');
+  $('dPassos').innerHTML=listaCheck(passosReceita(atual),'passo');
+  $('dEquilibrio').innerHTML='<b>Equilíbrio deste sabor:</b> '+atual.note;
+  $('dMarcas').innerHTML=listaCheck(marcasReceita(atual),'marca');
+  $('dDicas').innerHTML=listaCheck(dicasReceita(atual),'dica');
   ligarChecks($('detalhe'));atualizarFavDetalhe();
   const d=$('detalhe');d.classList.add('aberto');d.setAttribute('aria-hidden','false');d.scrollTop=0;
   document.body.style.overflow='hidden';
@@ -618,7 +694,7 @@ $('dCalc').onclick=()=>{
   fecharDetalhe('detalhe');
   abrirCalculadora(atual.id);
   irPara('calculadora');
-  toast('Conta de '+atual.name+' aberta 💰');
+  toast('Conta de '+atual.name+' aberta');
 };
 $('dProxima').onclick=()=>abrirReceita(atual.id%40+1);
 
@@ -724,9 +800,9 @@ function calcular(){
   const r=R.find(x=>x.id===calcReceitaId);
   $('cResultadoSub').innerHTML=`<b>${r.name}</b> · produção de ${d.rendeu||0} unidades · vendendo ${d.vender||0} a ${fmt(d.preco)}`;
   const tot=custoTotal||1,pct=v=>Math.max(0,v/tot*100);
-  const avisoMargem=margem<0?`<div class="aviso">⚠️ Neste preço você <b>não cobre os custos</b> informados. Suba o preço, reduza custos ou reveja o rendimento antes de vender.</div>`
-    :margem<25?`<div class="aviso">⚠️ Margem apertada (${margem.toFixed(1)}%). Qualquer imprevisto come o resultado. Considere testar um preço maior.</div>`
-    :`<div class="tudo-certo">✅ Margem de ${margem.toFixed(1)}% sobre o preço, com os custos informados. Confira se não ficou nenhum custo de fora.</div>`;
+  const avisoMargem=margem<0?`<div class="aviso">Atenção: neste preço você <b>não cobre os custos</b> informados. Suba o preço, reduza custos ou reveja o rendimento antes de vender.</div>`
+    :margem<25?`<div class="aviso">Atenção: margem apertada (${margem.toFixed(1)}%). Qualquer imprevisto come o resultado. Considere testar um preço maior.</div>`
+    :`<div class="tudo-certo">Margem de ${margem.toFixed(1)}% sobre o preço, com os custos informados. Confira se não ficou nenhum custo de fora.</div>`;
   const tabela=[30,40,50].map(m=>{const p=(m+d.taxa<100)?custoUn/(1-(m+d.taxa)/100):null;return `<tr class="${Math.abs(m-d.margemDesejada)<5?'destaque-linha':''}"><td>${m}% do preço</td><td>${p==null?'—':fmt(p)}</td></tr>`}).join('');
   $('cResultado').innerHTML=`
   ${preenchidos<d.itens.length?`<div class="aviso">Faltam ${d.itens.length-preenchidos} ingrediente(s) sem preço. O resultado abaixo está <b>incompleto</b> — volte ao passo 3 e preencha todos.</div>`:''}
@@ -774,45 +850,25 @@ $('cPrecoFaixa').addEventListener('input',e=>{$('cPreco').value=Number(e.target.
 renderItensCalc();calcRestaurar();calcAlternas();calcular();
 
 /* bônus */
-const BONUS=[
- {nome:'Calculadora Digital de Preço',desc:'Saiba quanto sobra antes de comprar os ingredientes.',cor:'#4F7A54',acao:'Abrir a calculadora',tela:'calculadora',
-  ic:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/>',
-  secoes:[
-   {t:'Como usar, sem medo',p:'Escolha a receita, coloque quanto gastou nos ingredientes com os preços da sua cidade, some saquinho e etiqueta, informe quantas unidades rende e teste o preço de venda. A calculadora mostra custo por unidade, quanto sobra em cada dindin e quanto sobra na produção inteira.'},
-   {t:'A regra da conta que fecha',itens:['Nunca copie o preço de outra cidade: ingrediente muda de preço de bairro para bairro.','Inclua saquinho, etiqueta e um valor para energia e seu tempo.','Se sobrar pouco, troque o sabor, ajuste o tamanho ou suba o preço com calma.','Preço bom é o que a cliente paga e ainda deixa dinheiro para você.']},
-   {t:'Antes de produzir',p:'Faça a conta primeiro, divulgue, receba a encomenda e só depois compre e produza. Assim sua primeira produção nasce vendida, não esquecida no congelador.'}]},
- {nome:'Kit Pronto para Divulgar',desc:'Cardápio, etiquetas e textos prontos para apresentar seus sabores.',cor:'#C05621',acao:'Voltar aos bônus',
-  ic:'<path d="m3 11 18-7-4 16-5-6-9-3Z"/><path d="m12 14 9-10"/>',
-  secoes:[
-   {t:'O que você monta com o kit',itens:['Cardápio simples com sabores, tamanho e preço.','Etiquetas com sabor e data de produção.','Texto de apresentação para status, stories e grupos do bairro.','Foto bonita: luz do dia, fundo limpo e um dindin cortado mostrando a cremosidade.']},
-   {t:'Texto pronto para divulgar',modelo:{titulo:'Copie e troque os colchetes',texto:'Oi, gente! Comecei a fazer dindin gourmet em casa, cremosinho e feito com capricho.\nSabores de hoje: [sabor 1], [sabor 2] e [sabor 3] — [R$ X,XX] cada.\nQuem quiser, chama aqui que eu separo. Retirada em [bairro] ou entrega combinada.'}},
-   {t:'Como apresentar sem vergonha',p:'Você não está pedindo favor. Você está oferecendo um produto gostoso, feito com medida certa e preço calculado. Mostre a foto, diga o sabor, o preço e como pedir. Simples assim.'}]},
- {nome:'Primeira Venda em 7 Dias',desc:'Estratégia clara, um passo por dia, até a primeira encomenda.',cor:'#b8860b',acao:'Voltar aos bônus',
-  ic:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-  secoes:[
-   {t:'Dia 1 — Escolha e planeje',itens:['Escolha só 2 ou 3 sabores para começar: um clássico, um de fruta e um queridinho.','Liste ingredientes, saquinhos e etiquetas.','Defina quanto pode investir sem apertar o orçamento da casa.','Pense nos primeiros compradores: vizinhos, família, colegas e grupo do bairro.']},
-   {t:'Dia 2 — Faça a conta antes de comprar',itens:['Pesquise os preços no seu bairro.','Use a calculadora com os valores reais.','Só compre se a conta fechar e sobrar um valor que vale seu trabalho.']},
-   {t:'Dia 3 — Divulgue e receba encomenda',itens:['Poste foto bonita no status e nos stories.','Envie a mensagem do Kit para quem já conhece você, sem spam.','Confirme sabor, quantidade, valor e horário de cada pedido.']},
-   {t:'Dia 4 — Compre só o necessário',itens:['Compre ingredientes dos pedidos confirmados e guarde as notas.','Confira validade, preço por quilo e espaço no congelador.']},
-   {t:'Dia 5 — Produza com medida exata',itens:['Higienize mãos, bancada e utensílios.','Pese tudo antes de ligar o liquidificador.','Encha 120 ml por saquinho, amarre firme, etiquete com sabor e data.','Congele por no mínimo 8 horas.']},
-   {t:'Dia 6 — Entregue com capricho',itens:['Avise que está pronto e confirme retirada ou entrega.','Receba o pagamento combinado e anote cada venda.','Entregue limpo, etiquetado e com um obrigada sincero.']},
-   {t:'Dia 7 — Olhe os números e decida',itens:['Some quanto vendeu e quanto sobrou.','Anote o sabor que mais saiu e o que as clientes comentaram.','Mande mensagem de pós-venda e peça opinião.','Decida a próxima produção: repetir, trocar um sabor ou aumentar um passo de cada vez.']}]},
- {nome:'Guia Instagram Profissional',desc:'Perfil que passa confiança e ideias de publicação para vender.',cor:'#7a3b69',acao:'Voltar aos bônus',
-  ic:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>',
-  secoes:[
-   {t:'Perfil que vende',itens:['Foto de perfil clara: seu rosto ou seus dindins bem de perto.','Nome fácil de achar: dindin gourmet + sua cidade ou bairro.','Bio direta: sabores, encomenda pelo WhatsApp e bairro de retirada.','Link do WhatsApp na bio para a cliente pedir num toque.']},
-   {t:'Destaques que respondem sozinhos',itens:['Sabores: foto e nome de cada um.','Preços: cardápio atualizado.','Encomendas: como pedir, prazo e retirada.','Clientes: elogios reais, só com permissão de quem mandou.']},
-   {t:'Ideias de publicação da semana',itens:['Segunda: bastidor pesando os ingredientes, mostrando capricho.','Quarta: um dindin cortado ao meio, cremosidade aparecendo.','Sexta: sabores do fim de semana e abertura de encomendas.','Stories todo dia de produção: foto, sabor, preço e “chama no WhatsApp”.','Reels simples: encher o saquinho, amarrar e mostrar o congelador organizado.']},
-   {t:'Legenda pronta',modelo:{titulo:'Copie e adapte',texto:'Hoje tem dindin gourmet cremosinho, feito em casa com medida certa.\nSabores: [lista]. [R$ X,XX] cada.\nEncomendas pelo WhatsApp, link na bio. Retirada em [bairro].'}}]},
- {nome:'Guia WhatsApp Profissional',desc:'Status, catálogo e mensagens prontas para fechar a venda.',cor:'#2e7d4f',acao:'Voltar aos bônus',
-  ic:'<path d="M21 12a9 9 0 1 1-16.6 4.4L3 21l4.7-1.3A9 9 0 0 1 21 12Z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1.5-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.5C10 16.5 7.5 14 7.5 8.5c0-1.5 1-2.7 2.5-3l1 2.5L9.5 9.5Z"/>',
-  secoes:[
-   {t:'WhatsApp que passa confiança',itens:['Use o WhatsApp Business com nome, foto, bairro e horário de atendimento.','Monte o catálogo com foto, sabor, tamanho e preço de cada dindin.','Crie respostas rápidas para preço, encomenda e retirada.','Use etiquetas: novo pedido, pago, entregue e cliente fiel.']},
-   {t:'Status que gera pedido',itens:['Foto bonita com sabor e preço escritos na imagem.','Avise abertura e fechamento de encomendas com horário.','Mostre produção e congelador organizado, sem exagero.','Últimas unidades só quando for verdade.']},
-   {t:'Mensagem de abertura de encomendas',modelo:{titulo:'Copie e troque os colchetes',texto:'Encomendas abertas!\nProduzo em produção pequena para manter a qualidade, então a quantidade é limitada.\nSabores da semana: [lista] — [R$ X,XX] a unidade.\nPedidos até [dia e horário] por aqui. Me diga o sabor e a quantidade que eu confirmo.'}},
-   {t:'Mensagem de confirmação',modelo:{titulo:'Copie e troque os colchetes',texto:'Pedido confirmado, [nome]!\n[quantidade] × [sabor] = [R$ total]\nRetirada ou entrega: [dia], [horário], em [local].\nPagamento: [Pix, dinheiro ou cartão].\nQualquer mudança, me avisa por aqui. Obrigada pela confiança!'}},
-   {t:'Mensagem de pós-venda',modelo:{titulo:'Copie e troque os colchetes',texto:'Oi, [nome]! Gostou do dindin de [sabor]?\nSua opinião me ajuda muito a melhorar. Se tiver um sabor que você quer ver no cardápio, me conta!\nObrigada por comprar de quem faz em casa.'}}]}
-];
+const BONUS=[{"nome": "Calculadora Digital de Preço", "desc": "Custo, preço e quanto sobra, com os valores da sua cidade.", "cor": "#4F7A54", "acao": "Abrir a calculadora", "tela": "calculadora", "ic": "<rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"2.5\"/><path d=\"M8.5 6.5h7\"/><path d=\"M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01\"/>", "secoes": [{"t": "Para que serve, de verdade", "p": "A calculadora responde antes de você gastar: quanto custa 1 dindin, quanto cobrar e quanto sobra na produção inteira. Ela não adivinha preço de mercado e não promete lucro. Ela organiza os seus custos reais para você decidir sem chute."}, {"t": "Passo a passo sem medo", "itens": ["Escolha a receita: ingredientes e medidas entram sozinhos.", "Para cada ingrediente, informe tamanho da embalagem comprada e preço pago.", "Some saquinho, etiqueta e, se quiser verdade maior, energia, água, perdas e sua mão de obra.", "Informe quantas unidades rendeu e quantas pretende vender. Nem tudo que produz é vendido.", "Teste o preço de venda e olhe custo por unidade, quanto sobra e margem.", "Salve o relatório em PDF para comparar sabores depois."]}, {"t": "Exemplo que você precisa entender", "p": "Comprou 1 kg de leite em pó por R$ 20,00 e a receita usa 80 g? O custo na produção é R$ 1,60, não R$ 20,00. A calculadora faz essa proporção em todos os ingredientes."}, {"t": "A regra da conta que fecha", "itens": ["Preço é regional: não copie preço de outra cidade nem de vídeo da internet.", "Inclua embalagem, etiqueta, perdas e um valor para seu tempo.", "Se sobrar pouco, troque sabor, ajuste tamanho, compre melhor ou suba o preço com calma.", "Preço bom é o que a cliente paga e ainda deixa dinheiro para você continuar."]}, {"t": "Erros que comem seu dinheiro", "itens": ["Esquecer saquinho, etiqueta, energia e transporte.", "Contar produção inteira como vendida.", "Usar preço de promoção como se fosse preço de todo mês.", "Baixar preço por vergonha antes de mostrar valor.", "Comprar ingrediente caro sem fazer a conta antes."]}, {"t": "Antes de produzir", "p": "Faça a conta, divulgue, receba encomenda e só depois compre e produza. Assim a primeira produção nasce vendida, não esquecida no congelador."}, {"t": "Como decidir o cardápio", "itens": ["Compare 3 sabores: um barato, um clássico e um premium.", "Sabor que sobra pouco pode sair do cardápio ou virar edição limitada.", "Fruta da estação e ingrediente em oferta boa melhoram a margem.", "Anote preço pago e data: custo muda e sua conta precisa acompanhar."]}]}, {"nome": "Kit Pronto para Divulgar", "desc": "Cardápio, etiquetas, foto e textos prontos para apresentar sem vergonha.", "cor": "#C05621", "acao": "Voltar aos bônus", "ic": "<path d=\"m3 11 18-7-4 16-5-6-9-3Z\"/><path d=\"m12 14 9-10\"/>", "secoes": [{"t": "O que você monta com o kit", "itens": ["Cardápio simples: sabores, tamanho de 120 ml, preço e como pedir.", "Etiquetas com sabor, data de produção e seu nome ou marca.", "Texto de apresentação para status, stories, grupos do bairro e lista de transmissão com permissão.", "Foto profissional com celular: luz do dia, fundo limpo e um dindin cortado mostrando cremosidade."]}, {"t": "Cardápio que a cliente entende rápido", "itens": ["Comece com 2 ou 3 sabores, não com 40 de uma vez.", "Um clássico, um de fruta e um queridinho facilitam a escolha.", "Preço visível evita vergonha de perguntar e conversa que não anda.", "Diga retirada, entrega combinada, horário e forma de pagamento.", "Avise quantidade limitada só quando for verdade."]}, {"t": "Foto que vende sem filtro exagerado", "itens": ["Fotografe perto de janela, sem flash duro.", "Fundo limpo, saquinho limpo e etiqueta legível.", "Mostre textura: um dindin cortado ou mordido com capricho.", "Não use foto de outra pessoa como se fosse seu produto.", "Repita a foto se ficar escura, tremida ou com fundo bagunçado."]}, {"t": "Texto pronto para divulgar", "modelo": {"titulo": "Copie e troque os colchetes", "texto": "Oi, gente! Comecei a fazer dindin gourmet em casa, cremosinho e feito com capricho.\nSabores de hoje: [sabor 1], [sabor 2] e [sabor 3] — [R$ X,XX] cada.\nQuem quiser, chama aqui que eu separo. Retirada em [bairro] ou entrega combinada."}}, {"t": "Texto de encomenda aberta", "modelo": {"titulo": "Para status e stories", "texto": "Encomendas abertas para [dia].\nDindin gourmet de 120 ml, sabores: [lista].\nValor: [R$ X,XX] cada. Pedidos até [horário] pelo WhatsApp.\nProduzo depois da encomenda para entregar fresquinho e bem congelado."}}, {"t": "Como apresentar sem vergonha", "p": "Você não está pedindo favor. Você está oferecendo um produto gostoso, feito com medida certa e preço calculado. Mostre foto, sabor, preço e como pedir. Quem quer compra; quem não quer hoje pode lembrar amanhã."}, {"t": "Erros de divulgação", "itens": ["Postar sem preço e sem dizer como pedir.", "Mandar spam para quem não pediu.", "Prometer entrega que você não consegue cumprir.", "Usar foto borrada ou produto com saquinho sujo.", "Desistir depois de um dia sem pedido."]}]}, {"nome": "Primeira Venda em 7 Dias", "desc": "Estratégia clara, um passo por dia, até a primeira encomenda.", "cor": "#b8860b", "acao": "Voltar aos bônus", "ic": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>", "secoes": [{"t": "A lógica antes dos dias", "p": "A ordem é Medida, Conta e Encomenda. Você escolhe poucos sabores, calcula com preços reais, divulga, recebe pedido, compra o necessário e produz. Não comece enchendo o congelador sem dono."}, {"t": "Dia 1 — Escolha e planeje", "itens": ["Escolha 2 ou 3 sabores: um clássico, um de fruta e um queridinho.", "Liste ingredientes, saquinhos, etiquetas e utensílios que faltam.", "Defina quanto pode investir sem apertar o orçamento da casa.", "Pense nos primeiros compradores: vizinhos, família, colegas, igreja, escola e grupo do bairro."]}, {"t": "Dia 2 — Faça a conta antes de comprar", "itens": ["Pesquise preços no seu bairro e anote embalagem e valor.", "Use a calculadora com valores reais.", "Só compre se a conta fechar e sobrar valor que vale seu trabalho.", "Se não fechar, troque sabor ou ajuste preço antes de gastar."]}, {"t": "Dia 3 — Divulgue e receba encomenda", "itens": ["Poste foto bonita no status e stories com preço e como pedir.", "Envie mensagem do Kit para quem já conhece você, sem spam.", "Confirme sabor, quantidade, valor, pagamento e horário de cada pedido.", "Anote tudo numa lista simples: nome, sabor, quantidade e entrega."]}, {"t": "Dia 4 — Compre só o necessário", "itens": ["Compre ingredientes dos pedidos confirmados e guarde notas.", "Confira validade, preço por quilo/litro e espaço no congelador.", "Evite estoque grande no começo: giro pequeno ensina mais que compra grande."]}, {"t": "Dia 5 — Produza com medida exata", "itens": ["Higienize mãos, bancada e utensílios.", "Pese tudo, bata a base, acrescente sabor e prove com colher limpa.", "Encha 120 ml por saquinho, amarre firme, etiquete sabor e data.", "Congele deitado por 8 a 12 horas, sem apertar."]}, {"t": "Dia 6 — Entregue com capricho", "itens": ["Avise que está pronto e confirme retirada ou entrega.", "Use caixa térmica com gelo reutilizável se for transportar.", "Receba pagamento combinado e anote cada venda.", "Entregue limpo, etiquetado e com obrigada sincero."]}, {"t": "Dia 7 — Olhe os números e decida", "itens": ["Some quanto vendeu, quanto gastou e quanto sobrou.", "Anote sabor que mais saiu e comentários das clientes.", "Mande pós-venda e peça opinião sem insistir.", "Decida próxima produção: repetir vencedor, ajustar preço ou trocar sabor fraco."]}, {"t": "Se ninguém pedir no primeiro dia", "itens": ["Confira se preço, foto e forma de pedir estavam claros.", "Mostre para pessoas próximas antes de concluir que não vende.", "Troque foto e horário de postagem.", "Não baixe preço no desespero sem refazer a conta."]}]}, {"nome": "Guia Instagram Profissional", "desc": "Perfil, destaques, foto, stories e publicações para gerar pedido.", "cor": "#9b4a7a", "acao": "Voltar aos bônus", "ic": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M17.2 6.8h.01\"/>", "secoes": [{"t": "Perfil que vende em 5 segundos", "itens": ["Foto de perfil limpa: seu rosto sorrindo ou logo simples e legível.", "Nome pesquisável: Dindin Gourmet + seu bairro ou cidade.", "Bio direta: sabores, tamanho, encomenda pelo WhatsApp e bairro.", "Link do WhatsApp funcionando. Teste clicando como cliente.", "Conta profissional para ver alcance e cliques, sem comprar seguidor."]}, {"t": "Bio pronta para adaptar", "modelo": {"titulo": "Copie e troque os colchetes", "texto": "Dindin gourmet cremoso | 120 ml\nFeito em casa em [bairro/cidade]\nEncomendas pelo WhatsApp\nRetirada ou entrega combinada"}}, {"t": "Destaques que respondem sozinhos", "itens": ["Cardápio: sabores e preço atualizados.", "Como pedir: passo a passo e horário.", "Bastidores: produção limpa, medida e congelamento.", "Clientes: só com autorização de quem comprou.", "Dúvidas: pagamento, entrega, tamanho e conservação."]}, {"t": "Ideias de publicação da semana", "itens": ["Segunda: bastidor pesando ingredientes e mostrando medida exata.", "Terça: sabor do dia cortado, mostrando cremosidade.", "Quarta: enquete nos stories entre dois sabores.", "Quinta: cardápio e abertura de encomendas.", "Sexta: lembrete de pedidos para o fim de semana.", "Sábado: entrega com capricho, sem expor cliente sem permissão.", "Domingo: agradecimento e próximo sabor que vem aí."]}, {"t": "Stories que geram resposta", "itens": ["Foto real do produto com preço e botão de mensagem.", "Enquete simples: morango ou maracujá?", "Caixinha: qual sabor você quer na próxima produção?", "Contagem de encomendas só se for verdadeira.", "Reposte elogio apenas com autorização."]}, {"t": "Legenda pronta", "modelo": {"titulo": "Copie e troque os colchetes", "texto": "Hoje tem dindin gourmet cremosinho, feito com medida certa e muito capricho.\nSabores: [lista] — [R$ X,XX] cada, 120 ml.\nQuer separar o seu? Chama no WhatsApp pelo link da bio.\nRetirada em [bairro] ou entrega combinada."}}, {"t": "Erros que afastam cliente", "itens": ["Perfil sem preço, sem bairro e sem link de pedido.", "Foto escura, fundo bagunçado ou produto sem etiqueta.", "Promessa exagerada de renda ou resultado.", "Copiar foto e texto de outra vendedora.", "Postar uma vez e sumir por semanas."]}]}, {"nome": "Guia WhatsApp Profissional", "desc": "Business, catálogo, status, respostas rápidas e mensagens prontas.", "cor": "#2f7a4d", "acao": "Voltar aos bônus", "ic": "<path d=\"M21 12a9 9 0 1 1-16.6 4.4L3 21l4.7-1.3A9 9 0 0 1 21 12Z\"/><path d=\"M9 9.5c.5 2.5 3 5 5.5 5.5l1.5-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.5C10 16.5 7.5 14 7.5 8.5c0-1.5 1-2.7 2.5-3l1 2.5L9.5 9.5Z\"/>", "secoes": [{"t": "WhatsApp que passa confiança", "itens": ["Use WhatsApp Business com nome claro, foto limpa e descrição curta.", "Informe bairro, horário de atendimento e como funciona retirada/entrega.", "Catálogo com foto real, sabor, tamanho de 120 ml e preço.", "Mensagem de ausência educada fora do horário.", "Etiquetas: novo pedido, aguardando pagamento, produzir, entregar, cliente fiel."]}, {"t": "Status que gera pedido", "itens": ["Foto real com sabor, preço e “chama aqui”.", "Bastidor limpo da produção e do congelamento.", "Aviso de encomendas abertas com dia e horário limite verdadeiros.", "Não poste o dia inteiro sem parar: qualidade vale mais que insistência."]}, {"t": "Respostas rápidas para salvar", "itens": ["Cardápio e preço.", "Como pedir e prazo.", "Formas de pagamento.", "Retirada e entrega combinada.", "Conservação: manter congelado e consumir sem recongelar."]}, {"t": "Mensagem de abertura de encomendas", "modelo": {"titulo": "Copie e troque os colchetes", "texto": "Oi! Abri encomendas de dindin gourmet para [dia].\nSabores: [lista], 120 ml, [R$ X,XX] cada.\nQuer que eu separe quantos para você? Retirada em [bairro] ou entrega combinada."}}, {"t": "Mensagem de confirmação", "modelo": {"titulo": "Confirme antes de produzir", "texto": "Pedido confirmado: [quantidade] dindin de [sabor], total de [R$ X,XX].\nEntrega/retirada: [dia e horário]. Pagamento: [forma combinada].\nQualquer mudança, me avisa por aqui. Obrigada!"}}, {"t": "Mensagem de pronto para entregar", "modelo": {"titulo": "Aviso de entrega", "texto": "Oi, [nome]! Seu dindin já está pronto e bem congelado.\nPode retirar em [local] às [horário] ou combinamos a entrega.\nObrigada pela confiança!"}}, {"t": "Mensagem de pós-venda", "modelo": {"titulo": "Depois da entrega", "texto": "Oi, [nome]! Passando para saber se você gostou do dindin de [sabor].\nSua opinião me ajuda a melhorar. Se quiser, na próxima produção eu te aviso dos sabores.\nObrigada por comprar de quem faz em casa."}}, {"t": "Cuidados profissionais", "itens": ["Não envie spam nem adicione cliente em grupo sem permissão.", "Confirme pedido por escrito para evitar troca de sabor e quantidade.", "Combine pagamento e entrega antes de produzir encomenda grande.", "Responda com educação, mesmo quando a pessoa só perguntar preço.", "Guarde lista de clientes que autorizaram receber aviso."]}]}];
+
+/* aprofundamento final dos bonus */
+BONUS[0].secoes.push(
+ {t:'Checklist antes de aceitar encomenda grande',itens:['Recalcule com preço atual dos ingredientes, não com preço antigo.','Some transporte, taxa de cartão e possíveis perdas.','Confirme se há espaço no congelador e tempo de congelamento.','Peça sinal ou pagamento combinado quando a encomenda for grande.','Não aceite prazo que obrigue entregar mole ou sem etiqueta.']},
+ {t:'Leitura profissional do resultado',p:'Margem alta com preço fora da realidade da cidade pode significar venda zero. Margem baixa com volume também pode cansar sem sobrar. O ponto profissional é equilíbrio: preço que a cliente entende, custo controlado e sobra que paga seu tempo.'});
+BONUS[1].secoes.push(
+ {t:'Rotina de divulgação da semana',itens:['Um dia para bastidor e medida exata.','Um dia para sabor cortado mostrando cremosidade.','Um dia para enquete e escolha da próxima produção.','Um dia para abrir encomendas com prazo verdadeiro.','Um dia para agradecer, mostrar entrega e convidar para a próxima.']},
+ {t:'Etiqueta profissional',p:'Etiqueta legível com sabor, data de produção e nome da sua marca. Se vender para comércio ou encomenda maior, acrescente contato e orientação simples: manter congelado.'});
+BONUS[2].secoes.push(
+ {t:'Controle simples de pedidos',itens:['Nome e WhatsApp da cliente.','Sabor, quantidade, valor total e pagamento.','Dia e horário de retirada ou entrega.','Status: aguardando, produzindo, congelando, pronto, entregue.','Observação: alergia, preferência ou indicação de outra cliente.']},
+ {t:'Depois da primeira venda',p:'Não aumente tudo de uma vez. Repita o sabor vencedor, ajuste um ponto por produção e só amplie cardápio quando a conta e a entrega estiverem sob controle.'});
+BONUS[3].secoes.push(
+ {t:'Foto e vídeo simples com celular',itens:['Limpe a lente antes de fotografar.','Use luz de janela e fundo limpo.','Mostre mão segurando, corte e textura, sem exagerar no filtro.','Vídeo curto: pesar, bater, encher, amarrar, etiquetar e congelar.','Legenda curta com sabor, preço e chamada para WhatsApp.']},
+ {t:'Constância sem se escravizar',p:'Três publicações boas por semana valem mais que postar todo dia sem preço, sem foto boa e sem chamada para pedido. Produza conteúdo enquanto produz dindin.'});
+BONUS[4].secoes.push(
+ {t:'Organização de clientes',itens:['Etiquete clientes por status do pedido.','Anote sabor preferido de quem já comprou.','Avise novidade só para quem autorizou.','Separe conversa pessoal de atendimento quando o volume crescer.','Faça backup das conversas importantes e da lista de clientes.']},
+ {t:'Quando a cliente some',p:'Espere, não insista várias vezes. Uma mensagem educada de lembrete basta. Profissionalismo também é respeitar o tempo de quem ainda não decidiu.'});
+
 $('bonusLista').innerHTML=BONUS.map((b,i)=>
  `<button class="bonus-card" style="animation-delay:${i*60}ms" onclick="abrirBonus(${i})">
     <span class="bonus-ic" style="background:${b.cor}"><svg viewBox="0 0 24 24">${b.ic}</svg></span>
@@ -826,11 +882,11 @@ function abrirBonus(i){
   $('bNome').textContent=bonusAtual.nome;
   $('bDesc').textContent=bonusAtual.desc;
   $('bItens').innerHTML=(bonusAtual.secoes||[]).map(sec=>{
-    let h='<h3>'+sec.t+'</h3>';
+    let h='<section><h3>'+sec.t+'</h3>';
     if(sec.p)h+='<p>'+sec.p+'</p>';
     if(sec.itens)h+='<div class="check">'+listaCheck(sec.itens,'bonus')+'</div>';
     if(sec.modelo)h+='<div class="modelo"><b>'+sec.modelo.titulo+'</b><span>'+sec.modelo.texto+'</span><br><button class="copiar" onclick="copiarModelo(this)">Copiar mensagem</button></div>';
-    return h;
+    return h+'</section>';
   }).join('');
   ligarChecks($('detalheBonus'));
   $('bAcao').textContent=bonusAtual.acao;
