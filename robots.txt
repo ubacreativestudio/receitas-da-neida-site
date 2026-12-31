@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /metodoprimeiraproducao/
+Disallow: /previa-primeira-producao/
+Disallow: /calculadoradaneida/
+Disallow: /api/
 
 Sitemap: https://www.receitasdaneida.com.br/sitemap.xml

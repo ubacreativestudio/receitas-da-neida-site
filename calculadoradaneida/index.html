@@ -1,294 +1,48 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Calculadora de Lucro da Neida — Método Dindin Certo</title>
-<meta name="description" content="Calcule custo, preço e resultado estimado das receitas da Neida com os preços da sua cidade.">
-<link rel="icon" href="https://www.receitasdaneida.com.br/img/favicon-neida-branco-32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--brown:#3B2314;--gold:#E9B949;--cream:#FAF3E7;--terra:#C05621;--green:#4F7A54;--green-d:#3c6242;--line:#e7d9c6;--mut:#7a6552}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-size:18px;margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--cream);color:var(--brown)}
-h1,h2,h3{font-family:Fraunces,serif;line-height:1.12;margin:0}
-.top{background:var(--brown);color:#fff;padding:14px 16px 0}
-.topin{max-width:880px;margin:auto}
-.brand{display:flex;align-items:center;gap:12px}.brand img{height:48px;width:150px;object-fit:contain;background:#fff;border-radius:12px;padding:4px;flex:none}
-.brand b{font-size:17px}.brand span{display:block;font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.06em}
-.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:center;padding:20px 0 26px}
-.hero h1{font-size:clamp(30px,6vw,46px)}.hero h1 em{color:var(--gold);font-style:normal}
-.hero p{color:#f3e7d7;font-size:16px;line-height:1.55;margin:12px 0 0}
-.hero img{width:100%;border-radius:20px;aspect-ratio:4/3;object-fit:cover;border:3px solid #ffffff33}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pill{background:#ffffff1c;border:1px solid #ffffff38;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:700}
-nav.steps{position:sticky;top:0;z-index:20;background:#fffdf8f2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.stepsin{max-width:880px;margin:auto;display:flex;gap:4px;padding:8px 10px;overflow-x:auto}
-.stepbtn{flex:1;min-width:64px;border:0;background:transparent;font:inherit;font-weight:800;font-size:12.5px;color:var(--mut);padding:8px 4px;border-radius:12px;cursor:pointer}
-.stepbtn i{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#eadfc9;color:var(--brown);align-items:center;justify-content:center;font-style:normal;margin-right:5px}
-.stepbtn.on{color:var(--brown);background:#f7ecd7}.stepbtn.on i{background:var(--gold)}
-.stepbtn.done i{background:var(--green);color:#fff}
-main{max-width:880px;margin:auto;padding:18px 14px 110px}
-section{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 18px;margin:16px 0;box-shadow:0 4px 20px #3b23140d;scroll-margin-top:74px}
-.kicker{color:var(--terra);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-section h2{font-size:27px;margin:5px 0 6px}.sub{font-size:17px;color:var(--mut);line-height:1.6;margin:0 0 16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{border:2px solid var(--line);border-radius:18px;padding:16px;background:#fffdf8;text-align:left;font:inherit;color:inherit;width:100%}
-button.card{cursor:pointer}button.card.sel{border-color:var(--green);background:#f1f7f0;box-shadow:0 0 0 3px #4f7a5426}
-.card h3{font-size:20px}.card p{color:var(--mut);font-size:16px;line-height:1.5;margin:7px 0}
-.tag{display:inline-block;background:var(--green);color:#fff;border-radius:99px;padding:4px 10px;font-size:11.5px;font-weight:800}
-.tag.soon{background:#eadfc9;color:var(--brown)}
-.card.off{opacity:.62}
-.recipes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.recipe{padding:14px}.recipe h3{font-size:17px;font-family:"Plus Jakarta Sans";font-weight:800}
-.recipe small{color:var(--mut);font-weight:600}
-.check{float:right;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
-.sel .check{background:var(--green);border-color:var(--green)}
-.meter{height:12px;background:#f0e3cd;border-radius:99px;overflow:hidden;margin:8px 0}
-.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:99px;transition:width .3s}
-.hint{background:#fdf4df;border:1px solid #efd9a7;border-radius:14px;padding:13px 15px;line-height:1.55;font-size:14.5px}
-.ing{border:1.5px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;background:#fffdf8}
-.ing.ok{border-color:#bcd2be}.inghead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.inghead b{font-size:16.5px}.used{background:var(--brown);color:#fff;border-radius:99px;padding:5px 11px;font-weight:800;font-size:13px;white-space:nowrap}
-.inggrid{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:9px;margin-top:12px}
-label{display:block;font-weight:800;font-size:15px;margin:0 0 6px}
-input,select{width:100%;min-height:62px;font:inherit;font-size:19px;font-weight:700;border:2px solid #dccbb2;border-radius:13px;padding:10px;background:#fff;color:var(--brown)}
-input:focus,select:focus{outline:3px solid #e9b94966;border-color:var(--gold)}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
-.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;color:var(--brown)}
-.chip:active{background:#f7ecd7}
-.costline{display:flex;justify-content:space-between;align-items:center;margin-top:12px;background:#f1f7f0;border-radius:12px;padding:10px 13px;font-weight:700}
-.costline b{color:var(--green-d);font-size:18px}.costline.empty{background:#faf3e7;color:var(--mut)}
-.sharebar{height:7px;background:#eee0c9;border-radius:99px;margin-top:9px;overflow:hidden}.sharebar i{display:block;height:100%;background:var(--gold)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.field{margin:12px 0}.field small{color:var(--mut);display:block;margin-top:5px;line-height:1.45}
-.toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;background:#fffdf8}
-.toggle b{font-size:15.5px}.toggle p{margin:3px 0 0;color:var(--mut);font-size:13.5px;line-height:1.45}
-.switch{position:relative;width:58px;height:34px;flex:none}.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
-.switch i{position:absolute;inset:0;background:#d9c8ae;border-radius:99px;transition:.2s}.switch i:after{content:"";position:absolute;width:26px;height:26px;background:#fff;border-radius:50%;top:4px;left:4px;transition:.2s;box-shadow:0 2px 6px #0003}
-.switch input:checked+i{background:var(--green)}.switch input:checked+i:after{left:28px}
-.subfields{display:none}.subfields.show{display:grid}
-input[type=range]{min-height:34px;padding:0;accent-color:var(--green);border:0}
-.bigresult{background:var(--brown);color:#fff;border-radius:20px;padding:20px;text-align:center}
-.bigresult small{color:var(--gold);font-weight:800;letter-spacing:.07em}
-.bigresult .val{font-family:Fraunces;font-size:46px;font-weight:900;line-height:1.1}
-.bigresult p{color:#f3e7d7;margin:6px 0 0;line-height:1.5}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:13px}
-.kpi{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:#fffdf8}
-.kpi small{color:var(--mut);font-weight:800;display:block}.kpi b{font-size:22px;display:block;margin-top:4px}
-.kpi.good b{color:var(--green-d)}.kpi.bad b{color:var(--terra)}
-.comp{display:flex;height:20px;border-radius:99px;overflow:hidden;margin:10px 0 6px;background:#f0e3cd}
-.comp i{display:block;height:100%}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:700;color:var(--mut)}
-.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
-table{width:100%;border-collapse:collapse;margin-top:10px}th,td{padding:11px 8px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
-tr.hl td{background:#f1f7f0;font-weight:800}
-.warn{background:#fff0e6;border:1.5px solid #f0c3a5;color:#7c3410;border-radius:14px;padding:14px;line-height:1.55;font-weight:700;margin-top:13px}
-.good{background:#eef6ee;border:1.5px solid #bcd2be;color:#2f5234;border-radius:14px;padding:14px;line-height:1.55;font-weight:700;margin-top:13px}
-.btn{width:100%;min-height:68px;border:0;border-radius:16px;background:var(--green);color:#fff;font:inherit;font-size:19px;font-weight:800;cursor:pointer;margin-top:14px}
-.btn.gold{background:var(--gold);color:var(--brown)}.btn.ghost{background:#fff;color:var(--brown);border:2px solid var(--line)}
-.stickybar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#3b2314f5;color:#fff;padding:11px 16px calc(11px + env(safe-area-inset-bottom))}
-.stickyin{max-width:880px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.stickybar small{color:var(--gold);font-weight:800;display:block;font-size:11px;letter-spacing:.06em}
-.stickybar b{font-size:21px}.stickybar a{background:var(--gold);color:var(--brown);font-weight:800;text-decoration:none;border-radius:12px;padding:13px 16px;white-space:nowrap}
-footer{text-align:center;color:var(--mut);font-size:13px;line-height:1.6;padding:8px 16px 30px}
-.report{display:none}
-@media(max-width:640px){.hero{grid-template-columns:1fr}.hero img{aspect-ratio:16/9}.grid,.recipes{grid-template-columns:1fr}.inggrid{grid-template-columns:1fr 1fr}.inggrid .pricef{grid-column:1/-1}section{padding:19px 14px}.kpis{grid-template-columns:1fr 1fr}}
-@media print{nav.steps,.stickybar,.btn,.chips,footer{display:none!important}body{background:#fff}main{padding:0}section{box-shadow:none;break-inside:avoid}.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-</style></head><body>
-<header class="top"><div class="topin">
-<div class="brand"><img src="../img/dindin/logo-neida.webp" alt="Receitas da Neida"><div><span>MÉTODO DINDIN CERTO</span><b>Calculadora de Lucro da Neida</b></div></div>
-<div class="hero"><div>
-<h1>Saiba quanto custa, quanto cobrar e <em>quanto sobra</em> em cada receita.</h1>
-<p>É simples, em 5 passos: escolha o produto, escolha a receita e coloque os preços que <b>você</b> paga na sua cidade. Nós fazemos todas as contas para você.</p><p><b>Sem pressa:</b> pode errar e corrigir quantas vezes quiser. Seus valores ficam salvos neste celular.</p>
-<div class="pills"><span class="pill">✓ Medida exata da receita oficial</span><span class="pill">✓ Preços da sua realidade</span><span class="pill">✓ Resultado na hora</span><span class="pill">✓ Relatório em PDF</span></div>
-</div><img src="../img/dindin/hero-dindins-640.webp" alt="Dindins gourmet da Neida" loading="lazy" decoding="async"></div>
-</div></header>
-
-<nav class="steps"><div class="stepsin" id="stepsnav"></div></nav>
-
-<main>
-<section id="s1"><div class="kicker">Passo 1 de 5</div><h2>Qual produto você vai vender?</h2>
-<p class="sub">Comece pelo produto que você comprou. Novos produtos da Neida entram aqui conforme forem lançados.</p>
-<div class="grid" id="products"></div>
-<button class="btn" onclick="go('s2')">Continuar para a receita →</button></section>
-
-<section id="s2"><div class="kicker">Passo 2 de 5</div><h2>Qual receita você vai fazer?</h2>
-<p class="sub" id="recipeSub">Receitas oficiais do Dindin Gourmet que Vende. Lote de referência: <b>10 unidades de 120 g</b> (1.200 g no total).</p>
-<div class="recipes" id="recipes"></div>
-<button class="btn" onclick="go('s3')">Preencher os ingredientes →</button></section>
-
-<section id="s3"><div class="kicker">Passo 3 de 5</div><h2>Quanto você pagou em cada ingrediente?</h2>
-<p class="sub">Para cada item da receita <b id="curRecipe"></b>, informe o tamanho da embalagem que você comprou e o preço que pagou. A calculadora descobre sozinha quanto custa só a quantidade usada.</p>
-<div class="hint">💡 <b>Exemplo:</b> você comprou 1 kg de leite em pó por R$ 20,00 e a receita usa 80 g. O custo no lote é só <b>R$ 1,60</b> — a conta é automática.</div>
-<p style="font-weight:800;margin:16px 0 0" id="fillLabel"></p><div class="meter"><i id="fillBar" style="width:0%"></i></div>
-<div id="items"></div>
-<button class="btn" onclick="go('s4')">Continuar para os outros custos →</button></section>
-
-<section id="s4"><div class="kicker">Passo 4 de 5</div><h2>Embalagens e outras despesas</h2>
-<p class="sub">Só o que faz parte da sua realidade. O que você não usa, deixe desligado.</p>
-<h3 style="font-size:20px;margin-bottom:4px">Embalagem</h3>
-<div class="row">
-<div class="field"><label>Saquinhos: pacote com quantos?</label><input id="bagQty" inputmode="numeric" placeholder="Ex.: 100"></div>
-<div class="field"><label>Preço do pacote de saquinhos (R$)</label><input id="bagPrice" inputmode="decimal" placeholder="Ex.: 8,00"></div>
-</div>
-<div class="toggle"><div><b>Uso etiqueta ou selo</b><p>Deixe desligado se você não usa.</p></div><label class="switch"><input type="checkbox" id="useLabel"><i></i></label></div>
-<div class="row subfields" id="labelFields">
-<div class="field"><label>Etiquetas: pacote com quantas?</label><input id="labelQty" inputmode="numeric" placeholder="Ex.: 50"></div>
-<div class="field"><label>Preço do pacote de etiquetas (R$)</label><input id="labelPrice" inputmode="decimal" placeholder="Ex.: 12,00"></div>
-</div>
-<h3 style="font-size:20px;margin:18px 0 4px">Outros gastos do lote — só se você tiver <small style="font-family:inherit;color:var(--mut);font-size:13px">(opcional, mas deixa a conta mais verdadeira)</small></h3>
-<div id="extrasBox"></div>
-<h3 style="font-size:20px;margin:18px 0 4px">Rendimento e preço de venda</h3>
-<div class="row">
-<div class="field"><label>Unidades que o lote rendeu</label><input id="yieldQty" inputmode="numeric" value="10"><small>Se rendeu menos que 10, ajuste — o custo por unidade muda.</small></div>
-<div class="field"><label>Unidades que você pretende vender</label><input id="soldQty" inputmode="numeric" value="10"><small>Nem tudo que produz é vendido. Seja honesta aqui.</small></div>
-</div>
-<div class="field"><label>Preço de venda por unidade: <span id="priceShow"></span></label>
-<input type="range" id="priceRange" min="2" max="15" step="0.5" value="6">
-<div class="row"><input id="price" inputmode="decimal" value="6,00"><div class="chips" style="align-content:center" id="priceChips"></div></div></div>
-<div class="row">
-<div class="field"><label>Taxa de cartão ou aplicativo (%)</label><input id="feePct" inputmode="decimal" value="0"><small>Cartão, aplicativo ou comissão. Pix direto: 0.</small></div>
-<div class="field"><label>Quanto você quer que sobre (%)</label><input id="desiredMargin" inputmode="numeric" value="50"><small>Ex.: 50 quer dizer que metade do preço sobra para você.</small></div>
-</div>
-<button class="btn gold" onclick="go('s5')">Ver meu resultado →</button></section>
-
-<section id="s5"><div class="kicker">Passo 5 de 5</div><h2>Seu resultado</h2>
-<p class="sub" id="resultSub"></p>
-<div id="out"></div>
-<button class="btn" onclick="window.print()">📄 Salvar relatório em PDF</button>
-<button class="btn ghost" onclick="go('s3')">Revisar os valores</button>
-<p style="color:var(--mut);font-size:13.5px;line-height:1.6">Estimativa calculada com os custos que você informou. Faturamento não é lucro, e resultado estimado não é promessa de lucro ou de vendas. Se algum custo ficou de fora, o resultado real será menor.</p>
-</section>
-</main>
-<footer>RECEITAS DA NEIDA • @receitasdaneida<br>Receitas fáceis que viram renda.</footer>
-<div class="stickybar"><div class="stickyin"><div><small>CUSTO DE 1 DINDIN</small><b id="stickyCost">—</b></div><div style="text-align:right"><small>QUANTO SOBRA NO LOTE</small><b id="stickyResult">—</b></div><a href="#s5">Ver resultado</a></div></div>
-
-<script src="calc-core.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Calculadora da Neida | Receitas da Neida</title>
+<style>body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#FAF3E7;color:#3B2314;font-family:system-ui,sans-serif;padding:18px;box-sizing:border-box}.box{background:#fff;border:1px solid #e7d9c6;border-radius:22px;max-width:430px;width:100%;padding:28px 22px;box-shadow:0 8px 30px #3b23141f}img{height:56px;max-width:80%;object-fit:contain;display:block;margin:0 auto 10px}h1{font-family:Georgia,serif;font-size:27px;text-align:center;margin:0 0 8px}p{font-size:17px;line-height:1.55;color:#7a6552}label{display:block;font-weight:800;margin:14px 0 6px}input{width:100%;height:62px;font-size:19px;padding:0 14px;border:2px solid #e7d9c6;border-radius:14px;box-sizing:border-box}button{width:100%;min-height:68px;margin-top:18px;border:0;border-radius:16px;background:#4F7A54;color:#fff;font:inherit;font-size:19px;font-weight:800;cursor:pointer}button:disabled{opacity:.6}.link{background:none;color:#C05621;min-height:48px;font-size:16px;margin-top:6px;text-decoration:underline}.msg{font-size:16px;line-height:1.5;margin-top:14px;display:none}.msg.erro{display:block;color:#9c2b12}.msg.ok{display:block;color:#3c6242}</style>
+</head><body><main class="box">
+<img src="../img/logo-horizontal-480.webp" alt="Receitas da Neida">
+<h1>Calculadora da Neida</h1>
+<p>Entre com o e-mail da sua compra do <b>pacote Completo</b> e a senha que você criou. A calculadora é exclusiva do pacote Completo.</p>
+<form id="f"><label for="email">Seu e-mail</label>
+<input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="voce@exemplo.com">
+<label for="senha">Sua senha</label>
+<input id="senha" type="password" autocomplete="current-password" required placeholder="Sua senha">
+<button id="entrar" type="submit">Entrar na minha área</button>
+<button id="esqueci" type="button" class="link">Esqueci minha senha</button>
+<div id="msg" class="msg" role="status"></div></form></main>
+<script src="../calculadoradaneida/firebase-config.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-const money=v=>isFinite(v)?v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'—';
-const parse=v=>{const n=Number(String(v??'').replace(/\./g,'').replace(',','.'));return isFinite(n)?n:0};
-let flavor=0;
-const PRODUCTS=[
- {name:'Dindin Gourmet que Vende',desc:'10 sabores cremosos, lote de 10 unidades de 120 g, com medida exata.',tag:'Disponível para você',on:true},
- {name:'Bolos Caseiros Lucrativos',desc:'18 bolos + 7 coberturas com ficha de custo por receita.',tag:'Em breve',on:false},
- {name:'Pudins Lucrativos',desc:'12 receitas de pudins para vender por encomenda e fatia.',tag:'Em breve',on:false},
- {name:'Sobremesas que Vendem',desc:'50 sobremesas de travessa, pote e festa.',tag:'Em breve',on:false}];
-const EXTRAS=[['energia','Energia e gás','Um valor estimado por lote já ajuda.'],['agua','Água e limpeza','Produtos de limpeza e água do preparo.'],['mao','Minha mão de obra','Seu tempo vale dinheiro. Quanto vale fazer este lote?'],['perdas','Perdas e degustação','O que quebra, vaza ou vai para prova.'],['outros','Outras despesas','Transporte, entrega ou qualquer outro custo do lote.']];
-const STEPS=[['s1','Produto'],['s2','Receita'],['s3','Ingred.'],['s4','Custos'],['s5','Resultado']];
-$('stepsnav').innerHTML=STEPS.map((s,i)=>`<button class="stepbtn" data-s="${s[0]}" onclick="go('${s[0]}')"><i>${i+1}</i>${s[1]}</button>`).join('');
-function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
-$('products').innerHTML=PRODUCTS.map(p=>`<button class="card ${p.on?'sel':'off'}" ${p.on?'':'disabled'}><span class="tag ${p.on?'':'soon'}">${p.tag}</span><h3 style="margin-top:9px">${p.name}</h3><p>${p.desc}</p></button>`).join('');
-function renderRecipes(){
- $('recipes').innerHTML=NeidaCalc.RECIPES.map((r,i)=>`<button class="card recipe ${i===flavor?'sel':''}" onclick="pick(${i})"><span class="check">${i===flavor?'✓':''}</span><h3>${r.name}</h3><small>${r.items.length} ingredientes · lote 10 × 120 g</small></button>`).join('');
+(function(){
+var cfg=window.NEIDA_FIREBASE_CONFIG||{},msg=document.getElementById('msg'),btn=document.getElementById('entrar'),carregando=false;
+function show(t,ok){msg.textContent=t;msg.className='msg '+(ok?'ok':'erro')}
+function friendly(e){var c=(e&&e.code)||'';if(/invalid-credential|wrong-password|user-not-found/.test(c))return'E-mail ou senha não conferem. Confira se é o e-mail da compra do Completo e tente de novo. Se ainda não criou sua senha, toque em “Esqueci minha senha”.';if(/too-many-requests/.test(c))return'Muitas tentativas seguidas. Aguarde alguns minutos e tente de novo.';return'Não conseguimos entrar agora. Tente de novo em instantes.'}
+var V='https://www.gstatic.com/firebasejs/10.14.1/';
+Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js')]).then(function(mods){
+var app=mods[0].initializeApp(cfg),auth=mods[1].getAuth(app);auth.languageCode='pt-BR';
+mods[1].setPersistence(auth,mods[1].browserLocalPersistence).catch(function(){});
+function abrir(user){
+ if(carregando)return;carregando=true;btn.disabled=true;show('Conferindo seu acesso…',true);
+ user.getIdToken().then(function(tok){
+  return fetch('/api/app-content?app=calculadora',{headers:{Authorization:'Bearer '+tok},cache:'no-store'});
+ }).then(function(r){
+  if(r.status===403){carregando=false;btn.disabled=false;return mods[1].signOut(auth).then(function(){show('Não encontramos a compra do pacote Completo neste e-mail. Se você comprou agora, aguarde alguns minutos e tente de novo; se continuar, fale com o suporte: receitasdaneida@gmail.com')})}
+  if(!r.ok)throw new Error('http_'+r.status);
+  return r.text().then(function(html){document.open();document.write(html);document.close()});
+ }).catch(function(){carregando=false;btn.disabled=false;show('Não conseguimos carregar sua área agora. Confira sua internet e tente de novo.')});
 }
-function pick(i){save();flavor=i;renderRecipes();renderItems();restore();calc()}
-const PRESETS={g:[395,500,1000],ml:[200,1000,5000]};
-function renderItems(){
- const r=NeidaCalc.RECIPES[flavor];$('curRecipe').textContent=r.name;
- $('items').innerHTML=r.items.map((it,i)=>`
- <div class="ing" id="ing${i}">
-  <div class="inghead"><b>${it[0]}</b><span class="used">usa ${it[1]} ${it[2]}</span></div>
-  <div class="inggrid">
-   <div><label>Tamanho da embalagem que você comprou</label><input class="pack" data-i="${i}" inputmode="decimal" placeholder="Ex.: ${it[2]==='g'?'1000':'1000'}"></div>
-   <div><label>Unidade</label><select class="unit" data-i="${i}">${it[2]==='g'?'<option value="1">gramas (g)</option><option value="1000">quilos (kg)</option>':'<option value="1">mililitros (ml)</option><option value="1000">litros (L)</option>'}</select></div>
-   <div class="pricef"><label>Preço que você pagou por ela (R$)</label><input class="iprice" data-i="${i}" inputmode="decimal" placeholder="Ex.: 20,00"></div>
-  </div>
-  <div class="chips">${PRESETS[it[2]].map(p=>`<button class="chip" onclick="preset(${i},${p})">${p>=1000?(p/1000)+(it[2]==='g'?' kg':' L'):p+' '+it[2]}</button>`).join('')}</div>
-  <div class="costline empty" id="cost${i}"><span>Preencha para ver o custo</span><b>—</b></div>
-  <div class="sharebar"><i id="share${i}" style="width:0%"></i></div>
- </div>`).join('');
- bind();
-}
-function preset(i,v){document.querySelector(`.pack[data-i="${i}"]`).value=v;document.querySelector(`.unit[data-i="${i}"]`).value=1;calc();save()}
-$('extrasBox').innerHTML=EXTRAS.map(e=>`
- <div class="toggle"><div><b>${e[1]}</b><p>${e[2]}</p></div><label class="switch"><input type="checkbox" id="use_${e[0]}"><i></i></label></div>
- <div class="field subfields" id="f_${e[0]}"><label>Valor neste lote (R$)</label><input id="v_${e[0]}" inputmode="decimal" placeholder="Ex.: 3,00"></div>`).join('');
-$('priceChips').innerHTML=[5,6,7,8].map(p=>`<button class="chip" onclick="setPrice(${p})">${money(p)}</button>`).join('');
-function setPrice(p){$('price').value=p.toFixed(2).replace('.',',');$('priceRange').value=p;calc();save()}
-function bind(){document.querySelectorAll('input,select').forEach(e=>{e.oninput=()=>{syncToggles();calc();save()};e.onchange=()=>{syncToggles();calc();save()}})}
-function syncToggles(){
- $('labelFields').classList.toggle('show',$('useLabel').checked);
- EXTRAS.forEach(e=>$('f_'+e[0]).classList.toggle('show',$('use_'+e[0]).checked));
-}
-function collect(){
- const recipe=NeidaCalc.RECIPES[flavor];
- const items=recipe.items.map((it,i)=>({
-   name:it[0],used:it[1],
-   packSize:(parse(document.querySelector(`.pack[data-i="${i}"]`).value)||0)*(Number(document.querySelector(`.unit[data-i="${i}"]`).value)||1)||1,
-   packPrice:parse(document.querySelector(`.iprice[data-i="${i}"]`).value),
-   filled:parse(document.querySelector(`.pack[data-i="${i}"]`).value)>0&&parse(document.querySelector(`.iprice[data-i="${i}"]`).value)>0
- }));
- const y=Math.max(0,parse($('yieldQty').value));
- const bagC=parse($('bagQty').value)>0?parse($('bagPrice').value)/parse($('bagQty').value)*y:0;
- const labC=$('useLabel').checked&&parse($('labelQty').value)>0?parse($('labelPrice').value)/parse($('labelQty').value)*y:0;
- const extras=EXTRAS.reduce((s,e)=>s+($('use_'+e[0]).checked?parse($('v_'+e[0]).value):0),0);
- return {items,packaging:bagC+labC,extras,yieldQty:y,soldQty:parse($('soldQty').value),price:parse($('price').value),feePct:parse($('feePct').value),desiredMargin:parse($('desiredMargin').value)};
-}
-function calc(){
- const d=collect();const r=NeidaCalc.calculate(d);
- const filled=d.items.filter(i=>i.filled).length;
- $('fillLabel').textContent=`${filled} de ${d.items.length} ingredientes preenchidos`;
- $('fillBar').style.width=(d.items.length?filled/d.items.length*100:0)+'%';
- r.items.forEach((it,i)=>{
-   const el=$('cost'+i),ok=d.items[i].filled;
-   el.className='costline'+(ok?'':' empty');
-   el.innerHTML=ok?`<span>Custo de ${it.used} ${NeidaCalc.RECIPES[flavor].items[i][2]} neste lote</span><b>${money(it.cost)}</b>`:'<span>Preencha embalagem e preço</span><b>—</b>';
-   $('ing'+i).classList.toggle('ok',ok);
-   $('share'+i).style.width=(r.ingredients>0&&ok?it.cost/r.ingredients*100:0)+'%';
- });
- $('priceShow').textContent=money(d.price);
- if(document.activeElement!==$('priceRange'))$('priceRange').value=Math.min(15,Math.max(2,d.price||2));
- $('stickyCost').textContent=filled?money(r.unitCost):'—';
- $('stickyResult').textContent=filled?money(r.result):'—';
- $('resultSub').innerHTML=`<b>${NeidaCalc.RECIPES[flavor].name}</b> · lote de ${d.yieldQty||0} unidades · vendendo ${d.soldQty||0} a ${money(d.price)}`;
- const tot=r.batchCost||1;
- const pct=v=>Math.max(0,v/tot*100);
- const marginMsg=r.margin<0?`<div class="warn">⚠️ Neste preço você <b>não cobre os custos</b> informados. Suba o preço, reduza custos ou reveja o rendimento antes de vender.</div>`
-  :r.margin<25?`<div class="warn">⚠️ Margem apertada (${r.margin.toFixed(1)}%). Qualquer imprevisto come o resultado. Considere testar um preço maior.</div>`
-  :`<div class="good">✅ Margem de ${r.margin.toFixed(1)}% sobre o preço, com os custos informados. Confira se não ficou nenhum custo de fora.</div>`;
- const sugg=[30,40,50].map(m=>{const p=(m+d.feePct<100)?r.unitCost/(1-(m+d.feePct)/100):null;return `<tr class="${Math.abs(m-d.desiredMargin)<5?'hl':''}"><td>${m}% do preço</td><td>${p==null?'—':money(p)}</td></tr>`}).join('');
- $('out').innerHTML=`
- ${filled<d.items.length?`<div class="warn">Faltam ${d.items.length-filled} ingrediente(s) sem preço. O resultado abaixo está <b>incompleto</b> — volte ao passo 3 e preencha todos.</div>`:''}
- <div class="bigresult" style="margin-top:13px"><small>QUANTO CUSTA FAZER 1 DINDIN</small><div class="val">${money(r.unitCost)}</div>
- <p>Vendendo a ${money(d.price)}, sobram <b>${money(r.unitResult)}</b> por unidade antes de custos não informados.</p></div>
- <div class="kpis">
-  <div class="kpi"><small>Custo total do lote</small><b>${money(r.batchCost)}</b></div>
-  <div class="kpi"><small>Faturamento projetado (${d.soldQty||0} un.)</small><b>${money(r.revenue)}</b></div>
-  <div class="kpi ${r.result>=0?'good':'bad'}"><small>Quanto sobra no lote inteiro</small><b>${money(r.result)}</b></div>
-  <div class="kpi ${r.margin>=25?'good':r.margin<0?'bad':''}"><small>De cada R$ 10 vendidos, sobram</small><b>${money(r.margin/10)}</b></div>
-  <div class="kpi"><small>Acréscimo sobre o custo (markup)</small><b>${r.markup.toFixed(1)}%</b></div>
-  <div class="kpi"><small>Precisa vender pelo menos</small><b>${r.breakEven==null?'—':r.breakEven+' un.'}</b></div>
- </div>
- <h3 style="font-size:19px;margin-top:20px">Para onde vai o custo do lote</h3>
- <div class="comp"><i style="width:${pct(r.ingredients)}%;background:var(--gold)"></i><i style="width:${pct(r.packaging)}%;background:var(--terra)"></i><i style="width:${pct(r.extras)}%;background:var(--green)"></i></div>
- <div class="legend"><span><span class="dot" style="background:var(--gold)"></span>Ingredientes ${money(r.ingredients)}</span><span><span class="dot" style="background:var(--terra)"></span>Embalagens ${money(r.packaging)}</span><span><span class="dot" style="background:var(--green)"></span>Outras despesas ${money(r.extras)}</span></div>
- <h3 style="font-size:19px;margin-top:20px">Quanto cobrar para sobrar bem</h3>
- <table><tr><th>Se você quer que sobre</th><th>Cobre pelo menos</th></tr>${sugg}
- <tr class="hl"><td>O que você escolheu (${d.desiredMargin||0}%)</td><td>${r.suggestedPrice==null?'—':money(r.suggestedPrice)}</td></tr></table>
- ${marginMsg}
- <p style="color:var(--mut);font-size:13.5px;line-height:1.6"><b>Para entender:</b> se de cada R$ 10 vendidos sobram R$ 5, sua margem é de 50%. É esse número que mostra se o preço está bom.</p>`;
- // steps state
- document.querySelectorAll('.stepbtn').forEach((b,i)=>{
-   b.classList.toggle('done',i<2||(i===2&&filled===d.items.length));
- });
-}
-function save(){
- try{
-  const data={flavor,items:[...document.querySelectorAll('.pack')].map((e,i)=>[e.value,document.querySelector(`.unit[data-i="${i}"]`).value,document.querySelector(`.iprice[data-i="${i}"]`).value]),
-   fields:{}};['bagQty','bagPrice','labelQty','labelPrice','yieldQty','soldQty','price','feePct','desiredMargin'].forEach(id=>data.fields[id]=$(id).value);
-  data.useLabel=$('useLabel').checked;data.extras=EXTRAS.map(e=>[$('use_'+e[0]).checked,$('v_'+e[0]).value]);
-  localStorage.setItem('neida-calc-'+flavor,JSON.stringify(data));
- }catch(e){}
-}
-function restore(){
- try{const raw=localStorage.getItem('neida-calc-'+flavor);if(!raw)return;const d=JSON.parse(raw);
-  (d.items||[]).forEach((v,i)=>{const p=document.querySelector(`.pack[data-i="${i}"]`);if(!p)return;p.value=v[0];document.querySelector(`.unit[data-i="${i}"]`).value=v[1];document.querySelector(`.iprice[data-i="${i}"]`).value=v[2]});
-  Object.entries(d.fields||{}).forEach(([k,v])=>{if($(k))$(k).value=v});
-  $('useLabel').checked=!!d.useLabel;(d.extras||[]).forEach((v,i)=>{$('use_'+EXTRAS[i][0]).checked=!!v[0];$('v_'+EXTRAS[i][0]).value=v[1]});
-  syncToggles();
- }catch(e){}
-}
-$('priceRange').addEventListener('input',e=>{$('price').value=Number(e.target.value).toFixed(2).replace('.',',');calc();save()});
-renderRecipes();renderItems();restore();syncToggles();calc();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.stepbtn').forEach(b=>b.classList.toggle('on',b.dataset.s===e.target.id))}),{rootMargin:'-40% 0px -50% 0px'});
-STEPS.forEach(s=>io.observe($(s[0])));
-</script><script src="firebase-config.js?v=login1"></script><script src="auth-gate.js?v=login1"></script></body></html>
+mods[1].onAuthStateChanged(auth,function(user){if(user)abrir(user)});
+document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();btn.disabled=true;show('Entrando…',true);
+ mods[1].signInWithEmailAndPassword(auth,document.getElementById('email').value.trim().toLowerCase(),document.getElementById('senha').value)
+ .then(function(c){abrir(c.user)}).catch(function(e){show(friendly(e));btn.disabled=false})});
+document.getElementById('esqueci').addEventListener('click',function(){
+ var email=document.getElementById('email').value.trim().toLowerCase();
+ if(!email){show('Primeiro escreva seu e-mail no campo acima, depois toque em “Esqueci minha senha”.');return}
+ mods[1].sendPasswordResetEmail(auth,email).then(function(){show('Pronto! Enviamos um link para o seu e-mail para você criar uma nova senha. Se não achar, olhe também no spam/lixo eletrônico.',true)}).catch(function(e){show(friendly(e))})});
+}).catch(function(){show('Não conseguimos carregar o login agora. Confira sua internet e recarregue a página.')});
+})();
+</script></body></html>
