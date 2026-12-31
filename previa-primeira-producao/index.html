@@ -109,6 +109,73 @@ select:focus,input:focus{outline:3px solid rgba(233,185,73,.55);border-color:var
 .margem i{display:block;height:100%;background:linear-gradient(90deg,var(--verde),#8fbf6f);border-radius:99px;transition:width .55s cubic-bezier(.22,.9,.3,1)}
 .alerta{background:#fbe9dd;border:1.5px solid #eec3a6;color:#7c3a12;border-radius:14px;padding:12px 14px;margin-top:14px;line-height:1.45;font-weight:700;display:none}
 .alerta.mostra{display:block;animation:entra .3s both}
+
+/* calculadora detalhada (igual à Calculadora da Neida) */
+.calc-passos{display:flex;gap:6px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none;margin:0 -16px;padding-left:16px;padding-right:16px}
+.calc-passos::-webkit-scrollbar{display:none}
+.calc-passo{flex:0 0 auto;border:2px solid var(--linha);background:#fff;border-radius:999px;padding:9px 14px;font-weight:800;font-size:13.5px;color:#6d4c2f}
+.calc-passo i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#eadfc9;font-style:normal;margin-right:6px;font-size:12px}
+.calc-passo.feito i{background:var(--verde);color:#fff}
+.bloco{background:#fff;border:1.5px solid var(--linha);border-radius:22px;padding:18px;margin-top:16px;box-shadow:0 8px 20px rgba(59,35,20,.06);scroll-margin-top:76px}
+.bloco .passo-n{color:var(--terra);font-weight:900;font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+.bloco h2{margin:4px 0 6px}
+.bloco .sub{font-size:15px}
+.exemplo{background:#fdf4df;border:1px solid #efd9a7;border-radius:14px;padding:13px 15px;line-height:1.55;font-size:14.5px;margin-top:12px}
+.meter{height:12px;background:#f0e3cd;border-radius:99px;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--dourado),var(--verde));border-radius:99px;transition:width .3s}
+.ing{border:1.5px solid var(--linha);border-radius:18px;padding:15px;margin:12px 0;background:#fffdf8}
+.ing.ok{border-color:#bcd2be}
+.inghead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.inghead b{font-size:16.5px;text-transform:capitalize}
+.usa{background:var(--marrom);color:#fff;border-radius:99px;padding:5px 11px;font-weight:800;font-size:13px;white-space:nowrap}
+.inggrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.inggrid .cheio{grid-column:1/-1}
+.bloco label{font-weight:800;display:block;margin:0 0 7px;font-size:15px}
+.bloco input,.bloco select{width:100%;padding:15px;border:2px solid var(--linha);border-radius:14px;font-size:17px;background:var(--creme);font-family:inherit;color:var(--marrom);min-height:56px}
+.bloco input:focus,.bloco select:focus{outline:3px solid rgba(233,185,73,.55);border-color:var(--dourado)}
+.bloco small.ajuda{color:var(--suave);display:block;margin-top:5px;line-height:1.45;font-weight:600}
+.presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.preset{border:1.5px solid var(--linha);background:#fff;border-radius:99px;padding:8px 13px;font-size:13.5px;font-weight:800}
+.preset:active{background:#f7ecd7}
+.costline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;background:#eef4ea;border-radius:12px;padding:11px 13px;font-weight:700;font-size:14.5px}
+.costline b{color:#3c6242;font-size:18px;white-space:nowrap}
+.costline.vazio{background:var(--creme);color:var(--suave)}
+.sharebar{height:7px;background:#eee0c9;border-radius:99px;margin-top:9px;overflow:hidden}
+.sharebar i{display:block;height:100%;background:var(--dourado);transition:width .3s}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.campo{margin-top:14px}
+.alterna{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--linha);border-radius:16px;padding:14px;margin-top:12px;background:#fffdf8}
+.alterna b{font-size:15.5px}.alterna p{margin:3px 0 0;color:var(--suave);font-size:13.5px;line-height:1.45;font-weight:600}
+.switch{position:relative;width:58px;height:34px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2;padding:0;min-height:0}
+.switch i{position:absolute;inset:0;background:#d9c8ae;border-radius:99px;transition:.2s}
+.switch i:after{content:"";position:absolute;width:26px;height:26px;background:#fff;border-radius:50%;top:4px;left:4px;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.switch input:checked+i{background:var(--verde)}.switch input:checked+i:after{left:28px}
+.oculto{display:none!important}
+input[type=range]{accent-color:var(--verde);padding:0;min-height:38px;border:0;background:transparent}
+.grande-resultado{background:var(--marrom);color:#fff;border-radius:20px;padding:20px;text-align:center;margin-top:14px}
+.grande-resultado small{color:var(--dourado);font-weight:800;letter-spacing:.07em}
+.grande-resultado .val{font-family:Georgia,serif;font-size:44px;font-weight:900;line-height:1.1}
+.grande-resultado p{color:#f3e7d7;margin:6px 0 0;line-height:1.5}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:13px}
+.kpi{border:1.5px solid var(--linha);border-radius:16px;padding:14px;background:#fffdf8}
+.kpi small{color:var(--suave);font-weight:800;display:block;line-height:1.35}
+.kpi b{font-size:21px;display:block;margin-top:4px}
+.kpi.bom b{color:#3c6242}.kpi.ruim b{color:var(--terra)}
+.comp{display:flex;height:20px;border-radius:99px;overflow:hidden;margin:10px 0 6px;background:#f0e3cd}
+.comp i{display:block;height:100%}
+.legenda{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:700;color:var(--suave)}
+.ponto{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
+.bloco table{width:100%;border-collapse:collapse;margin-top:10px}
+.bloco th,.bloco td{padding:11px 8px;text-align:right;border-bottom:1px solid var(--linha)}
+.bloco th:first-child,.bloco td:first-child{text-align:left}
+.bloco tr.destaque-linha td{background:#eef4ea;font-weight:800}
+.aviso{background:#fff0e6;border:1.5px solid #f0c3a5;color:#7c3410;border-radius:14px;padding:14px;line-height:1.55;font-weight:700;margin-top:13px}
+.tudo-certo{background:#eef6ee;border:1.5px solid #bcd2be;color:#2f5234;border-radius:14px;padding:14px;line-height:1.55;font-weight:700;margin-top:13px}
+.resumo-fixo{position:sticky;bottom:86px;z-index:15;background:rgba(59,35,20,.97);color:#fff;border-radius:16px;padding:12px 16px;margin-top:16px;display:flex;justify-content:space-between;gap:12px;box-shadow:0 10px 24px rgba(59,35,20,.3)}
+.resumo-fixo small{color:var(--dourado);font-weight:800;display:block;font-size:10.5px;letter-spacing:.06em}
+.resumo-fixo b{font-size:19px}
+@media print{nav,.topo,.tela{display:none!important}#tela-calculadora{display:block!important}.calc-passos,.resumo-fixo,.cta{display:none!important}body{background:#fff}.app{box-shadow:none;max-width:none}}
 /* bônus */
 .bonus-lista{display:grid;gap:13px;margin-top:14px}
 .bonus-card{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--linha);border-radius:20px;padding:16px;box-shadow:0 6px 16px rgba(59,35,20,.06);transition:transform .18s;animation:sobe .45s both}
@@ -251,33 +318,77 @@ nav button.on svg{transform:translateY(-2px) scale(1.12)}
   <!-- CALCULADORA -->
   <section class="tela" id="tela-calculadora">
     <h1>Calculadora da Neida</h1>
-    <p class="sub">Preencha com os preços da <b>sua cidade</b> e saiba quanto sobra antes de comprar os ingredientes.</p>
-    <div class="painel">
-      <label for="cReceita">Receita</label>
-      <select id="cReceita"></select>
-      <label for="cIng">Quanto você gastou nos ingredientes (R$)</label>
-      <input id="cIng" type="number" inputmode="decimal" step="0.01" min="0" value="16">
-      <label for="cEmb">Saquinho e embalagem, por unidade (R$)</label>
-      <input id="cEmb" type="number" inputmode="decimal" step="0.01" min="0" value="0.30">
-      <label>Quantas unidades rende</label>
-      <div class="stepper">
-        <button type="button" data-step="cQtd:-1" aria-label="Diminuir unidades">−</button>
-        <input id="cQtd" type="number" inputmode="numeric" min="1" value="10">
-        <button type="button" data-step="cQtd:1" aria-label="Aumentar unidades">+</button>
-      </div>
-      <label>Preço de venda de cada um (R$)</label>
-      <div class="stepper">
-        <button type="button" data-step="cPreco:-0.5" aria-label="Diminuir preço">−</button>
-        <input id="cPreco" type="number" inputmode="decimal" step="0.50" min="0" value="5">
-        <button type="button" data-step="cPreco:0.5" aria-label="Aumentar preço">+</button>
-      </div>
-      <div class="resultado" id="cResultado"></div>
-      <div class="alerta" id="cAlerta">⚠️ Assim a conta não fecha. Aumente o preço de venda ou troque por um sabor de custo menor.</div>
+    <p class="sub">Saiba quanto custa, quanto cobrar e <b>quanto sobra</b> em cada receita. É simples, em 5 passos, com os preços que <b>você</b> paga na sua cidade. Sem pressa: pode errar e corrigir quantas vezes quiser — seus valores ficam salvos neste celular.</p>
+    <div class="calc-passos" id="calcPassos"></div>
+
+    <div class="bloco" id="calcS1">
+      <span class="passo-n">Passo 1 de 5</span><h2>Qual produto você vai vender?</h2>
+      <p class="sub">Você está no <b>Método Primeira Produção</b>: 40 receitas de dindin gourmet, produção de referência de <b>10 unidades de 120 ml</b>. Novos produtos da Neida entram aqui conforme forem lançados.</p>
+      <button class="cta verde" onclick="calcIr('calcS2')">Continuar para a receita →</button>
     </div>
+
+    <div class="bloco" id="calcS2">
+      <span class="passo-n">Passo 2 de 5</span><h2>Qual receita você vai fazer?</h2>
+      <p class="sub">Escolha um dos 40 sabores. Os ingredientes e as medidas exatas entram sozinhos no passo seguinte.</p>
+      <div class="campo"><label for="cReceita">Receita</label><select id="cReceita"></select></div>
+      <button class="cta verde" onclick="calcIr('calcS3')">Preencher os ingredientes →</button>
+    </div>
+
+    <div class="bloco" id="calcS3">
+      <span class="passo-n">Passo 3 de 5</span><h2>Quanto você pagou em cada ingrediente?</h2>
+      <p class="sub">Para cada item da receita <b id="cReceitaNome"></b>, informe o tamanho da embalagem que você comprou e o preço que pagou. A calculadora descobre sozinha quanto custa só a quantidade usada.</p>
+      <div class="exemplo">💡 <b>Exemplo:</b> você comprou 1 kg de leite em pó por R$ 20,00 e a receita usa 80 g. O custo na produção é só <b>R$ 1,60</b> — a conta é automática.</div>
+      <p style="font-weight:800;margin:16px 0 0" id="cPreenchidos"></p>
+      <div class="meter"><i id="cBarra" style="width:0%"></i></div>
+      <div id="cItens"></div>
+      <button class="cta verde" onclick="calcIr('calcS4')">Continuar para os outros custos →</button>
+    </div>
+
+    <div class="bloco" id="calcS4">
+      <span class="passo-n">Passo 4 de 5</span><h2>Embalagens e outras despesas</h2>
+      <p class="sub">Só o que faz parte da sua realidade. O que você não usa, deixe desligado.</p>
+      <h3 style="font-size:19px;margin:18px 0 0">Embalagem</h3>
+      <div class="dupla">
+        <div><label for="cSaqQtd">Saquinhos: pacote com quantos?</label><input id="cSaqQtd" inputmode="numeric" placeholder="Ex.: 100"></div>
+        <div><label for="cSaqPreco">Preço do pacote (R$)</label><input id="cSaqPreco" inputmode="decimal" placeholder="Ex.: 8,00"></div>
+      </div>
+      <div class="alterna"><div><b>Uso etiqueta ou selo</b><p>Deixe desligado se você não usa.</p></div><label class="switch"><input type="checkbox" id="cUsaEtiqueta"><i></i></label></div>
+      <div class="dupla oculto" id="cEtiquetaCampos">
+        <div><label for="cEtQtd">Etiquetas: pacote com quantas?</label><input id="cEtQtd" inputmode="numeric" placeholder="Ex.: 50"></div>
+        <div><label for="cEtPreco">Preço do pacote (R$)</label><input id="cEtPreco" inputmode="decimal" placeholder="Ex.: 12,00"></div>
+      </div>
+      <h3 style="font-size:19px;margin:20px 0 0">Outros gastos da produção <small style="color:var(--suave);font-size:13px">(opcional, mas deixa a conta mais verdadeira)</small></h3>
+      <div id="cExtras"></div>
+      <h3 style="font-size:19px;margin:20px 0 0">Rendimento e preço de venda</h3>
+      <div class="dupla">
+        <div><label for="cRendeu">Unidades que a produção rendeu</label><input id="cRendeu" inputmode="numeric" value="10"><small class="ajuda">Se rendeu menos que 10, ajuste — o custo por unidade muda.</small></div>
+        <div><label for="cVender">Unidades que você pretende vender</label><input id="cVender" inputmode="numeric" value="10"><small class="ajuda">Nem tudo que produz é vendido. Seja honesta aqui.</small></div>
+      </div>
+      <div class="campo"><label>Preço de venda por unidade: <span id="cPrecoMostra"></span></label>
+        <input type="range" id="cPrecoFaixa" min="2" max="15" step="0.5" value="6">
+        <div class="dupla" style="margin-top:4px"><input id="cPreco" inputmode="decimal" value="6,00"><div class="presets" id="cPrecoAtalhos" style="align-content:center;margin-top:0"></div></div>
+      </div>
+      <div class="dupla">
+        <div><label for="cTaxa">Taxa de cartão ou aplicativo (%)</label><input id="cTaxa" inputmode="decimal" value="0"><small class="ajuda">Cartão, aplicativo ou comissão. Pix direto: 0.</small></div>
+        <div><label for="cMargemDesejada">Quanto você quer que sobre (%)</label><input id="cMargemDesejada" inputmode="numeric" value="50"><small class="ajuda">Ex.: 50 quer dizer que metade do preço sobra para você.</small></div>
+      </div>
+      <button class="cta verde" onclick="calcIr('calcS5')">Ver meu resultado →</button>
+    </div>
+
+    <div class="bloco" id="calcS5">
+      <span class="passo-n">Passo 5 de 5</span><h2>Seu resultado</h2>
+      <p class="sub" id="cResultadoSub"></p>
+      <div id="cResultado"></div>
+      <button class="cta verde" onclick="window.print()">📄 Salvar relatório em PDF</button>
+      <button class="cta claro" onclick="calcIr('calcS3')">Revisar os valores</button>
+      <p style="color:var(--suave);font-size:13.5px;line-height:1.6;font-weight:600">Estimativa calculada com os custos que você informou. Faturamento não é lucro, e resultado estimado não é promessa de lucro ou de vendas. Se algum custo ficou de fora, o resultado real será menor.</p>
+    </div>
+
+    <div class="resumo-fixo"><div><small>CUSTO DE 1 DINDIN</small><b id="cFixoCusto">—</b></div><div style="text-align:right"><small>QUANTO SOBRA NA PRODUÇÃO</small><b id="cFixoSobra">—</b></div></div>
     <div class="dica"><b>Dica da Neida:</b> preço é regional. Veja quanto cobram na sua cidade e ajuste aqui até sobrar um valor que vale o seu trabalho.</div>
   </section>
 
-  <!-- BÔNUS -->
+<!-- BÔNUS -->
   <section class="tela" id="tela-bonus">
     <h1>Seus bônus</h1>
     <p class="sub">Tudo dentro do app, para você divulgar e receber a primeira encomenda sem vergonha.</p>
@@ -485,36 +596,162 @@ $('dVoltar').onclick=()=>fecharDetalhe('detalhe');
 $('dFav').onclick=e=>alternarFav(e,atual.id);
 $('dCalc').onclick=()=>{
   fecharDetalhe('detalhe');
-  $('cReceita').value=atual.id;$('cIng').value=atual.cost.toFixed(2);
-  calcular();irPara('calculadora');
+  abrirCalculadora(atual.id);
+  irPara('calculadora');
   toast('Conta de '+atual.name+' aberta 💰');
 };
 $('dProxima').onclick=()=>abrirReceita(atual.id%40+1);
 
-/* calculadora */
-const sel=$('cReceita');
-sel.innerHTML=R.map(r=>`<option value="${r.id}">${r.name}</option>`).join('');
-sel.onchange=()=>{const r=R.find(x=>x.id==sel.value);$('cIng').value=r.cost.toFixed(2);calcular()};
-document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{
-  const [id,delta]=b.dataset.step.split(':');const campo=$(id);
-  campo.value=Math.max(id==='cQtd'?1:0,(+campo.value||0)+(+delta)).toFixed(id==='cQtd'?0:2);
-  calcular();
-});
-function calcular(){
-  const ing=+$('cIng').value||0,emb=+$('cEmb').value||0;
-  const q=Math.max(1,+$('cQtd').value||1),preco=+$('cPreco').value||0;
-  const custoUn=ing/q+emb,sobraUn=preco-custoUn,total=sobraUn*q;
-  const margemPct=preco>0?Math.max(0,Math.min(100,sobraUn/preco*100)):0;
-  $('cResultado').innerHTML=
-   `<div class="linha"><span>Custo de cada dindin</span><b>${fmt(custoUn)}</b></div>
-    <div class="linha"><span>Vendendo a ${fmt(preco)}, sobram por unidade</span><b>${fmt(sobraUn)}</b></div>
-    <div class="linha grande"><span>Na produção de ${q}, sobram</span><b>${fmt(total)}</b></div>
-    <div class="margem"><i style="width:${margemPct}%"></i></div>
-    <div style="margin-top:8px;font-size:13.5px;opacity:.85">Margem de ${margemPct.toFixed(0)}% sobre o preço de venda</div>`;
-  $('cAlerta').classList.toggle('mostra',sobraUn<=0);
+/* calculadora detalhada — igual à Calculadora da Neida, para as 40 receitas */
+const EXTRAS=[['energia','Energia e gás','Um valor estimado por produção já ajuda.'],['agua','Água e limpeza','Produtos de limpeza e água do preparo.'],['mao','Minha mão de obra','Seu tempo vale dinheiro. Quanto vale fazer esta produção?'],['perdas','Perdas e degustação','O que quebra, vaza ou vai para prova.'],['outros','Outras despesas','Transporte, entrega ou qualquer outro custo da produção.']];
+const PASSOS_CALC=[['calcS1','Produto'],['calcS2','Receita'],['calcS3','Ingred.'],['calcS4','Custos'],['calcS5','Resultado']];
+$('calcPassos').innerHTML=PASSOS_CALC.map((p,i)=>`<button class="calc-passo" data-passo="${p[0]}" onclick="calcIr('${p[0]}')"><i>${i+1}</i>${p[1]}</button>`).join('');
+function calcIr(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+const numCalc=v=>{const n=Number(String(v??'').replace(/\./g,'').replace(',','.'));return isFinite(n)?n:0};
+let calcReceitaId=1;
+function ingredientesDe(r){
+  const base=[['Leite integral',500,'ml'],['Leite condensado',395,'g'],['Creme de leite',200,'g'],['Leite em pó (base)',40,'g']];
+  const sabor=r.ing.split(' + ').map(parte=>{
+    const m=parte.match(/(\d+(?:[.,]\d+)?)\s*(g|ml)\b/);
+    if(!m)return [parte.trim().charAt(0).toUpperCase()+parte.trim().slice(1),1,'un'];
+    let nome=parte.replace(/^\s*\d+(?:[.,]\d+)?\s*(g|ml)\s+(de\s+)?/,'').replace(/\(\s*\d+(?:[.,]\d+)?\s*(g|ml)\s*\)/,'').replace(/^\s*\d+\s+/,'').trim();
+    nome=nome.replace(/\s+/g,' ');nome=nome.charAt(0).toUpperCase()+nome.slice(1);
+    return [nome,Number(m[1].replace(',','.')),m[2]];
+  });
+  return base.concat(sabor);
 }
-['cIng','cEmb','cQtd','cPreco'].forEach(id=>$(id).addEventListener('input',calcular));
-calcular();
+const sel=$('cReceita');
+sel.innerHTML=R.map(r=>`<option value="${r.id}">${r.id}. ${r.name}</option>`).join('');
+$('cExtras').innerHTML=EXTRAS.map(e=>`
+  <div class="alterna"><div><b>${e[1]}</b><p>${e[2]}</p></div><label class="switch"><input type="checkbox" id="cUsa_${e[0]}"><i></i></label></div>
+  <div class="campo oculto" id="cCampo_${e[0]}"><label for="cValor_${e[0]}">Valor nesta produção (R$)</label><input id="cValor_${e[0]}" inputmode="decimal" placeholder="Ex.: 3,00"></div>`).join('');
+$('cPrecoAtalhos').innerHTML=[5,6,7,8].map(p=>`<button type="button" class="preset" onclick="calcPreco(${p})">${fmt(p)}</button>`).join('');
+function calcPreco(p){$('cPreco').value=p.toFixed(2).replace('.',',');$('cPrecoFaixa').value=p;calcular();calcSalvar()}
+function renderItensCalc(){
+  const r=R.find(x=>x.id===calcReceitaId);
+  $('cReceitaNome').textContent=r.name;
+  $('cItens').innerHTML=ingredientesDe(r).map((it,i)=>`
+  <div class="ing" id="cIng${i}">
+    <div class="inghead"><b>${it[0]}</b><span class="usa">usa ${it[1]} ${it[2]}</span></div>
+    <div class="inggrid">
+      <div><label>Tamanho da embalagem que você comprou</label><input class="cPacote" data-i="${i}" inputmode="decimal" placeholder="Ex.: 1000"></div>
+      <div><label>Unidade</label><select class="cUnidade" data-i="${i}">${it[2]==='g'?'<option value="1">gramas (g)</option><option value="1000">quilos (kg)</option>':it[2]==='ml'?'<option value="1">mililitros (ml)</option><option value="1000">litros (L)</option>':'<option value="1">unidades</option>'}</select></div>
+      <div class="cheio"><label>Preço que você pagou por ela (R$)</label><input class="cPrecoItem" data-i="${i}" inputmode="decimal" placeholder="Ex.: 20,00"></div>
+    </div>
+    <div class="presets">${(it[2]==='un'?[1,6,12]:[200,395,500,1000]).map(p=>`<button type="button" class="preset" onclick="calcPreset(${i},${p})">${p>=1000?'1 '+(it[2]==='g'?'kg':'L'):p+' '+it[2]}</button>`).join('')}</div>
+    <div class="costline vazio" id="cCusto${i}"><span>Preencha embalagem e preço</span><b>—</b></div>
+    <div class="sharebar"><i id="cShare${i}" style="width:0%"></i></div>
+  </div>`).join('');
+  ligarCalc();
+}
+function calcPreset(i,v){document.querySelector(`.cPacote[data-i="${i}"]`).value=v;document.querySelector(`.cUnidade[data-i="${i}"]`).value=1;calcular();calcSalvar()}
+function ligarCalc(){
+  document.querySelectorAll('#tela-calculadora input,#tela-calculadora select').forEach(e=>{
+    e.oninput=()=>{calcAlternas();calcular();calcSalvar()};
+    e.onchange=()=>{calcAlternas();calcular();calcSalvar()};
+  });
+}
+function calcAlternas(){
+  $('cEtiquetaCampos').classList.toggle('oculto',!$('cUsaEtiqueta').checked);
+  EXTRAS.forEach(e=>$('cCampo_'+e[0]).classList.toggle('oculto',!$('cUsa_'+e[0]).checked));
+}
+function abrirCalculadora(id){
+  calcSalvar();calcReceitaId=id;sel.value=id;renderItensCalc();calcRestaurar();calcAlternas();calcular();
+}
+sel.onchange=()=>abrirCalculadora(Number(sel.value));
+function coletarCalc(){
+  const r=R.find(x=>x.id===calcReceitaId);
+  const itens=ingredientesDe(r).map((it,i)=>{
+    const pacote=numCalc(document.querySelector(`.cPacote[data-i="${i}"]`).value);
+    const mult=Number(document.querySelector(`.cUnidade[data-i="${i}"]`).value)||1;
+    const preco=numCalc(document.querySelector(`.cPrecoItem[data-i="${i}"]`).value);
+    const preenchido=pacote>0&&preco>0;
+    return {nome:it[0],usa:it[1],un:it[2],preenchido,custo:preenchido?it[1]/(pacote*mult)*preco:0};
+  });
+  const rendeu=Math.max(0,numCalc($('cRendeu').value));
+  const saq=numCalc($('cSaqQtd').value)>0?numCalc($('cSaqPreco').value)/numCalc($('cSaqQtd').value)*rendeu:0;
+  const et=$('cUsaEtiqueta').checked&&numCalc($('cEtQtd').value)>0?numCalc($('cEtPreco').value)/numCalc($('cEtQtd').value)*rendeu:0;
+  const extras=EXTRAS.reduce((s,e)=>s+($('cUsa_'+e[0]).checked?numCalc($('cValor_'+e[0]).value):0),0);
+  return {itens,embalagem:saq+et,extras,rendeu,vender:numCalc($('cVender').value),preco:numCalc($('cPreco').value),taxa:numCalc($('cTaxa').value),margemDesejada:numCalc($('cMargemDesejada').value)};
+}
+function calcular(){
+  const d=coletarCalc();
+  const ingredientes=d.itens.reduce((s,i)=>s+i.custo,0);
+  const custoTotal=ingredientes+d.embalagem+d.extras;
+  const custoUn=d.rendeu>0?custoTotal/d.rendeu:0;
+  const precoLiquido=d.preco*(1-d.taxa/100);
+  const faturamento=d.preco*d.vender,taxas=faturamento*d.taxa/100;
+  const sobra=faturamento-taxas-custoTotal;
+  const sobraUn=precoLiquido-custoUn;
+  const margem=d.preco>0?sobraUn/d.preco*100:0;
+  const markup=custoUn>0?sobraUn/custoUn*100:0;
+  const minimo=precoLiquido>0?Math.ceil(custoTotal/precoLiquido):null;
+  const sugerido=(d.margemDesejada>=0&&d.margemDesejada+d.taxa<100)?custoUn/(1-(d.margemDesejada+d.taxa)/100):null;
+  const preenchidos=d.itens.filter(i=>i.preenchido).length;
+  $('cPreenchidos').textContent=`${preenchidos} de ${d.itens.length} ingredientes preenchidos`;
+  $('cBarra').style.width=(d.itens.length?preenchidos/d.itens.length*100:0)+'%';
+  d.itens.forEach((it,i)=>{
+    const el=$('cCusto'+i);
+    el.className='costline'+(it.preenchido?'':' vazio');
+    el.innerHTML=it.preenchido?`<span>Custo de ${it.usa} ${it.un} nesta produção</span><b>${fmt(it.custo)}</b>`:'<span>Preencha embalagem e preço</span><b>—</b>';
+    $('cIng'+i).classList.toggle('ok',it.preenchido);
+    $('cShare'+i).style.width=(ingredientes>0&&it.preenchido?it.custo/ingredientes*100:0)+'%';
+  });
+  $('cPrecoMostra').textContent=fmt(d.preco);
+  if(document.activeElement!==$('cPrecoFaixa'))$('cPrecoFaixa').value=Math.min(15,Math.max(2,d.preco||2));
+  $('cFixoCusto').textContent=preenchidos?fmt(custoUn):'—';
+  $('cFixoSobra').textContent=preenchidos?fmt(sobra):'—';
+  const r=R.find(x=>x.id===calcReceitaId);
+  $('cResultadoSub').innerHTML=`<b>${r.name}</b> · produção de ${d.rendeu||0} unidades · vendendo ${d.vender||0} a ${fmt(d.preco)}`;
+  const tot=custoTotal||1,pct=v=>Math.max(0,v/tot*100);
+  const avisoMargem=margem<0?`<div class="aviso">⚠️ Neste preço você <b>não cobre os custos</b> informados. Suba o preço, reduza custos ou reveja o rendimento antes de vender.</div>`
+    :margem<25?`<div class="aviso">⚠️ Margem apertada (${margem.toFixed(1)}%). Qualquer imprevisto come o resultado. Considere testar um preço maior.</div>`
+    :`<div class="tudo-certo">✅ Margem de ${margem.toFixed(1)}% sobre o preço, com os custos informados. Confira se não ficou nenhum custo de fora.</div>`;
+  const tabela=[30,40,50].map(m=>{const p=(m+d.taxa<100)?custoUn/(1-(m+d.taxa)/100):null;return `<tr class="${Math.abs(m-d.margemDesejada)<5?'destaque-linha':''}"><td>${m}% do preço</td><td>${p==null?'—':fmt(p)}</td></tr>`}).join('');
+  $('cResultado').innerHTML=`
+  ${preenchidos<d.itens.length?`<div class="aviso">Faltam ${d.itens.length-preenchidos} ingrediente(s) sem preço. O resultado abaixo está <b>incompleto</b> — volte ao passo 3 e preencha todos.</div>`:''}
+  <div class="grande-resultado"><small>QUANTO CUSTA FAZER 1 DINDIN</small><div class="val">${fmt(custoUn)}</div>
+  <p>Vendendo a ${fmt(d.preco)}, sobram <b>${fmt(sobraUn)}</b> por unidade antes de custos não informados.</p></div>
+  <div class="kpis">
+    <div class="kpi"><small>Custo total da produção</small><b>${fmt(custoTotal)}</b></div>
+    <div class="kpi"><small>Faturamento projetado (${d.vender||0} un.)</small><b>${fmt(faturamento)}</b></div>
+    <div class="kpi ${sobra>=0?'bom':'ruim'}"><small>Quanto sobra na produção inteira</small><b>${fmt(sobra)}</b></div>
+    <div class="kpi ${margem>=25?'bom':margem<0?'ruim':''}"><small>De cada R$ 10 vendidos, sobram</small><b>${fmt(margem/10)}</b></div>
+    <div class="kpi"><small>Acréscimo sobre o custo (markup)</small><b>${markup.toFixed(1)}%</b></div>
+    <div class="kpi"><small>Precisa vender pelo menos</small><b>${minimo==null?'—':minimo+' un.'}</b></div>
+  </div>
+  <h3 style="font-size:19px;margin-top:20px">Para onde vai o custo da produção</h3>
+  <div class="comp"><i style="width:${pct(ingredientes)}%;background:var(--dourado)"></i><i style="width:${pct(d.embalagem)}%;background:var(--terra)"></i><i style="width:${pct(d.extras)}%;background:var(--verde)"></i></div>
+  <div class="legenda"><span><span class="ponto" style="background:var(--dourado)"></span>Ingredientes ${fmt(ingredientes)}</span><span><span class="ponto" style="background:var(--terra)"></span>Embalagens ${fmt(d.embalagem)}</span><span><span class="ponto" style="background:var(--verde)"></span>Outras despesas ${fmt(d.extras)}</span></div>
+  <h3 style="font-size:19px;margin-top:20px">Quanto cobrar para sobrar bem</h3>
+  <table><tr><th>Se você quer que sobre</th><th>Cobre pelo menos</th></tr>${tabela}
+  <tr class="destaque-linha"><td>O que você escolheu (${d.margemDesejada||0}%)</td><td>${sugerido==null?'—':fmt(sugerido)}</td></tr></table>
+  ${avisoMargem}
+  <p style="color:var(--suave);font-size:13.5px;line-height:1.6;font-weight:600"><b>Para entender:</b> se de cada R$ 10 vendidos sobram R$ 5, sua margem é de 50%. É esse número que mostra se o preço está bom.</p>`;
+  document.querySelectorAll('.calc-passo').forEach((b,i)=>b.classList.toggle('feito',i<2||(i===2&&preenchidos===d.itens.length)));
+}
+const CAMPOS_CALC=['cSaqQtd','cSaqPreco','cEtQtd','cEtPreco','cRendeu','cVender','cPreco','cTaxa','cMargemDesejada'];
+function calcSalvar(){
+  try{
+    const dados={itens:[...document.querySelectorAll('.cPacote')].map((e,i)=>[e.value,document.querySelector(`.cUnidade[data-i="${i}"]`).value,document.querySelector(`.cPrecoItem[data-i="${i}"]`).value]),campos:{}};
+    CAMPOS_CALC.forEach(id=>dados.campos[id]=$(id).value);
+    dados.etiqueta=$('cUsaEtiqueta').checked;
+    dados.extras=EXTRAS.map(e=>[$('cUsa_'+e[0]).checked,$('cValor_'+e[0]).value]);
+    localStorage.setItem('neida-app-calc-'+calcReceitaId,JSON.stringify(dados));
+  }catch(e){}
+}
+function calcRestaurar(){
+  try{
+    const bruto=localStorage.getItem('neida-app-calc-'+calcReceitaId);if(!bruto)return;
+    const d=JSON.parse(bruto);
+    (d.itens||[]).forEach((v,i)=>{const p=document.querySelector(`.cPacote[data-i="${i}"]`);if(!p)return;p.value=v[0];document.querySelector(`.cUnidade[data-i="${i}"]`).value=v[1];document.querySelector(`.cPrecoItem[data-i="${i}"]`).value=v[2]});
+    Object.entries(d.campos||{}).forEach(([k,v])=>{if($(k))$(k).value=v});
+    $('cUsaEtiqueta').checked=!!d.etiqueta;
+    (d.extras||[]).forEach((v,i)=>{$('cUsa_'+EXTRAS[i][0]).checked=!!v[0];$('cValor_'+EXTRAS[i][0]).value=v[1]});
+  }catch(e){}
+}
+$('cPrecoFaixa').addEventListener('input',e=>{$('cPreco').value=Number(e.target.value).toFixed(2).replace('.',',');calcular();calcSalvar()});
+renderItensCalc();calcRestaurar();calcAlternas();calcular();
 
 /* bônus */
 const BONUS=[
