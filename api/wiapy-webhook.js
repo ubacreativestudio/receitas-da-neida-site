@@ -6,11 +6,11 @@
 //   WIAPY_WEBHOOK_TOKEN            token configurado no webhook da Wiapy
 //   WIAPY_COMPLETO_CHECKOUT_IDS    IDs reais dos checkouts Completo e especial
 //                                  R$ 21,90, separados por vírgula
-//   FIREBASE_API_KEY               apiKey pública do app Web do Firebase
 //   FIREBASE_SERVICE_ACCOUNT_JSON  JSON da conta de serviço (segredo)
 //   GMAIL_CLIENT_ID/SECRET/REFRESH_TOKEN  OAuth da conta receitasdaneida@gmail.com
 //                                  (e-mail de boas-vindas da Neida, sem custo;
-//                                  sem isso cai no e-mail padrão do Firebase)
+//                                  sem isso o webhook responde erro e a
+//                                  Wiapy tenta de novo — nunca noreply)
 // Sem essas variáveis o endpoint responde 503 e não libera ninguém.
 const crypto = require("crypto");
 const { decideEntitlement } = require("../lib/entitlement.js");
@@ -104,23 +104,14 @@ async function generateCreatePasswordLink(token, email) {
   return (await res.json()).oobLink;
 }
 
-async function sendCreatePasswordEmail(apiKey, email) {
-  const res = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=" + encodeURIComponent(apiKey), {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-Firebase-Locale": "pt-BR" },
-    body: JSON.stringify({ requestType: "PASSWORD_RESET", email })
-  });
-  if (!res.ok) throw new Error("auth_reset_email_" + res.status);
-}
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "method_not_allowed" });
 
   const expectedToken = process.env.WIAPY_WEBHOOK_TOKEN;
   const allowedIds = (process.env.WIAPY_COMPLETO_CHECKOUT_IDS || "").split(",");
-  const apiKey = process.env.FIREBASE_API_KEY;
   const saJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
-  if (!expectedToken || !apiKey || !saJson || allowedIds.filter(Boolean).length === 0) {
+  if (!expectedToken || !saJson || allowedIds.filter(Boolean).length === 0) {
     return res.status(503).json({ error: "webhook_nao_configurado" });
   }
 
@@ -203,9 +194,9 @@ module.exports = async (req, res) => {
           }
         }
         if (!channel) {
-          // Só sem Gmail configurado: reserva Firebase (melhor que nada).
-          await sendCreatePasswordEmail(apiKey, decision.email);
-          channel = "firebase_reserva";
+          // Sem Gmail da Neida configurado NÃO cai no noreply do Firebase:
+          // erro faz a Wiapy tentar de novo até o e-mail organizado sair.
+          throw new Error("gmail_nao_configurado");
         }
         await firestorePatch(token, "entitlements", decision.email, {
           welcomeEmailPaymentId: { stringValue: welcomeKey },
