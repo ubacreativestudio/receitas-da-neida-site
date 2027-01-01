@@ -18,11 +18,12 @@ module.exports = async (req, res) => {
     const active = doc && doc.fields && doc.fields.active && doc.fields.active.booleanValue === true;
     if (active) {
       const link = await generateCreatePasswordLink(token, email, APP_URL);
-      await sendResetEmail(process.env, email, link);
+      const sent = await sendResetEmail(process.env, email, link);
+      console.log("reset_senha_enviado", sent && sent.id ? sent.id : "sem_id");
     }
     return res.status(200).json(generic);
   } catch (error) {
     console.error("reset_senha_falhou", error.message);
-    return res.status(500).json({ error: "processamento_falhou", code: String(error.message||"").slice(0,120) });
+    return res.status(500).json({ error: "processamento_falhou" });
   }
 };
