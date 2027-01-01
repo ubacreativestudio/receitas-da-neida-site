@@ -180,18 +180,31 @@ module.exports = async (req, res) => {
         // mesmo se a conta já existia (teste anterior, calculadora etc.).
         let channel = null;
         if (gmailConfigured(process.env)) {
-          try {
-            const link = await generateCreatePasswordLink(token, decision.email);
-            await sendWelcomeEmail(process.env, decision.email, link);
-            channel = "gmail_neida";
-          } catch (gmailError) {
-            console.error("boas_vindas_gmail_falhou", gmailError.message);
+          // E-mail organizado da Neida é o padrão: se o Gmail falhar,
+          // NUNCA cai no e-mail feio do Firebase (noreply/calculadora).
+          // Registra o motivo e responde erro: a Wiapy tenta de novo e,
+          // sem marca de enviado, o boas-vindas é reenviado.
+          let lastError = null;
+          for (let attempt = 0; attempt < 2 && !channel; attempt++) {
+            try {
+              const link = await generateCreatePasswordLink(token, decision.email);
+              await sendWelcomeEmail(process.env, decision.email, link);
+              channel = "gmail_neida";
+            } catch (gmailError) {
+              lastError = gmailError;
+              console.error("boas_vindas_gmail_falhou", gmailError.message);
+            }
+          }
+          if (!channel) {
+            await firestorePatch(token, "entitlements", decision.email, {
+              welcomeEmailError: { stringValue: String(lastError && lastError.message || "gmail_falhou").slice(0, 200) },
+              welcomeEmailErrorAt: { timestampValue: new Date().toISOString() }
+            }).catch(() => {});
+            throw lastError || new Error("gmail_falhou");
           }
         }
         if (!channel) {
-          // Reserva: melhor o e-mail padrão do Firebase do que nenhum
-          // acesso. Se também falhar, lança -> 500 -> Wiapy tenta de
-          // novo e, sem a marca de enviado, o e-mail é tentado outra vez.
+          // Só sem Gmail configurado: reserva Firebase (melhor que nada).
           await sendCreatePasswordEmail(apiKey, decision.email);
           channel = "firebase_reserva";
         }

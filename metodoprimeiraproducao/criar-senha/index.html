@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Criar senha — Método Primeira Produção | Receitas da Neida</title>
+<style>
+body{margin:0;background:#FAF3E7;color:#3B2314;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:18px;box-sizing:border-box}
+.box{background:#fff;border:1px solid #e7d9c6;border-radius:22px;max-width:430px;width:100%;padding:28px 22px;box-shadow:0 8px 30px #3b23141f;box-sizing:border-box}
+img{height:56px;width:auto;max-width:80%;object-fit:contain;display:block;margin:0 auto 10px}
+h1{font-size:27px;margin:0 0 8px;text-align:center}
+p{font-size:17px;line-height:1.55;color:#7a6552}
+label{display:block;font-weight:800;font-size:16px;margin:14px 0 6px}
+input{width:100%;height:62px;font-size:19px;padding:0 14px;border:2px solid #e7d9c6;border-radius:14px;box-sizing:border-box}
+button{width:100%;min-height:68px;margin-top:18px;border:0;border-radius:16px;background:#4F7A54;color:#fff;font:inherit;font-size:19px;font-weight:800;cursor:pointer}
+button:disabled{opacity:.6}
+.msg{font-size:16px;line-height:1.5;margin-top:14px;display:none}
+.msg.erro{display:block;color:#9c2b12}.msg.ok{display:block;color:#3c6242}
+a{color:#C05621;font-weight:800}
+</style>
+</head>
+<body>
+<main class="box">
+<img src="../../img/logo-horizontal-480.webp" alt="Receitas da Neida">
+<h1>Método Primeira Produção</h1>
+<p id="intro">Crie a senha da sua área da aluna. Use uma senha sua, fácil de lembrar, e não compartilhe com ninguém.</p>
+<form id="form">
+<label for="senha">Nova senha</label>
+<input id="senha" type="password" autocomplete="new-password" minlength="6" required placeholder="Pelo menos 6 caracteres">
+<label for="senha2">Repita a senha</label>
+<input id="senha2" type="password" autocomplete="new-password" minlength="6" required placeholder="A mesma senha de novo">
+<button id="btn" type="submit">Criar minha senha</button>
+<div id="msg" class="msg" role="status"></div>
+</form>
+<p style="text-align:center"><a href="../">Abrir minha área da aluna</a></p>
+</main>
+<script src="../../calculadoradaneida/firebase-config.js"></script>
+<script>
+(function(){
+  var msg=document.getElementById('msg'),btn=document.getElementById('btn');
+  function show(t,ok){msg.textContent=t;msg.className='msg '+(ok?'ok':'erro');}
+  var code=new URLSearchParams(location.search).get('oobCode')||'';
+  if(!code){show('Este link está incompleto. Abra o e-mail da Receitas da Neida e toque no botão “Criar minha senha” de novo.');btn.disabled=true;return;}
+  var cfg=window.NEIDA_FIREBASE_CONFIG||{};
+  var V='https://www.gstatic.com/firebasejs/10.14.1/';
+  Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js')]).then(function(mods){
+    var app=mods[0].initializeApp({apiKey:cfg.apiKey,authDomain:cfg.authDomain,projectId:cfg.projectId});
+    var auth=mods[1].getAuth(app);
+    document.getElementById('form').addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var s1=document.getElementById('senha').value,s2=document.getElementById('senha2').value;
+      if(s1!==s2){show('As duas senhas não são iguais. Confira e tente de novo.');return;}
+      btn.disabled=true;show('Criando sua senha…',true);
+      mods[1].confirmPasswordReset(auth,code,s1).then(function(){
+        show('Pronto! Senha criada. Agora abra sua área da aluna e entre com o e-mail da compra e esta senha.',true);
+        document.getElementById('intro').textContent='Senha criada com sucesso. Bem-vinda ao Método Primeira Produção!';
+        setTimeout(function(){location.href='../';},2500);
+      }).catch(function(e){
+        btn.disabled=false;
+        var c=(e&&e.code)||'';
+        if(c.indexOf('expired')>=0||c.indexOf('invalid-action-code')>=0)show('Este link expirou ou já foi usado. Abra sua área da aluna, toque em “Esqueci minha senha” e você recebe um novo e-mail da Neida.');
+        else if(c.indexOf('weak-password')>=0)show('Senha muito fraca. Use pelo menos 6 caracteres.');
+        else show('Não conseguimos criar a senha agora. Tente de novo em instantes.');
+      });
+    });
+  }).catch(function(){show('Não conseguimos carregar agora. Confira sua internet e recarregue a página.');});
+})();
+</script>
+</body>
+</html>
