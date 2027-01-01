@@ -23,6 +23,6 @@ module.exports = async (req, res) => {
     return res.status(200).json(generic);
   } catch (error) {
     console.error("reset_senha_falhou", error.message);
-    return res.status(500).json({ error: "processamento_falhou" });
+    return res.status(500).json({ error: "processamento_falhou", code: String(error.message||"").slice(0,120) });
   }
 };
