@@ -98,8 +98,7 @@ async function generateCreatePasswordLink(token, email) {
   const res = await fetch("https://identitytoolkit.googleapis.com/v1/projects/" + PROJECT_ID + "/accounts:sendOobCode", {
     method: "POST",
     headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
-    body: JSON.stringify({ requestType: "PASSWORD_RESET", email, returnOobLink: true,
-      continueUrl: APP_URL })
+    body: JSON.stringify({ requestType: "PASSWORD_RESET", email, returnOobLink: true })
   });
   if (!res.ok) throw new Error("auth_link_" + res.status);
   return (await res.json()).oobLink;
