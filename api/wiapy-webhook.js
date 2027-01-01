@@ -14,7 +14,7 @@
 // Sem essas variáveis o endpoint responde 503 e não libera ninguém.
 const crypto = require("crypto");
 const { decideEntitlement } = require("../lib/entitlement.js");
-const { sendWelcomeEmail, gmailConfigured, APP_URL } = require("../lib/welcome-email.js");
+const { sendWelcomeEmail, emailConfigured, APP_URL } = require("../lib/welcome-email.js");
 
 const PROJECT_ID = "neida-calculadora";
 
@@ -169,7 +169,7 @@ module.exports = async (req, res) => {
         // Envia sempre que este pagamento ainda não recebeu o e-mail,
         // mesmo se a conta já existia (teste anterior, calculadora etc.).
         let channel = null;
-        if (gmailConfigured(process.env)) {
+        if (emailConfigured(process.env)) {
           // E-mail organizado da Neida é o padrão: se o Gmail falhar,
           // NUNCA cai no e-mail feio do Firebase (noreply/calculadora).
           // Registra o motivo e responde erro: a Wiapy tenta de novo e,
@@ -178,11 +178,11 @@ module.exports = async (req, res) => {
           for (let attempt = 0; attempt < 2 && !channel; attempt++) {
             try {
               const link = await generateCreatePasswordLink(token, decision.email);
-              await sendWelcomeEmail(process.env, decision.email, link);
-              channel = "gmail_neida";
+              const sent = await sendWelcomeEmail(process.env, decision.email, link);
+              channel = sent.channel || "email_neida";
             } catch (gmailError) {
               lastError = gmailError;
-              console.error("boas_vindas_gmail_falhou", gmailError.message);
+              console.error("boas_vindas_email_falhou", gmailError.message);
             }
           }
           if (!channel) {
@@ -196,7 +196,7 @@ module.exports = async (req, res) => {
         if (!channel) {
           // Sem Gmail da Neida configurado NÃO cai no noreply do Firebase:
           // erro faz a Wiapy tentar de novo até o e-mail organizado sair.
-          throw new Error("gmail_nao_configurado");
+          throw new Error("email_nao_configurado");
         }
         await firestorePatch(token, "entitlements", decision.email, {
           welcomeEmailPaymentId: { stringValue: welcomeKey },

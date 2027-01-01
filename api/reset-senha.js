@@ -3,7 +3,7 @@
 // Só envia para e-mail com compra Completo ativa; resposta sempre genérica
 // (não revela quem comprou).
 const { serviceAccountToken, firestoreGet, generateCreatePasswordLink } = require("../lib/firebase-admin.js");
-const { sendResetEmail, gmailConfigured, APP_URL } = require("../lib/welcome-email.js");
+const { sendResetEmail, emailConfigured, APP_URL } = require("../lib/welcome-email.js");
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "method_not_allowed" });
@@ -11,7 +11,7 @@ module.exports = async (req, res) => {
   const generic = { ok: true };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(200).json(generic);
   const saJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
-  if (!saJson || !gmailConfigured(process.env)) return res.status(503).json({ error: "nao_configurado" });
+  if (!saJson || !emailConfigured(process.env)) return res.status(503).json({ error: "nao_configurado" });
   try {
     const token = await serviceAccountToken(JSON.parse(saJson));
     const doc = await firestoreGet(token, "entitlements", email);
@@ -19,7 +19,7 @@ module.exports = async (req, res) => {
     if (active) {
       const link = await generateCreatePasswordLink(token, email, APP_URL);
       const sent = await sendResetEmail(process.env, email, link);
-      console.log("reset_senha_enviado", sent && sent.id ? sent.id : "sem_id");
+      console.log("reset_senha_enviado", sent && sent.channel ? sent.channel : "sem_canal", sent && sent.id ? sent.id : "sem_id");
     }
     return res.status(200).json(generic);
   } catch (error) {
