@@ -139,10 +139,6 @@ module.exports = async (req, res) => {
     const sa = JSON.parse(saJson);
     const token = await serviceAccountToken(sa);
 
-    // Idempotência: mesmo pagamento+ação não processa duas vezes.
-    const seen = await firestoreGet(token, "webhookEvents", decision.idempotencyKey);
-    if (seen) return res.status(200).json({ duplicate: true });
-
     const active = decision.action === "grant";
     // Estado anterior: saber se o boas-vindas DESTE pagamento já saiu.
     // Sem isso, falha de e-mail na 1ª tentativa era engolida na retentativa
@@ -152,6 +148,13 @@ module.exports = async (req, res) => {
     const welcomeSentFor = prevFields.welcomeEmailPaymentId &&
       prevFields.welcomeEmailPaymentId.stringValue;
     const welcomeKey = decision.paymentId || decision.idempotencyKey;
+
+    // Idempotência: mesmo pagamento+ação não processa duas vezes — exceto
+    // grant cujo boas-vindas nunca saiu (replay conserta o e-mail).
+    const seen = await firestoreGet(token, "webhookEvents", decision.idempotencyKey);
+    if (seen && !(active && welcomeSentFor !== welcomeKey)) {
+      return res.status(200).json({ duplicate: true });
+    }
 
     const entitlementFields = {
       active: { booleanValue: active },
