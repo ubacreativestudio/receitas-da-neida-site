@@ -131,7 +131,7 @@
       var email = overlay.querySelector("#neida-email").value.trim().toLowerCase();
       if (!email) { show("Primeiro escreva seu e-mail no campo acima, depois toque em “Esqueci minha senha”."); return; }
       // E-mail organizado da Neida via nosso servidor (nunca noreply Firebase).
-      fetch("/api/reset-senha", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email }) })
+      fetch("/api/reset-senha/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email }) })
         .then(function (r) { if (!r.ok) throw new Error("reset"); })
         .then(function () { show("Pronto! Se este e-mail comprou o pacote Completo, enviamos um e-mail da Receitas da Neida para você criar uma nova senha. Se não achar, olhe também no spam/lixo eletrônico.", true); })
         .catch(function () { show("Não conseguimos enviar agora. Tente de novo em instantes ou fale com o suporte: receitasdaneida@gmail.com"); });
