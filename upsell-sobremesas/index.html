@@ -562,7 +562,20 @@ img{max-width:100%}
     var SHOWN_KEY = 'nd-upsell-downsell-37-shown';
     var DEADLINE_KEY = 'nd-upsell-downsell-37-deadline';
     var shown = false, accepted = false, expired37 = false, ticking = false;
+    var DONE_KEY = 'nd-upsell-sobremesas-recusado';
+    var MEMBERS_URL = 'https://receitasdaneida.members.wiapy.com';
     try { shown = sessionStorage.getItem(SHOWN_KEY) === '1'; } catch (e) {}
+    /* Recusou nesta sessão e a Wiapy trouxe de volta para cá: não
+       mostrar a oferta de novo, concluir direto na área da aluna. */
+    try {
+      if (sessionStorage.getItem(DONE_KEY) === '1') {
+        location.replace(MEMBERS_URL);
+        return;
+      }
+    } catch (e) {}
+    function markRefused() {
+      try { sessionStorage.setItem(DONE_KEY, '1'); } catch (e) {}
+    }
 
     function track37(name) {
       if (window.NeidaPixelTrack) {
@@ -608,9 +621,10 @@ img{max-width:100%}
       timerBarEl.style.width = (left / TOTAL37 * 100) + '%';
       setTimeout(tick37, 250);
     }
-    function openDownsell(reason, force) {
+    function openDownsell(reason) {
       if (accepted) return false;
-      if (shown && !force) return false;
+      /* Uma única vez por sessão, sem exceção: recusar de novo sai. */
+      if (shown) return false;
       shown = true;
       try { sessionStorage.setItem(SHOWN_KEY, '1'); } catch (e) {}
       popup.classList.add('open');
@@ -637,22 +651,33 @@ img{max-width:100%}
       closeDownsell(null);
     });
     popup.querySelector('[data-upsell="recusar-downsell"]').addEventListener('click', function () {
+      markRefused();
       closeDownsell(null);
     });
-    closeBtn.addEventListener('click', function () { closeDownsell('DownsellUpsellFechado'); });
+    /* Fechar o downsell (×, fora ou Escape) é recusa final: sai do
+       funil em vez de voltar para a página do upsell e repetir tudo. */
+    function refuseAndExit() {
+      markRefused();
+      closeDownsell('DownsellUpsellFechado');
+      location.href = MEMBERS_URL;
+    }
+    closeBtn.addEventListener('click', refuseAndExit);
     popup.addEventListener('click', function (ev) {
-      if (ev.target === popup) closeDownsell('DownsellUpsellFechado');
+      if (ev.target === popup) refuseAndExit();
     });
     document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape') closeDownsell('DownsellUpsellFechado');
+      if (ev.key === 'Escape' && popup.classList.contains('open')) refuseAndExit();
     });
 
-    /* Recusar o upsell de R$ 47 sempre mostra o downsell de R$ 37,
-       em qualquer botão de recusa da página (mesmo se o popup já
-       apareceu por saída/voltar nesta sessão). */
+    /* Recusar o upsell de R$ 47 mostra o downsell de R$ 37 uma única
+       vez. Se ele já apareceu nesta sessão, a recusa conclui direto. */
     document.querySelectorAll('[data-upsell="recusar"]').forEach(function (a) {
       a.addEventListener('click', function (ev) {
-        if (openDownsell('recusar', true)) ev.preventDefault();
+        if (openDownsell('recusar')) {
+          ev.preventDefault();
+        } else {
+          markRefused();
+        }
       });
     });
     /* Aceitar o R$ 47: nunca mostrar downsell depois. */

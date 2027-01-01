@@ -144,25 +144,60 @@ module.exports = async (req, res) => {
     if (seen) return res.status(200).json({ duplicate: true });
 
     const active = decision.action === "grant";
-    await firestorePatch(token, "entitlements", decision.email, {
+    // Estado anterior: saber se o boas-vindas DESTE pagamento já saiu.
+    // Sem isso, falha de e-mail na 1ª tentativa era engolida na retentativa
+    // da Wiapy (usuária já existia -> nenhum e-mail, para sempre).
+    const previous = await firestoreGet(token, "entitlements", decision.email);
+    const prevFields = (previous && previous.fields) || {};
+    const welcomeSentFor = prevFields.welcomeEmailPaymentId &&
+      prevFields.welcomeEmailPaymentId.stringValue;
+    const welcomeKey = decision.paymentId || decision.idempotencyKey;
+
+    const entitlementFields = {
       active: { booleanValue: active },
       product: { stringValue: "dindin-completo" },
       checkoutId: { stringValue: decision.checkoutId },
       paymentId: { stringValue: decision.paymentId },
       status: { stringValue: decision.status },
       updatedAt: { timestampValue: new Date().toISOString() }
-    });
+    };
+    if (!active) {
+      // Reembolso limpa a marca: recompra futura recebe boas-vindas de novo.
+      entitlementFields.welcomeEmailPaymentId = { stringValue: "" };
+    }
+    await firestorePatch(token, "entitlements", decision.email, entitlementFields);
 
+    let emailResult = "nao_aplicavel";
     if (active) {
-      const created = await ensureAuthUser(token, decision.email);
-      if (created) {
+      await ensureAuthUser(token, decision.email);
+      if (welcomeSentFor === welcomeKey) {
+        emailResult = "ja_enviado";
+      } else {
+        // Envia sempre que este pagamento ainda não recebeu o e-mail,
+        // mesmo se a conta já existia (teste anterior, calculadora etc.).
+        let channel = null;
         if (gmailConfigured(process.env)) {
-          // Boas-vindas da própria Neida: receitasdaneida@gmail.com.
-          const link = await generateCreatePasswordLink(token, decision.email);
-          await sendWelcomeEmail(process.env, decision.email, link);
-        } else {
-          await sendCreatePasswordEmail(apiKey, decision.email);
+          try {
+            const link = await generateCreatePasswordLink(token, decision.email);
+            await sendWelcomeEmail(process.env, decision.email, link);
+            channel = "gmail_neida";
+          } catch (gmailError) {
+            console.error("boas_vindas_gmail_falhou", gmailError.message);
+          }
         }
+        if (!channel) {
+          // Reserva: melhor o e-mail padrão do Firebase do que nenhum
+          // acesso. Se também falhar, lança -> 500 -> Wiapy tenta de
+          // novo e, sem a marca de enviado, o e-mail é tentado outra vez.
+          await sendCreatePasswordEmail(apiKey, decision.email);
+          channel = "firebase_reserva";
+        }
+        await firestorePatch(token, "entitlements", decision.email, {
+          welcomeEmailPaymentId: { stringValue: welcomeKey },
+          welcomeEmailChannel: { stringValue: channel },
+          welcomeEmailSentAt: { timestampValue: new Date().toISOString() }
+        });
+        emailResult = channel;
       }
     }
 
@@ -172,8 +207,9 @@ module.exports = async (req, res) => {
       processedAt: { timestampValue: new Date().toISOString() }
     });
 
-    return res.status(200).json({ ok: true, action: decision.action });
+    return res.status(200).json({ ok: true, action: decision.action, email: emailResult });
   } catch (error) {
+    console.error("webhook_wiapy_falhou", error.message);
     // 500 faz a Wiapy tentar de novo; nunca fingir sucesso sem liberar.
     return res.status(500).json({ error: "processamento_falhou" });
   }
