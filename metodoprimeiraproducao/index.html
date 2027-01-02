@@ -38,9 +38,9 @@ function abrir(user){
    return fetch('/api/app-content?app=metodo',{headers:{Authorization:'Bearer '+tok},cache:'no-store',signal:c.signal}).finally(function(){clearTimeout(t)})};
   return tentar().catch(function(){return tentar()});
  }).then(function(r){
-  if(r.status===403){carregando=false;btn.disabled=false;return mods[1].signOut(auth).then(function(){show('Você entrou com '+(user.email||'este e-mail')+', mas não encontramos a compra do pacote Completo nesse e-mail. O acesso é liberado no mesmo e-mail da compra: saia dessa conta e entre com o e-mail certo. Se você comprou agora, aguarde alguns minutos e tente de novo; se continuar, fale com o suporte: receitasdaneida@gmail.com')})}
+  if(r.status===403){carregando=false;btn.disabled=false;return mods[1].signOut(auth).then(function(){show('Você entrou com '+(user.email||'este e-mail')+', mas não encontramos a compra do pacote Completo nesse e-mail. O acesso é liberado no mesmo e-mail da compra: saia dessa conta e entre com o e-mail certo. Se você comprou agora, aguarde alguns minutos e tente de novo; se continuar, fale com o suporte: receitasdaneida@gmail.com. Comprou o Essencial? A Plataforma e do Completo, com calculadora, bonus e acesso vitalicio: veja em receitasdaneida.com.br/dindinlucrativo')})}
   if(!r.ok)throw new Error('http_'+r.status);
-  return r.text().then(function(html){document.open();document.write(html);document.close()});
+  return r.text().then(function(html){try{sessionStorage.setItem('neida-autenticada','1')}catch(e){}document.open();document.write(html);document.close()});
  }).catch(function(){carregando=false;btn.disabled=false;show('Não conseguimos carregar sua área agora. Confira sua internet e tente de novo.')});
 }
 mods[1].onAuthStateChanged(auth,function(user){if(user)abrir(user)});

@@ -47,8 +47,14 @@
     '<button id="neida-esqueci" type="button" class="link">Esqueci minha senha</button>' +
     '<div id="neida-msg" class="msg" role="status"></div>' +
     '</form></div>';
+  // Login unico: a casca ja autenticou e liberou o conteudo nesta sessao.
+  // Nao mostrar segundo portao piscando; conferir em silencio.
+  var jaAutenticada = false;
+  try { jaAutenticada = sessionStorage.getItem("neida-autenticada") === "1"; } catch (e) {}
+  if (jaAutenticada) { overlay.style.display = "none"; }
   document.documentElement.appendChild(overlay);
-  document.body.style.overflow = "hidden";
+  if (!jaAutenticada) document.body.style.overflow = "hidden";
+  function mostrarPortao() { overlay.style.display = ""; document.body.style.overflow = "hidden"; }
 
   overlay.querySelector("#neida-mostrar").addEventListener("click", function () {
     var s = overlay.querySelector("#neida-senha");
@@ -108,7 +114,10 @@
         topo.appendChild(sair);
       }
     }
+    var conferindoUid = null;
     function conferirAcesso(user) {
+      if (conferindoUid === user.uid) return Promise.resolve(true);
+      conferindoUid = user.uid;
       var email = (user.email || "").toLowerCase();
       // Acesso pode estar gravado pelo UID (cadastro manual) ou pelo e-mail
       // (webhook da Wiapy). Tenta os dois; sem documento ativo, barra.
@@ -123,8 +132,11 @@
         .catch(function () { return false; })
         .then(function (ok) {
           if (ok) { liberar(user); return true; }
+          conferindoUid = null;
+          try { sessionStorage.removeItem("neida-autenticada"); } catch (e) {}
+          mostrarPortao();
           return mods[1].signOut(auth).then(function () {
-            show("Você entrou com " + (user.email || "este e-mail") + ", mas não encontramos a compra do pacote Completo nesse e-mail. O acesso é liberado no mesmo e-mail da compra: entre com o e-mail certo. O Método Primeira Produção é exclusivo do Completo. Se você comprou agora, aguarde alguns minutos e tente de novo; se o problema continuar, fale com o suporte: receitasdaneida@gmail.com");
+            show("Você entrou com " + (user.email || "este e-mail") + ", mas não encontramos a compra do pacote Completo nesse e-mail. O acesso é liberado no mesmo e-mail da compra: entre com o e-mail certo. O Método Primeira Produção é exclusivo do Completo. Se você comprou agora, aguarde alguns minutos e tente de novo; se o problema continuar, fale com o suporte: receitasdaneida@gmail.com. Comprou o Essencial e quer a Plataforma? O Completo libera calculadora, bonus e acesso vitalicio: https://www.receitasdaneida.com.br/dindinlucrativo/");
             btn.disabled = false;
             return false;
           });
@@ -132,7 +144,8 @@
     }
 
     mods[1].onAuthStateChanged(auth, function (user) {
-      if (user) conferirAcesso(user).catch(function (e) { show(friendly(e)); });
+      if (user) conferirAcesso(user).catch(function (e) { mostrarPortao(); show(friendly(e)); });
+      else if (jaAutenticada) { /* sessao da casca ainda restaurando: aguarda */ setTimeout(function(){ if(!auth.currentUser) mostrarPortao(); }, 4000); }
     });
 
     var provider = new mods[1].GoogleAuthProvider();

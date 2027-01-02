@@ -122,6 +122,25 @@ module.exports = async (req, res) => {
 
   const decision = decideEntitlement(req.body || {}, allowedIds);
   if (decision.action === "ignore") {
+    // Reconhecer produto Wiapy fora do Completo (Essencial, bump, sobremesas):
+    // registra a compra para a Plataforma reconhecer, SEM liberar acesso.
+    const pagos = ["paid", "approved", "completed", "pago"];
+    if (decision.reason === "checkout_sem_acesso" && pagos.includes(decision.status) && decision.email) {
+      try {
+        const sa0 = JSON.parse(saJson);
+        const token0 = await serviceAccountToken(sa0);
+        const anterior = await firestoreGet(token0, "produtosWiapy", decision.email);
+        const campos0 = (anterior && anterior.fields) || {};
+        const chave = "checkout_" + String(decision.checkoutId || "sem_id").replace(/[^A-Za-z0-9_]/g, "_").slice(0, 60);
+        campos0[chave] = { stringValue: decision.paymentId || "pago" };
+        campos0.updatedAt = { timestampValue: new Date().toISOString() };
+        await firestorePatch(token0, "produtosWiapy", decision.email, campos0);
+        return res.status(200).json({ recorded: true, product: "fora_do_completo" });
+      } catch (e) {
+        console.error("registrar_produto_wiapy_falhou", e.message);
+        return res.status(500).json({ error: "processamento_falhou" });
+      }
+    }
     return res.status(200).json({ ignored: true, reason: decision.reason });
   }
 

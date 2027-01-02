@@ -20,6 +20,20 @@ module.exports = async (req, res) => {
       ? Number(campos[evento].integerValue) : 0;
     campos[evento] = { integerValue: String(atual + 1) };
     await patchDoc(auth.token, "uso", dia, campos);
+    // Funil de ativacao pseudonimizado: hash do uid (sem e-mail/nome),
+    // primeira vez de cada marco. Permite medir ativacao/retorno sem dado pessoal.
+    const MARCOS = ["abriu_app","escolheu3","calculou","copiouMensagem","vitoria_48h","registrouPedido","produziu","vendeu"];
+    if (MARCOS.includes(evento)) {
+      const crypto = require("crypto");
+      const hash = crypto.createHash("sha256").update("neida-ativacao:" + auth.user.uid).digest("hex").slice(0, 32);
+      const docA = await getDoc(auth.token, "ativacao", hash);
+      const camposA = (docA && docA.fields) || {};
+      if (!camposA[evento]) {
+        camposA[evento] = { timestampValue: new Date().toISOString() };
+        camposA.ultimoDia = { stringValue: dia };
+        await patchDoc(auth.token, "ativacao", hash, camposA);
+      }
+    }
     return res.status(200).json({ ok: true });
   } catch (error) {
     return res.status(500).json({ error: "processamento_falhou" });
