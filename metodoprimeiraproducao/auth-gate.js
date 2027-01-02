@@ -27,11 +27,16 @@
     '#neida-login .msg{font-size:16px;line-height:1.5;margin-top:14px;display:none}' +
     '#neida-login .msg.erro{display:block;color:#9c2b12}' +
     '#neida-login .msg.ok{display:block;color:#3c6242}' +
+    '#neida-login .google{background:#fff;color:#3B2314;border:2px solid #e7d9c6;display:flex;align-items:center;justify-content:center;gap:12px}' +
+    '#neida-login .ou{display:flex;align-items:center;gap:12px;color:#7a6552;font-size:15px;margin:18px 0 2px}' +
+    '#neida-login .ou:before,#neida-login .ou:after{content:"";flex:1;border-top:1px solid #e7d9c6}' +
     '</style>' +
     '<div class="box">' +
     '<img src="../img/logo-horizontal-480.webp" alt="Receitas da Neida" style="height:56px;width:auto;max-width:80%;object-fit:contain;display:block;margin:0 auto 10px">' +
     '<h2 style="text-align:center">Método Primeira Produção</h2>' +
     '<p>Entre com o e-mail da sua compra do <b>pacote Completo</b> e a senha que você criou. Acesso <b>vitalício</b>, sem mensalidade. Primeiro acesso: use o link do e-mail de acesso@receitasdaneida.com.br para criar sua senha.</p>' +
+    '<button id="neida-google" type="button" class="google"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>Entrar com Google</button>' +
+    '<div class="ou">ou com e-mail e senha</div>' +
     '<form id="neida-login-form">' +
     '<label for="neida-email">Seu e-mail</label>' +
     '<input id="neida-email" type="email" autocomplete="email" inputmode="email" required placeholder="voce@exemplo.com">' +
@@ -119,7 +124,7 @@
         .then(function (ok) {
           if (ok) { liberar(user); return true; }
           return mods[1].signOut(auth).then(function () {
-            show("Não encontramos a compra do pacote Completo neste e-mail. O Método Primeira Produção é exclusivo do Completo. Se você comprou agora, aguarde alguns minutos e tente de novo; se o problema continuar, fale com o suporte: receitasdaneida@gmail.com");
+            show("Você entrou com " + (user.email || "este e-mail") + ", mas não encontramos a compra do pacote Completo nesse e-mail. O acesso é liberado no mesmo e-mail da compra: entre com o e-mail certo. O Método Primeira Produção é exclusivo do Completo. Se você comprou agora, aguarde alguns minutos e tente de novo; se o problema continuar, fale com o suporte: receitasdaneida@gmail.com");
             btn.disabled = false;
             return false;
           });
@@ -130,6 +135,39 @@
       if (user) conferirAcesso(user).catch(function (e) { show(friendly(e)); });
     });
 
+    var provider = new mods[1].GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    var pendingGoogle = null;
+    var gbtn = overlay.querySelector("#neida-google");
+    function googleErro(e) {
+      var c = (e && e.code) || "";
+      gbtn.disabled = false;
+      if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request") { show("Você fechou a janela do Google antes de entrar. Toque em “Entrar com Google” e escolha a conta do e-mail da sua compra."); return; }
+      if (c === "auth/account-exists-with-different-credential") {
+        pendingGoogle = mods[1].GoogleAuthProvider.credentialFromError(e);
+        var em = (e.customData && e.customData.email) || "";
+        if (em) overlay.querySelector("#neida-email").value = em;
+        show("Este e-mail já tem senha aqui. Digite sua senha abaixo e toque em “Entrar na minha área”: o Google fica ligado a essa mesma conta.");
+        overlay.querySelector("#neida-senha").focus();
+        return;
+      }
+      if (c === "auth/operation-not-allowed" || c === "auth/unauthorized-domain") { show("O Entrar com Google ainda não está liberado. Entre com e-mail e senha por enquanto."); return; }
+      show("Não conseguimos entrar com o Google agora. Tente de novo ou entre com e-mail e senha.");
+    }
+    gbtn.addEventListener("click", function () {
+      gbtn.disabled = true;
+      show("Abrindo o Google… escolha a conta do mesmo e-mail da sua compra.", true);
+      mods[1].signInWithPopup(auth, provider)
+        .then(function (cred) { return conferirAcesso(cred.user); })
+        .catch(function (e) {
+          if (e && /popup-blocked|operation-not-supported/.test(e.code || "")) { mods[1].signInWithRedirect(auth, provider).catch(googleErro); return; }
+          googleErro(e);
+        });
+    });
+    mods[1].getRedirectResult(auth).then(function (cred) {
+      if (cred && cred.user) return conferirAcesso(cred.user);
+    }).catch(googleErro);
+
     overlay.querySelector("#neida-login-form").addEventListener("submit", function (ev) {
       ev.preventDefault();
       btn.disabled = true;
@@ -137,7 +175,14 @@
       var email = overlay.querySelector("#neida-email").value.trim().toLowerCase();
       var senha = overlay.querySelector("#neida-senha").value;
       mods[1].signInWithEmailAndPassword(auth, email, senha)
-        .then(function (cred) { return conferirAcesso(cred.user); })
+        .then(function (cred) {
+          if (pendingGoogle) {
+            var pc = pendingGoogle; pendingGoogle = null;
+            return mods[1].linkWithCredential(cred.user, pc).catch(function () {})
+              .then(function () { return conferirAcesso(cred.user); });
+          }
+          return conferirAcesso(cred.user);
+        })
         .catch(function (e) { show(friendly(e)); btn.disabled = false; });
     });
 
