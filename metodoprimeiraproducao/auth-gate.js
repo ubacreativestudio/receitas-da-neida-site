@@ -31,12 +31,13 @@
     '<div class="box">' +
     '<img src="../img/logo-horizontal-480.webp" alt="Receitas da Neida" style="height:56px;width:auto;max-width:80%;object-fit:contain;display:block;margin:0 auto 10px">' +
     '<h2 style="text-align:center">Método Primeira Produção</h2>' +
-    '<p>Entre com o e-mail da sua compra do <b>pacote Completo</b> e a senha que você criou para acessar suas 40 receitas, a calculadora e os bônus. Sem pressa: se errar, é só tentar de novo.</p>' +
+    '<p>Entre com o e-mail da sua compra do <b>pacote Completo</b> e a senha que você criou. Acesso <b>vitalício</b>, sem mensalidade. Primeiro acesso: use o link do e-mail de acesso@receitasdaneida.com.br para criar sua senha.</p>' +
     '<form id="neida-login-form">' +
     '<label for="neida-email">Seu e-mail</label>' +
     '<input id="neida-email" type="email" autocomplete="email" inputmode="email" required placeholder="voce@exemplo.com">' +
     '<label for="neida-senha">Sua senha</label>' +
     '<input id="neida-senha" type="password" autocomplete="current-password" required placeholder="Sua senha">' +
+    '<button id="neida-mostrar" type="button" class="link" aria-pressed="false">Mostrar senha</button>' +
     '<button id="neida-entrar" type="submit">Entrar na minha área</button>' +
     '<button id="neida-esqueci" type="button" class="link">Esqueci minha senha</button>' +
     '<div id="neida-msg" class="msg" role="status"></div>' +
@@ -44,6 +45,13 @@
   document.documentElement.appendChild(overlay);
   document.body.style.overflow = "hidden";
 
+  overlay.querySelector("#neida-mostrar").addEventListener("click", function () {
+    var s = overlay.querySelector("#neida-senha");
+    var mostrar = s.type === "password";
+    s.type = mostrar ? "text" : "password";
+    this.textContent = mostrar ? "Esconder senha" : "Mostrar senha";
+    this.setAttribute("aria-pressed", String(mostrar));
+  });
   var msg = overlay.querySelector("#neida-msg");
   var btn = overlay.querySelector("#neida-entrar");
   function show(text, ok) {
@@ -72,7 +80,12 @@
     var db = mods[2].getFirestore(app);
     mods[1].setPersistence(auth, mods[1].browserLocalPersistence).catch(function () {});
 
-    function liberar() {
+    function liberar(user) {
+      if (user) {
+        window.NEIDA_USER = { email: user.email };
+        window.NEIDA_GET_TOKEN = function () { return user.getIdToken(); };
+        window.dispatchEvent(new CustomEvent("neida-usuario"));
+      }
       overlay.remove();
       document.body.style.overflow = "";
       var topo = document.querySelector(".topo");
@@ -84,6 +97,7 @@
         sair.setAttribute("aria-label", "Sair da minha área");
         sair.style.cssText = "flex:0 0 auto;min-height:44px;padding:0 14px;border:2px solid #ead9bd;border-radius:999px;background:#fff;color:#3B2314;font-weight:800;font-size:14px;cursor:pointer";
         sair.addEventListener("click", function () {
+          if (!confirm("Sair da sua área? Você entra de novo com e-mail e senha.")) return;
           mods[1].signOut(auth).then(function () { location.reload(); });
         });
         topo.appendChild(sair);
@@ -103,7 +117,7 @@
         })
         .catch(function () { return false; })
         .then(function (ok) {
-          if (ok) { liberar(); return true; }
+          if (ok) { liberar(user); return true; }
           return mods[1].signOut(auth).then(function () {
             show("Não encontramos a compra do pacote Completo neste e-mail. O Método Primeira Produção é exclusivo do Completo. Se você comprou agora, aguarde alguns minutos e tente de novo; se o problema continuar, fale com o suporte: receitasdaneida@gmail.com");
             btn.disabled = false;
