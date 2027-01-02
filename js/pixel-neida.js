@@ -1,4 +1,8 @@
-/* Pixel Meta + GA4 + Clarity — Receitas da Neida (dataset "Receitas da Neida — Site"; GA4 G-GM7KFQYDFH; Clarity 100sn52y9s8)
+/* Prévia da nova landing: mesmo arquivo oficial adaptado (assets/js/pixel-neida.js).
+   Trava de domínio: fora de receitasdaneida.com.br nada dispara nem mostra banner,
+   para a prévia na Vercel não poluir dados. Ao tornar oficial em /dindinlucrativo/,
+   este arquivo vai para /js/pixel-neida.js sem mudar IDs nem arquitetura.
+   Pixel Meta + GA4 + Clarity — Receitas da Neida (dataset "Receitas da Neida — Site"; GA4 G-GM7KFQYDFH; Clarity 100sn52y9s8)
    Modo teste interno: ?teste=neida não dispara nada.
 
    Arquitetura do funil (fonte única por evento padrão):
@@ -11,7 +15,11 @@
    origem); o checkout aberto é contado uma vez, na Wiapy. */
 (function () {
   var params = new URLSearchParams(window.location.search);
+  var selfSrc = (document.currentScript && document.currentScript.src) || '/js/pixel-neida.js';
+  window.NeidaPixelTrack = function () {};
   if (params.get('teste') === 'neida') return;
+  var oficial = /(^|\.)receitasdaneida\.com\.br$/.test(window.location.hostname);
+  if (!oficial) return;
 
   /* Consentimento de cookies: pixel só carrega após aceite.
      Recusa não bloqueia navegação, oferta nem checkout. */
@@ -26,7 +34,7 @@
         bar.id = 'nd-cookie-banner';
         bar.setAttribute('role', 'region');
         bar.setAttribute('aria-label', 'Aviso de cookies');
-        bar.innerHTML = '<p>Usamos cookies para medir anúncios e melhorar sua experiência. Você pode recusar e continuar normalmente. <a href="/politica-de-privacidade/">Privacidade</a></p><div><button type="button" data-consent="rejected">Recusar</button><button type="button" data-consent="accepted">Aceitar</button></div>';
+        bar.innerHTML = '<p>Usamos cookies para medir anúncios e melhorar sua experiência. Você pode recusar e continuar normalmente. <a href="https://www.receitasdaneida.com.br/politica-de-privacidade/">Privacidade</a></p><div><button type="button" data-consent="rejected">Recusar</button><button type="button" data-consent="accepted">Aceitar</button></div>';
         var style = document.createElement('style');
         style.textContent = '#nd-cookie-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:720px;margin:auto;background:#3B2314;color:#FAF3E7;border:1px solid rgba(233,185,73,.55);border-radius:16px;padding:14px 16px;box-shadow:0 18px 50px rgba(0,0,0,.35);font:600 14px/1.45 system-ui,sans-serif;display:flex;gap:14px;align-items:center;justify-content:space-between}#nd-cookie-banner p{margin:0}#nd-cookie-banner a{color:#E9B949}#nd-cookie-banner div{display:flex;gap:8px;flex:none}#nd-cookie-banner button{border:0;border-radius:999px;padding:10px 16px;font:800 14px system-ui,sans-serif;cursor:pointer}#nd-cookie-banner [data-consent="rejected"]{background:transparent;color:#FAF3E7;border:1px solid rgba(250,243,231,.65)}#nd-cookie-banner [data-consent="accepted"]{background:#E9B949;color:#3B2314}@media(max-width:620px){#nd-cookie-banner{align-items:stretch;flex-direction:column;bottom:8px;left:8px;right:8px;padding:12px}#nd-cookie-banner div{justify-content:flex-end}}';
         document.head.appendChild(style);
@@ -39,7 +47,7 @@
           bar.remove();
           if (choice === 'accepted') {
             var script = document.createElement('script');
-            script.src = '/js/pixel-neida.js?consent=accepted';
+            script.src = selfSrc.split('?')[0] + '?consent=accepted';
             script.async = true;
             document.head.appendChild(script);
           }
@@ -56,7 +64,7 @@
      interna vai em nd_trigger/nd_offer. */
   function utms() {
     var out = {};
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src', 'sck', 'fbclid'].forEach(function (k) {
       var v = params.get(k);
       if (v) out[k] = v;
     });
@@ -90,6 +98,7 @@
     var out = {};
     var src = merge(params || {});
     ['nd_offer','nd_trigger','value','currency','content_name','content_category',
+     'cta_position','section_name','faq_question','src','sck','fbclid',
      'utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){
       if (src[k] !== undefined) out[k] = src[k];
     });
@@ -109,7 +118,7 @@
     t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
     y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
   })(window, document, 'clarity', 'script', '100sn52y9s8');
-  try { window.clarity('set', 'pagina', window.location.pathname); } catch (e) {}
+  try { window.clarity('set', 'pagina', window.location.pathname); if (window.location.pathname.indexOf('/dindinlucrativo') === 0) window.clarity('set', 'oferta', 'metodo-primeira-producao'); } catch (e) {}
 
   var gaNames = { CheckoutClicado:'checkout_clicado', OfertaEspecialVista:'oferta_especial_vista',
     OfertaEspecialAceita:'oferta_especial_aceita', OfertaEspecialRecusada:'oferta_especial_recusada',
@@ -117,7 +126,8 @@
     UpsellAceito:'upsell_aceito', UpsellRecusado:'upsell_recusado',
     UpsellTempoEsgotado:'upsell_tempo_esgotado', DownsellUpsellVista:'downsell_vista',
     DownsellUpsellAceito:'downsell_aceito', DownsellUpsellRecusado:'downsell_recusado',
-    DownsellUpsellFechado:'downsell_fechado', DownsellUpsellTempoEsgotado:'downsell_tempo_esgotado' };
+    DownsellUpsellFechado:'downsell_fechado', DownsellUpsellTempoEsgotado:'downsell_tempo_esgotado', CtaOfertaClicado:'cta_oferta_clicado',
+    SecaoVista:'secao_vista', FaqAberta:'faq_aberta' };
 
   /* Código base padrão Meta */
   !(function (f, b, e, v, n, t, s) {
@@ -158,7 +168,7 @@
         fbp: cookie('_fbp'), fbc: cookie('_fbc') };
       var fbclid = params.get('fbclid');
       if (!payload.fbc && fbclid) payload.fbc = 'fb.1.' + Date.now() + '.' + fbclid;
-      var u = utms(); for (var k in u) payload[k] = u[k];
+      var u = utms(); for (var k in u) { if (k.indexOf('utm_') === 0) payload[k] = u[k]; }
       try {
         fetch('/api/viewcontent-capi/', { method: 'POST', keepalive: true,
           headers: { 'Content-Type': 'application/json' },
@@ -193,7 +203,7 @@
       /* Clique no Essencial da página abre o popup da oferta especial:
          ainda não é checkout. Só conta como checkout quando ela
          aceita ou recusa dentro do popup. */
-      if (kind === 'essencial' && !btn.closest('#specialOffer')) {
+      if (kind === 'essencial' && !btn.closest('#modal-especial') && !btn.closest('#specialOffer')) {
         fbq('trackCustom', 'OfertaEspecialVista', merge({
           content_name: 'dindin-completo-especial',
           content_ids: ['dindin-completo-especial'],
@@ -240,6 +250,50 @@
         value: values[kind] || 27, currency: 'BRL'
       });
     }, true);
+
+    /* CTAs que levam à oferta, por posição (hero, flutuante etc.) */
+    document.addEventListener('click', function (ev) {
+      var cta = ev.target.closest ? ev.target.closest('a[href="#oferta"][data-pos]') : null;
+      if (!cta) return;
+      var pos = cta.getAttribute('data-pos') || '';
+      window.NeidaPixelTrack('CtaOfertaClicado', {
+        content_name: 'dindin-completo', content_ids: ['dindin-completo'],
+        content_category: 'oferta-principal', nd_trigger: pos, cta_position: pos,
+        nd_offer: 'completo_2700', value: 27, currency: 'BRL'
+      });
+    }, true);
+
+    /* Scroll por seção nomeada, uma vez por seção */
+    if ('IntersectionObserver' in window) {
+      var secoesVistas = {};
+      var ioSecao = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var nome = e.target.getAttribute('data-section') || e.target.id || '';
+          if (!nome || secoesVistas[nome]) return;
+          secoesVistas[nome] = 1;
+          window.NeidaPixelTrack('SecaoVista', {
+            content_name: 'dindin-gourmet', content_category: 'landing',
+            nd_trigger: nome, section_name: nome, nd_offer: 'completo_2700'
+          });
+          ioSecao.unobserve(e.target);
+        });
+      }, { threshold: 0.35 });
+      document.querySelectorAll('section[data-section]').forEach(function (sec) { ioSecao.observe(sec); });
+    }
+
+    /* FAQ: qual pergunta foi aberta */
+    document.querySelectorAll('details').forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (!d.open) return;
+        var sum = d.querySelector('summary');
+        var pergunta = sum ? sum.textContent.trim().replace(/\s+/g, ' ').slice(0, 160) : '';
+        window.NeidaPixelTrack('FaqAberta', {
+          content_name: 'dindin-gourmet', content_category: 'faq',
+          nd_trigger: 'faq', faq_question: pergunta, nd_offer: 'completo_2700'
+        });
+      });
+    });
 
     /* Voltou do checkout (bfcache): libera novo clique/evento */
     window.addEventListener('pageshow', function () {
