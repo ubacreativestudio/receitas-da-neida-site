@@ -3,11 +3,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>Calculadora da Neida | Receitas da Neida</title>
-<style>body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#FAF3E7;color:#3B2314;font-family:system-ui,sans-serif;padding:18px;box-sizing:border-box}.box{background:#fff;border:1px solid #e7d9c6;border-radius:22px;max-width:430px;width:100%;padding:28px 22px;box-shadow:0 8px 30px #3b23141f}img{height:56px;max-width:80%;object-fit:contain;display:block;margin:0 auto 10px}h1{font-family:Georgia,serif;font-size:27px;text-align:center;margin:0 0 8px}p{font-size:17px;line-height:1.55;color:#7a6552}label{display:block;font-weight:800;margin:14px 0 6px}input{width:100%;height:62px;font-size:19px;padding:0 14px;border:2px solid #e7d9c6;border-radius:14px;box-sizing:border-box}button{width:100%;min-height:68px;margin-top:18px;border:0;border-radius:16px;background:#4F7A54;color:#fff;font:inherit;font-size:19px;font-weight:800;cursor:pointer}button:disabled{opacity:.6}.link{background:none;color:#C05621;min-height:48px;font-size:16px;margin-top:6px;text-decoration:underline}.msg{font-size:16px;line-height:1.5;margin-top:14px;display:none}.msg.erro{display:block;color:#9c2b12}.msg.ok{display:block;color:#3c6242}</style>
+<style>body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#FAF3E7;color:#3B2314;font-family:system-ui,sans-serif;padding:18px;box-sizing:border-box}.box{background:#fff;border:1px solid #e7d9c6;border-radius:22px;max-width:430px;width:100%;padding:28px 22px;box-shadow:0 8px 30px #3b23141f}img{height:56px;max-width:80%;object-fit:contain;display:block;margin:0 auto 10px}h1{font-family:Georgia,serif;font-size:27px;text-align:center;margin:0 0 8px}p{font-size:17px;line-height:1.55;color:#7a6552}label{display:block;font-weight:800;margin:14px 0 6px}input{width:100%;height:62px;font-size:19px;padding:0 14px;border:2px solid #e7d9c6;border-radius:14px;box-sizing:border-box}button{width:100%;min-height:68px;margin-top:18px;border:0;border-radius:16px;background:#4F7A54;color:#fff;font:inherit;font-size:19px;font-weight:800;cursor:pointer}button:disabled{opacity:.6}.link{background:none;color:#C05621;min-height:48px;font-size:16px;margin-top:6px;text-decoration:underline}.msg{font-size:16px;line-height:1.5;margin-top:14px;display:none}.msg.erro{display:block;color:#9c2b12}.msg.ok{display:block;color:#3c6242}.google{background:#fff;color:#3B2314;border:2px solid #e7d9c6;display:flex;align-items:center;justify-content:center;gap:12px}.ou{display:flex;align-items:center;gap:12px;color:#7a6552;font-size:15px;margin:18px 0 2px}.ou:before,.ou:after{content:"";flex:1;border-top:1px solid #e7d9c6}</style>
 </head><body><main class="box">
 <img src="../img/logo-horizontal-480.webp" alt="Receitas da Neida">
 <h1>Calculadora da Neida</h1>
 <p>Entre com o e-mail da sua compra do <b>pacote Completo</b> e a senha que você criou. A calculadora é exclusiva do pacote Completo.</p>
+<button id="google" type="button" class="google"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>Entrar com Google</button>
+<div class="ou">ou com e-mail e senha</div>
 <form id="f"><label for="email">Seu e-mail</label>
 <input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="voce@exemplo.com">
 <label for="senha">Sua senha</label>
@@ -30,15 +32,30 @@ function abrir(user){
  user.getIdToken().then(function(tok){
   return fetch('/api/app-content?app=calculadora',{headers:{Authorization:'Bearer '+tok},cache:'no-store'});
  }).then(function(r){
-  if(r.status===403){carregando=false;btn.disabled=false;return mods[1].signOut(auth).then(function(){show('Não encontramos a compra do pacote Completo neste e-mail. Se você comprou agora, aguarde alguns minutos e tente de novo; se continuar, fale com o suporte: receitasdaneida@gmail.com')})}
+  if(r.status===403){carregando=false;btn.disabled=false;return mods[1].signOut(auth).then(function(){show('Você entrou com '+(user.email||'este e-mail')+', mas não encontramos a compra do pacote Completo nesse e-mail. O acesso é liberado no mesmo e-mail da compra: saia dessa conta e entre com o e-mail certo. Se você comprou agora, aguarde alguns minutos e tente de novo; se continuar, fale com o suporte: receitasdaneida@gmail.com')})}
   if(!r.ok)throw new Error('http_'+r.status);
   return r.text().then(function(html){document.open();document.write(html);document.close()});
  }).catch(function(){carregando=false;btn.disabled=false;show('Não conseguimos carregar sua área agora. Confira sua internet e tente de novo.')});
 }
 mods[1].onAuthStateChanged(auth,function(user){if(user)abrir(user)});
+var provider=new mods[1].GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
+var pendingGoogle=null,gbtn=document.getElementById('google');
+function googleErro(e){var c=(e&&e.code)||'';gbtn.disabled=false;
+ if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'){show('Você fechou a janela do Google antes de entrar. Toque em “Entrar com Google” e escolha a conta do e-mail da sua compra.');return}
+ if(c==='auth/account-exists-with-different-credential'){pendingGoogle=mods[1].GoogleAuthProvider.credentialFromError(e);var em=(e.customData&&e.customData.email)||'';if(em)document.getElementById('email').value=em;show('Este e-mail já tem senha aqui. Digite sua senha abaixo e toque em “Entrar na minha área”: o Google fica ligado a essa mesma conta.');document.getElementById('senha').focus();return}
+ if(c==='auth/operation-not-allowed'){show('O Entrar com Google ainda não está liberado. Entre com e-mail e senha por enquanto.');return}
+ if(c==='auth/unauthorized-domain'){show('O Entrar com Google ainda não está liberado neste endereço. Entre com e-mail e senha por enquanto.');return}
+ if(/network/.test(c)){show('Sua internet falhou agora. Confira a conexão e tente de novo.');return}
+ show('Não conseguimos entrar com o Google agora. Tente de novo ou entre com e-mail e senha.')}
+gbtn.addEventListener('click',function(){gbtn.disabled=true;show('Abrindo o Google… escolha a conta do mesmo e-mail da sua compra.',true);
+ mods[1].signInWithPopup(auth,provider).then(function(c){abrir(c.user)}).catch(function(e){
+  if(e&&/popup-blocked|operation-not-supported/.test(e.code||'')){mods[1].signInWithRedirect(auth,provider).catch(googleErro);return}
+  googleErro(e)})});
+mods[1].getRedirectResult(auth).then(function(c){if(c&&c.user)abrir(c.user)}).catch(googleErro);
+
 document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();btn.disabled=true;show('Entrando…',true);
  mods[1].signInWithEmailAndPassword(auth,document.getElementById('email').value.trim().toLowerCase(),document.getElementById('senha').value)
- .then(function(c){abrir(c.user)}).catch(function(e){show(friendly(e));btn.disabled=false})});
+ .then(function(c){if(pendingGoogle){var pc=pendingGoogle;pendingGoogle=null;return mods[1].linkWithCredential(c.user,pc).catch(function(){}).then(function(){abrir(c.user)})}abrir(c.user)}).catch(function(e){show(friendly(e));btn.disabled=false})});
 document.getElementById('esqueci').addEventListener('click',function(){
  var email=document.getElementById('email').value.trim().toLowerCase();
  if(!email){show('Primeiro escreva seu e-mail no campo acima, depois toque em “Esqueci minha senha”.');return}
